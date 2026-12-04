@@ -24,7 +24,10 @@ is not a stable release.
 The `dev.2` build removes inherited references to private voice files from
 Mega's sound mappings. Standard Cobblemon ambience and user-provided resource
 packs remain responsible for their own sound events. A build guard prevents
-accidentally merging those private mappings into a public artifact again.
+accidentally merging those private mappings into a public artifact again. An
+external offline client connected to an isolated 1.8.4 server with dev.2 and
+the other public pack mods; its log reported no missing private-voice paths.
+This checks startup and connection, not the audibility of every sound.
 
 On 3 December 2026, all 21 required server GameTests passed with the local
 Cobblemon 1.8.2 development runtime and Fabric API 0.162.0+26.3. These include
