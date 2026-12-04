@@ -16,6 +16,7 @@ import com.cobblemon.mod.common.battles.pokemon.BattlePokemon
 import com.cobblemon.mod.common.item.battle.BagItem
 import com.cobblemon.mod.common.pokemon.Pokemon
 import com.cobblemon.mod.common.util.battleLang
+import com.cobblemon.mod.common.util.CobblemonInteractionResults
 import com.cobblemon.mod.common.util.isHeld
 import com.cobblemon.mod.common.util.isInBattle
 import com.cobblemon.mod.common.util.party
@@ -24,7 +25,7 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.InteractionHand
-import net.minecraft.world.InteractionResultHolder
+import net.minecraft.world.InteractionResult
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
@@ -52,9 +53,9 @@ class MaxHoney(properties: Properties) : ToolTipItem(properties), HealingSource 
         }
     }
 
-    override fun use(world: Level, user: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> {
+    override fun use(world: Level, user: Player, hand: InteractionHand): InteractionResult {
         if (world !is ServerLevel) {
-            return InteractionResultHolder.success(user.getItemInHand(hand))
+            return CobblemonInteractionResults.success(user.getItemInHand(hand))
         } else {
             val player = user as ServerPlayer
             val stack = user.getItemInHand(hand)
@@ -64,7 +65,7 @@ class MaxHoney(properties: Properties) : ToolTipItem(properties), HealingSource 
                 val battlePokemon = actor.pokemonList
                 if (!actor.canFitForcedAction()) {
                     player.sendSystemMessage(battleLang("bagitem.cannot").red(), true)
-                    return InteractionResultHolder.consume(stack)
+                    return CobblemonInteractionResults.consume(stack)
                 } else {
                     val turn = battle.turn
                     PartySelectCallbacks.createBattleSelect(
@@ -116,7 +117,7 @@ class MaxHoney(properties: Properties) : ToolTipItem(properties), HealingSource 
                     }
                 }
             }
-            return InteractionResultHolder.success(stack)
+            return CobblemonInteractionResults.success(stack)
         }
     }
 }

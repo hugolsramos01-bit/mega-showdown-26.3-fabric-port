@@ -7,12 +7,8 @@
     " f "
   ],
   "key": {
-    "f": {
-      "item": "cobblemon:steel_gem"
-    },
-    "l": {
-      "item": "mega_showdown:blank_z"
-    }
+    "f": "cobblemon:steel_gem",
+    "l": "mega_showdown:blank_z"
   },
   "result": {
     "id": "mega_showdown:steelium_z"

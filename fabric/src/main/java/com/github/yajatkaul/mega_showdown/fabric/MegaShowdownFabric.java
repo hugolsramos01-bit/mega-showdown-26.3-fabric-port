@@ -13,7 +13,7 @@ import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import org.graalvm.polyglot.Value;
@@ -22,7 +22,7 @@ public final class MegaShowdownFabric implements ModInitializer {
     public static void generateModWorldGen() {
         BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.LUSH_CAVES),
                 GenerationStep.Decoration.VEGETAL_DECORATION, ResourceKey.create(Registries.PLACED_FEATURE,
-                        ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, "max_mushroom_placed_key"))
+                        Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, "max_mushroom_placed_key"))
         );
     }
 
@@ -32,7 +32,11 @@ public final class MegaShowdownFabric implements ModInitializer {
         DatapackRegistry.register();
         generateModWorldGen();
 
-        ServerLifecycleEvents.SERVER_STARTED.register((server) -> Cobblemon.INSTANCE.getShowdownThread().queue(showdownService -> {
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+            if (MegaShowdownDatapackRegister.GMAX_REGISTRY == null) {
+                MegaShowdownDatapackRegister.registerShowdownDatapackItems(server);
+            }
+            Cobblemon.INSTANCE.getShowdownThread().queue(showdownService -> {
             if (showdownService instanceof GraalShowdownService service) {
                 Value receiveMoveDataFn = service.context.getBindings("js").getMember("receiveCustomGmaxMove");
                 for (MaxGimmick gmax : MegaShowdownDatapackRegister.GMAX_REGISTRY) {
@@ -40,6 +44,7 @@ public final class MegaShowdownFabric implements ModInitializer {
                 }
             }
             return Unit.INSTANCE;
-        }));
+            });
+        });
     }
 }

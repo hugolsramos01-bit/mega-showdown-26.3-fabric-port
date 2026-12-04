@@ -4,6 +4,7 @@ import com.github.yajatkaul.mega_showdown.MegaShowdown;
 import com.github.yajatkaul.mega_showdown.block.custom.*;
 import com.github.yajatkaul.mega_showdown.block.custom.HorizontalDirectionalBlock;
 import com.github.yajatkaul.mega_showdown.creative.MegaShowdownTabs;
+import com.github.yajatkaul.mega_showdown.item.MegaShowdownItemProperties;
 import com.github.yajatkaul.mega_showdown.item.MegaShowdownItems;
 import com.github.yajatkaul.mega_showdown.item.custom.dynamax.MaxMushroom;
 import com.github.yajatkaul.mega_showdown.item.custom.form_change.DeoxysMeteoridItem;
@@ -14,11 +15,13 @@ import dev.architectury.registry.registries.DeferredSupplier;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -33,8 +36,7 @@ public class MegaShowdownBlocks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(MegaShowdown.MOD_ID, Registries.BLOCK);
 
     public static final RegistrySupplier<Block> POWER_SPOT = registerBlockWithToolTip("power_spot",
-            () -> new CustomHitBoxBlock(BlockBehaviour
-                    .Properties.of()
+            () -> new CustomHitBoxBlock(blockProperties("power_spot")
                     .strength(3f)
                     .mapColor(MapColor.COLOR_RED)
                     .lightLevel((state) -> 15)
@@ -46,39 +48,39 @@ public class MegaShowdownBlocks {
 
     public static final RegistrySupplier<Block> MAX_MUSHROOM = registerBlockWithBlockItem(
             "max_mushroom",
-            () -> new MaxMushroomBlock(BlockBehaviour.Properties.of()
-                    .noCollission()
+            () -> new MaxMushroomBlock(blockProperties("max_mushroom")
+                    .noCollision()
                     .sound(SoundType.FLOWERING_AZALEA)
             ),
-            block -> new MaxMushroom(block.get(), new Item.Properties().arch$tab(MegaShowdownTabs.DYNAMAX_TAB))
+            block -> new MaxMushroom(block.get(), MegaShowdownItemProperties.withTab(new Item.Properties(), MegaShowdownTabs.DYNAMAX_TAB))
     );
 
     public static final RegistrySupplier<Block> GRACIDEA_FLOWER = registerBlockWithBlockItem("gracidea_flower",
-            () -> new FlowerBlock(MobEffects.HEAL, 8, BlockBehaviour.Properties.of()
-                    .noCollission()
+            () -> new FlowerBlock(MobEffects.INSTANT_HEALTH, 8, blockProperties("gracidea_flower")
+                    .noCollision()
                     .noOcclusion()
                     .lightLevel((state) -> 15)
                     .instabreak()
                     .sound(SoundType.GRASS)),
-            (block) -> new Gracedia(block.get(), new Item.Properties().arch$tab(MegaShowdownTabs.FORM_TAB)));
+            (block) -> new Gracedia(block.get(), MegaShowdownItemProperties.withTab(new Item.Properties(), MegaShowdownTabs.FORM_TAB)));
 
     public static final RegistrySupplier<Block> POTTED_GRACIDEA = registerFlowerPlotBlock("potted_gracidea", GRACIDEA_FLOWER);
 
     public static final RegistrySupplier<Block> REASSEMBLY_UNIT = registerBlockWithToolTip(
             "reassembly_unit",
-            () -> new ReassemblyUnitBlock(BlockBehaviour.Properties.of()
+            () -> new ReassemblyUnitBlock(blockProperties("reassembly_unit")
                     .mapColor(MapColor.TERRACOTTA_WHITE)
                     .requiresCorrectToolForDrops()
                     .noOcclusion()
                     .sound(SoundType.METAL)
                     .strength(3f)
-                    .pushReaction(PushReaction.IGNORE)),
+                    .pushReaction(PushReaction.IMMOVEABLE)),
             MegaShowdownTabs.FORM_TAB
     );
 
     public static final RegistrySupplier<Block> PEDESTAL = registerBlockWithToolTip(
             "pedestal",
-            () -> new PedestalBlock(BlockBehaviour.Properties.of()
+            () -> new PedestalBlock(blockProperties("pedestal")
                     .mapColor(MapColor.COLOR_GRAY)
                     .requiresCorrectToolForDrops()
                     .noOcclusion()
@@ -96,8 +98,7 @@ public class MegaShowdownBlocks {
 
     public static final RegistrySupplier<Block> KEYSTONE_ORE = registerBlock("keystone_ore",
             () -> new DropExperienceBlock(UniformInt.of(6, 9),
-                    BlockBehaviour
-                            .Properties.of()
+                    blockProperties("keystone_ore")
                             .strength(3f)
                             .mapColor(MapColor.COLOR_PURPLE)
                             .requiresCorrectToolForDrops()
@@ -105,7 +106,7 @@ public class MegaShowdownBlocks {
             MegaShowdownTabs.MEGA_TAB);
     public static final RegistrySupplier<Block> KEYSTONE_BLOCK = registerBlock(
             "keystone_block",
-            () -> new HorizontalDirectionalBlock(BlockBehaviour.Properties.of()
+            () -> new HorizontalDirectionalBlock(blockProperties("keystone_block")
                     .mapColor(DyeColor.PINK)),
             MegaShowdownTabs.MEGA_TAB
     );
@@ -122,28 +123,28 @@ public class MegaShowdownBlocks {
     public static final RegistrySupplier<Block> MEGA_METEORID_THUNDER_ORE = registerMeteoroidOre("mega_meteorid_thunder_ore");
 
     public static final RegistrySupplier<Block> MEGA_STONE_CRYSTAL = registerBlock("mega_stone_crystal",
-            () -> new MegaStoneStand(BlockBehaviour.Properties.of()
+            () -> new MegaStoneStand(blockProperties("mega_stone_crystal")
                     .strength(1.5f)
                     .sound(SoundType.MEDIUM_AMETHYST_BUD)
                     .noOcclusion()
                     .requiresCorrectToolForDrops()
-                    .pushReaction(PushReaction.IGNORE)
+                    .pushReaction(PushReaction.IMMOVEABLE)
                     .lightLevel((state) -> 15)),
             MegaShowdownTabs.MEGA_TAB);
 
     public static final RegistrySupplier<Block> WISHING_STAR_CRYSTAL = registerBlock("wishing_star_crystal",
-            () -> new WishingStar(BlockBehaviour.Properties.of()
+            () -> new WishingStar(blockProperties("wishing_star_crystal")
                     .strength(1.5f)
                     .sound(SoundType.MEDIUM_AMETHYST_BUD)
                     .noOcclusion()
                     .requiresCorrectToolForDrops()
-                    .pushReaction(PushReaction.IGNORE)
+                    .pushReaction(PushReaction.IMMOVEABLE)
                     .lightLevel((state) -> 15)
             )
     );
 
     public static final RegistrySupplier<Block> DORMANT_CRYSTAL = registerBlockWithToolTip("dormant_crystal",
-            () -> new DormantCrystal(4, 3, BlockBehaviour.Properties.of(), false), MegaShowdownTabs.TERA_TAB);
+            () -> new DormantCrystal(4, 3, blockProperties("dormant_crystal"), false), MegaShowdownTabs.TERA_TAB);
 
     public static final RegistrySupplier<Block> DEOXYS_METEORITE = registerDeoxysMeteorite("deoxys_meteorite");
 
@@ -155,38 +156,38 @@ public class MegaShowdownBlocks {
 
     private static RegistrySupplier<Block> registerRotomBlock(String name, String form) {
         return registerBlockWithBlockItem(name, () ->
-                        new RotomUnitBlock(BlockBehaviour.Properties.of()
+                        new RotomUnitBlock(blockProperties(name)
                                 .requiresCorrectToolForDrops()
                                 .strength(2)
                                 .mapColor(DyeColor.ORANGE)
                                 .sound(SoundType.METAL), form),
                 (block) -> new RotomUnitItem(
                         block.get(),
-                        new Item.Properties().arch$tab(MegaShowdownTabs.FORM_TAB),
+                        MegaShowdownItemProperties.withTab(new Item.Properties(), MegaShowdownTabs.FORM_TAB),
                         form
                 ));
     }
 
     private static RegistrySupplier<Block> registerDeoxysMeteorite(String name) {
         RegistrySupplier<Block> blockSupplier = BLOCKS.register(name, () -> new PokemonSelectingBlock(
-                BlockBehaviour.Properties.of()
+                blockProperties(name)
                         .strength(3f)
                         .mapColor(MapColor.COLOR_PURPLE)
                         .requiresCorrectToolForDrops()
                         .sound(SoundType.STONE),
-                ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, name),
+                Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, name),
                 false
         ));
 
-        MegaShowdownItems.ITEMS.register(name,
+        MegaShowdownItems.ITEMS.register(name, () -> MegaShowdownItemProperties.withCurrentItemId(name,
                 () -> new DeoxysMeteoridItem(blockSupplier.get(),
-                        new Item.Properties().arch$tab(MegaShowdownTabs.FORM_TAB)));
+                        MegaShowdownItemProperties.withTab(new Item.Properties(), MegaShowdownTabs.FORM_TAB))));
         return blockSupplier;
     }
 
     private static RegistrySupplier<Block> registerFlowerPlotBlock(String name, Supplier<Block> block) {
         return BLOCKS.register(name, () -> new FlowerPotBlock(block.get(),
-                BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_ALLIUM)
+                blockProperties(name, BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_ALLIUM))
                         .noOcclusion()
                         .instabreak()
         ));
@@ -195,31 +196,31 @@ public class MegaShowdownBlocks {
     private static RegistrySupplier<Block> registerMeteoroidOre(String name) {
         RegistrySupplier<Block> blockSupplier = BLOCKS.register(name, () -> new DropExperienceBlock(
                 UniformInt.of(3, 6),
-                BlockBehaviour.Properties.of()
+                blockProperties(name)
                         .strength(3f)
                         .mapColor(MapColor.COLOR_PURPLE)
                         .requiresCorrectToolForDrops()
                         .sound(SoundType.STONE)
         ));
 
-        MegaShowdownItems.ITEMS.register(name,
+        MegaShowdownItems.ITEMS.register(name, () -> MegaShowdownItemProperties.withCurrentItemId(name,
                 () -> new BlockItem(blockSupplier.get(),
-                        new Item.Properties().arch$tab(MegaShowdownTabs.MEGA_TAB)));
+                        MegaShowdownItemProperties.withTab(new Item.Properties().useBlockDescriptionPrefix(), MegaShowdownTabs.MEGA_TAB))));
         return blockSupplier;
     }
 
     private static RegistrySupplier<Block> registerMeteoroidBlock(String name) {
         RegistrySupplier<Block> blockSupplier = BLOCKS.register(name, () -> new Block(
-                BlockBehaviour.Properties.of()
+                blockProperties(name)
                         .strength(3f)
                         .mapColor(MapColor.COLOR_PURPLE)
                         .requiresCorrectToolForDrops()
                         .sound(SoundType.STONE)
         ));
 
-        MegaShowdownItems.ITEMS.register(name,
+        MegaShowdownItems.ITEMS.register(name, () -> MegaShowdownItemProperties.withCurrentItemId(name,
                 () -> new BlockItem(blockSupplier.get(),
-                        new Item.Properties().arch$tab(MegaShowdownTabs.MEGA_TAB)));
+                        MegaShowdownItemProperties.withTab(new Item.Properties().useBlockDescriptionPrefix(), MegaShowdownTabs.MEGA_TAB))));
         return blockSupplier;
     }
 
@@ -228,13 +229,23 @@ public class MegaShowdownBlocks {
                                                                       Function<RegistrySupplier<Block>, Item> itemFactory
     ) {
         RegistrySupplier<Block> blockSupplier = BLOCKS.register(name, block);
-        MegaShowdownItems.ITEMS.register(name, () -> itemFactory.apply(blockSupplier));
+        MegaShowdownItems.ITEMS.register(name, () -> MegaShowdownItemProperties.withCurrentItemId(name,
+                () -> itemFactory.apply(blockSupplier)));
         return blockSupplier;
+    }
+
+    private static BlockBehaviour.Properties blockProperties(String name) {
+        return blockProperties(name, BlockBehaviour.Properties.of());
+    }
+
+    private static BlockBehaviour.Properties blockProperties(String name, BlockBehaviour.Properties properties) {
+        return properties.setId(ResourceKey.create(Registries.BLOCK,
+                Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, name)));
     }
 
     private static RegistrySupplier<Block> registerBlock(String name, Supplier<Block> block, DeferredSupplier<CreativeModeTab> tab) {
         RegistrySupplier<Block> blockSupplier = BLOCKS.register(name, block);
-        MegaShowdownItems.ITEMS.register(name, () -> new BlockItem(blockSupplier.get(), new Item.Properties().arch$tab(tab)));
+        MegaShowdownItems.ITEMS.register(name, () -> new BlockItem(blockSupplier.get(), MegaShowdownItemProperties.withTab(MegaShowdownItemProperties.forItem(name).useBlockDescriptionPrefix(), tab)));
         return blockSupplier;
     }
 
@@ -244,11 +255,11 @@ public class MegaShowdownBlocks {
 
     private static RegistrySupplier<Block> registerBlockWithToolTip(String name, Supplier<Block> block, DeferredSupplier<CreativeModeTab> tab) {
         RegistrySupplier<Block> blockSupplier = BLOCKS.register(name, block);
-        MegaShowdownItems.ITEMS.register(name, () -> new BlockItem(blockSupplier.get(), new Item.Properties().arch$tab(tab)) {
+        MegaShowdownItems.ITEMS.register(name, () -> new BlockItem(blockSupplier.get(), MegaShowdownItemProperties.withTab(MegaShowdownItemProperties.forItem(name).useBlockDescriptionPrefix(), tab)) {
             @Override
-            public void appendHoverText(ItemStack arg, TooltipContext arg2, List<Component> list, TooltipFlag arg3) {
-                list.add(Component.translatable("tooltip.mega_showdown." + name + ".tooltip"));
-                super.appendHoverText(arg, arg2, list, arg3);
+            public void appendHoverText(ItemStack arg, TooltipContext arg2, TooltipDisplay tooltipDisplay, java.util.function.Consumer<Component> tooltipComponents, TooltipFlag arg3) {
+                tooltipComponents.accept(Component.translatable("tooltip.mega_showdown." + name + ".tooltip"));
+                super.appendHoverText(arg, arg2, tooltipDisplay, tooltipComponents, arg3);
             }
         });
         return blockSupplier;

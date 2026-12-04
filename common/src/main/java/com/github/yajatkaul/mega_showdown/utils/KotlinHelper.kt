@@ -1,13 +1,13 @@
 package com.github.yajatkaul.mega_showdown.utils
 
 import com.cobblemon.mod.common.api.gui.blitk
-import com.mojang.blaze3d.vertex.PoseStack
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.resources.Identifier
 
 object KotlinHelper {
     fun gimmikInfo(
-        matrices: PoseStack,
-        texture: ResourceLocation,
+        context: GuiGraphicsExtractor,
+        texture: Identifier,
         x: Number,
         y: Number,
         width: Number,
@@ -15,7 +15,7 @@ object KotlinHelper {
         scale: Float
     ) {
         blitk(
-            matrixStack = matrices,
+            context = context,
             texture = texture,
             x = x,
             y = y,

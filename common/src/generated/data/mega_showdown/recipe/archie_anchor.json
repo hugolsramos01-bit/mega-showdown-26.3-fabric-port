@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "item": "minecraft:chain"
-    },
-    "D": {
-      "item": "minecraft:diamond"
-    },
-    "G": {
-      "item": "minecraft:gold_ingot"
-    },
-    "K": {
-      "item": "mega_showdown:keystone"
-    }
+    "C": "minecraft:iron_chain",
+    "D": "minecraft:diamond",
+    "G": "minecraft:gold_ingot",
+    "K": "mega_showdown:keystone"
   },
   "pattern": [
     "GCG",

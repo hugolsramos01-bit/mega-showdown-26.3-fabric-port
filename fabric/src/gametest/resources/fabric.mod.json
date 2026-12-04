@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "mega-showdown-gametest",
+  "version": "1.0.0",
+  "name": "Mega Showdown Game Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "com.github.yajatkaul.mega_showdown.fabric.gametest.MegaEvolutionServerGameTest",
+      "com.github.yajatkaul.mega_showdown.fabric.gametest.MegaShowdownDataGameTest",
+      "com.github.yajatkaul.mega_showdown.fabric.gametest.MegaShowdownPortAuditGameTest",
+      "com.github.yajatkaul.mega_showdown.config.MegaShowdownConfigDurationGameTest"
+    ],
+    "fabric-client-gametest": [
+      "com.github.yajatkaul.mega_showdown.fabric.gametest.MegaShowdownItemModelsClientGameTest",
+      "com.github.yajatkaul.mega_showdown.fabric.gametest.MegaShowdownBattleClientGameTest",
+      "com.github.yajatkaul.mega_showdown.fabric.gametest.MegaShowdownRealBattleClientGameTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "fabric-api": ">=0.161.0",
+    "mega_showdown": "*"
+  }
+}

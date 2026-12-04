@@ -3,7 +3,7 @@
   "id": "mega_showdown",
   "version": "${version}",
   "name": "Cobblemon: Mega Showdown",
-  "description":  "Adds Mega Evolutions, Z-Moves, Teralization, Dyna/Gigantamax, Ultra Burst and fusions to the game!\nFeatures:\n- Adds every Pokémon & form related to gimmicks (megas, form changes, gmax, fusions etc.) & many legendary models\n- Riding supported for many of them\n- Accessories support",
+  "description": "Adds Mega Evolutions, Z-Moves, Terastallization, Dynamax and Gigantamax, Ultra Burst, and fusions to Cobblemon.",
   "authors": [
     "YajatKaul"
   ],
@@ -16,6 +16,7 @@
   "license": "MEGA SHOWDOWN LICENSE v2.1",
   "icon": "assets/mega_showdown/icon.png",
   "environment": "*",
+  "accessWidener": "mega_showdown.accesswidener",
   "entrypoints": {
     "main": [
       "com.github.yajatkaul.mega_showdown.fabric.MegaShowdownFabric"
@@ -32,11 +33,13 @@
     "mega_showdown.fabric.mixins.json"
   ],
   "depends": {
-    "minecraft": "~1.21.1",
-    "java": ">=21",
-    "architectury": ">=13.0.8",
-    "fabric-api": "*",
-    "cobblemon": ">=1.8.0",
-    "accessories": ">=1.1.0-beta.52+1.21.1"
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabricloader": ">=0.19.5",
+    "architectury": ">=22.0.5",
+    "fabric-api": ">=0.161.0",
+    "cobblemon": ">=1.8.2",
+    "accessories": ">=1.4.3-beta",
+    "owo": ">=0.13.1"
   }
 }

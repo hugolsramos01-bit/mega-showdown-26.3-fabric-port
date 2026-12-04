@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:pinsirite"
+        "recipes": "mega_showdown:pinsirite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

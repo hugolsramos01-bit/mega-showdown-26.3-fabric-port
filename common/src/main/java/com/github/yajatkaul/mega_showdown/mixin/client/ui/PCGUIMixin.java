@@ -6,35 +6,36 @@ import com.cobblemon.mod.common.client.gui.summary.Summary;
 import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.github.yajatkaul.mega_showdown.MegaShowdown;
 import com.github.yajatkaul.mega_showdown.utils.KotlinHelper;
-import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = PCGUI.class)
 public class PCGUIMixin {
+    @Shadow(remap = false)
+    private Pokemon previewPokemon;
+
     @Inject(
-            method = "render",
+            method = "extractRenderState",
             at = @At("RETURN")
     )
-    private void displayIcons(GuiGraphics context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    private void displayIcons(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         PCGUI pcgui = (PCGUI) (Object) this;
         final float SCALE = PokedexGUIConstants.SCALE;
         int x = (pcgui.width - Summary.BASE_WIDTH) / 2;
         int y = (pcgui.height - Summary.BASE_HEIGHT) / 2;
-        PoseStack matrices = context.pose();
-        matrices.pushPose();
-        matrices.translate(0.0, 0.0, 2000.0);
 
-        Pokemon pokemon = pcgui.getPreviewPokemon$common();
+        Pokemon pokemon = this.previewPokemon;
 
         if (pokemon != null) {
+            context.nextStratum();
             KotlinHelper.INSTANCE.gimmikInfo(
-                    matrices,
-                    ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/summary/tera_types/" + pokemon.getTeraType().showdownId() + ".png"),
+                    context,
+                    Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/summary/tera_types/" + pokemon.getTeraType().showdownId() + ".png"),
                     (x + 48.5) / SCALE,
                     (y + 57) / SCALE,
                     32,
@@ -44,8 +45,8 @@ public class PCGUIMixin {
 
             if (pokemon.getGmaxFactor()) {
                 KotlinHelper.INSTANCE.gimmikInfo(
-                        matrices,
-                        ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/summary/gmax.png"),
+                        context,
+                        Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/summary/gmax.png"),
                         (x - 3) / SCALE,
                         (y + 5) / SCALE,
                         24,
@@ -54,7 +55,5 @@ public class PCGUIMixin {
                 );
             }
         }
-
-        matrices.popPose();
     }
 }

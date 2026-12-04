@@ -6,7 +6,7 @@ import com.mojang.serialization.Codec;
 import dev.architectury.registry.registries.DeferredRegister;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.function.Supplier;
 
@@ -49,10 +49,10 @@ public class MegaShowdownDataComponents {
                     .build()
     );
 
-    public static final Supplier<DataComponentType<ResourceLocation>> RESOURCE_LOCATION_COMPONENT = REGISTRAR.register(
+    public static final Supplier<DataComponentType<Identifier>> RESOURCE_LOCATION_COMPONENT = REGISTRAR.register(
             "registry_location_component",
-            () -> DataComponentType.<ResourceLocation>builder()
-                    .persistent(ResourceLocation.CODEC)
+            () -> DataComponentType.<Identifier>builder()
+                    .persistent(Identifier.CODEC)
                     .build()
     );
 

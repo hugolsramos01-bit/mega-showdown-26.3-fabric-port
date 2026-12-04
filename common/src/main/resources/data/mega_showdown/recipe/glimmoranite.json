@@ -1,18 +1,10 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "#": {
-      "item": "minecraft:diamond"
-    },
-    "b": {
-      "item": "cobblemon:rock_gem"
-    },
-    "l": {
-      "item": "cobblemon:poison_barb"
-    },
-    "e": {
-      "item": "mega_showdown:mega_stone"
-    }
+    "#": "minecraft:diamond",
+    "b": "cobblemon:rock_gem",
+    "l": "cobblemon:poison_barb",
+    "e": "mega_showdown:mega_stone"
   },
   "pattern": [" b ", "lel", " # "],
   "result": {

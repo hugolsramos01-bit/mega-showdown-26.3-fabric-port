@@ -10,7 +10,7 @@ import com.cobblemon.mod.common.client.gui.battle.subscreen.BattleTargetSelectio
 import com.github.yajatkaul.mega_showdown.cobblemon.battle.button.BattleShiftButton;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -85,15 +85,15 @@ public class BattleMoveSelectionMixin {
     }
 
     @WrapWithCondition(
-            method = "renderWidget",
-            at = @At(value = "INVOKE", target = "Lcom/cobblemon/mod/common/client/gui/battle/subscreen/BattleShiftButton;render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V")
+            method = "extractWidgetRenderState",
+            at = @At(value = "INVOKE", target = "Lcom/cobblemon/mod/common/client/gui/battle/subscreen/BattleShiftButton;render(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V")
     )
-    private boolean onlyRenderIfAllowed(com.cobblemon.mod.common.client.gui.battle.subscreen.BattleShiftButton instance, GuiGraphics context, int mouseX, int mouseY, float delta) {
+    private boolean onlyRenderIfAllowed(com.cobblemon.mod.common.client.gui.battle.subscreen.BattleShiftButton instance, GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
         return false;
     }
 
-    @Inject(method = "renderWidget", at = @At(value = "HEAD"))
-    private void renderButton(GuiGraphics context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    @Inject(method = "extractWidgetRenderState", at = @At(value = "HEAD"))
+    private void renderButton(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         mega_showdown$cachedShiftButton.render(context, mouseX, mouseY, delta);
     }
 }

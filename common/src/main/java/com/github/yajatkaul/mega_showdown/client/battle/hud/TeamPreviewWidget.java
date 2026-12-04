@@ -4,11 +4,12 @@ import com.github.yajatkaul.mega_showdown.MegaShowdown;
 import com.github.yajatkaul.mega_showdown.client.battle.storage.BattlePokemonMemory;
 import com.github.yajatkaul.mega_showdown.config.MegaShowdownConfig;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,10 +18,10 @@ import java.util.UUID;
 public class TeamPreviewWidget extends AbstractWidget {
     public static final int BORDER_HEIGHT = 10;
     public static final int WIDTH = PokeballPreviewWidget.WIDTH;
-    private static final ResourceLocation TOP_LEFT_BORDER = ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/battle/top_left.png");
-    private static final ResourceLocation BOTTOM_LEFT_BORDER = ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/battle/bottom_left.png");
-    private static final ResourceLocation TOP_RIGHT_BORDER = ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/battle/top_right.png");
-    private static final ResourceLocation BOTTOM_RIGHT_BORDER = ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/battle/bottom_right.png");
+    private static final Identifier TOP_LEFT_BORDER = Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/battle/top_left.png");
+    private static final Identifier BOTTOM_LEFT_BORDER = Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/battle/bottom_left.png");
+    private static final Identifier TOP_RIGHT_BORDER = Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/battle/top_right.png");
+    private static final Identifier BOTTOM_RIGHT_BORDER = Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/battle/bottom_right.png");
 
     private final List<PokeballPreviewWidget> party = new ArrayList<>();
     private final boolean isLeft;
@@ -35,12 +36,12 @@ public class TeamPreviewWidget extends AbstractWidget {
     }
 
     @Override
-    protected void renderWidget(GuiGraphics context, int mouseX, int mouseY, float delta) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
         if (!MegaShowdownConfig.showBattleHUD || this.party.isEmpty()) return;
 
-        context.blit(isLeft ? TOP_LEFT_BORDER : TOP_RIGHT_BORDER, this.getX(), this.getY(), 0, 0, WIDTH, BORDER_HEIGHT, WIDTH, BORDER_HEIGHT);
-        this.party.forEach(widget -> widget.render(context, mouseX, mouseY, delta));
-        context.blit(isLeft ? BOTTOM_LEFT_BORDER : BOTTOM_RIGHT_BORDER, this.getX(), this.getY() + this.getHeight() - BORDER_HEIGHT, 0, 0, WIDTH, BORDER_HEIGHT, WIDTH, BORDER_HEIGHT);
+        context.blit(RenderPipelines.GUI_TEXTURED, isLeft ? TOP_LEFT_BORDER : TOP_RIGHT_BORDER, this.getX(), this.getY(), 0f, 0f, WIDTH, BORDER_HEIGHT, WIDTH, BORDER_HEIGHT);
+        this.party.forEach(widget -> widget.extractRenderState(context, mouseX, mouseY, delta));
+        context.blit(RenderPipelines.GUI_TEXTURED, isLeft ? BOTTOM_LEFT_BORDER : BOTTOM_RIGHT_BORDER, this.getX(), this.getY() + this.getHeight() - BORDER_HEIGHT, 0f, 0f, WIDTH, BORDER_HEIGHT, WIDTH, BORDER_HEIGHT);
     }
 
     public void realignToScreen() {

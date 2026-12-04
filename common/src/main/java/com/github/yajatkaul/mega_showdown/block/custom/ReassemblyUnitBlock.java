@@ -13,7 +13,6 @@ import com.github.yajatkaul.mega_showdown.components.MegaShowdownDataComponents;
 import com.github.yajatkaul.mega_showdown.components.PokemonStorge;
 import com.github.yajatkaul.mega_showdown.item.MegaShowdownItems;
 import com.github.yajatkaul.mega_showdown.item.custom.form_change.ZygardeCube;
-import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -21,8 +20,9 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -31,7 +31,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -42,7 +43,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.Fluids;
@@ -58,8 +59,7 @@ public class ReassemblyUnitBlock extends BaseEntityBlock {
     public static final EnumProperty<ReassemblyUnitBlockEntity.ReassembleStage> REASSEMBLE_STAGE
             = EnumProperty.create("reassemble_stage", ReassemblyUnitBlockEntity.ReassembleStage.class);
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
-    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
-    public static final MapCodec<ReassemblyUnitBlock> CODEC = simpleCodec(ReassemblyUnitBlock::new);
+    public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     private static final VoxelShape UPPER_SHAPE = Block.box(0, 0, 0, 16, 16, 16);
     private static final VoxelShape LOWER_SHAPE = Block.box(1, 0, 1, 15, 16, 15);
 
@@ -82,10 +82,10 @@ public class ReassemblyUnitBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected @NotNull BlockState updateShape(BlockState blockState, Direction direction, BlockState blockState2, LevelAccessor levelAccessor, BlockPos blockPos, BlockPos blockPos2) {
+    protected @NotNull BlockState updateShape(BlockState blockState, LevelReader levelReader, ScheduledTickAccess scheduledTickAccess, BlockPos blockPos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
         DoubleBlockHalf doubleblockhalf = blockState.getValue(HALF);
-        if (direction.getAxis() != Direction.Axis.Y || doubleblockhalf == DoubleBlockHalf.LOWER != (direction == Direction.UP) || blockState2.is(this) && blockState2.getValue(HALF) != doubleblockhalf) {
-            return doubleblockhalf == DoubleBlockHalf.LOWER && direction == Direction.DOWN && !blockState.canSurvive(levelAccessor, blockPos) ? Blocks.AIR.defaultBlockState() : super.updateShape(blockState, direction, blockState2, levelAccessor, blockPos, blockPos2);
+        if (direction.getAxis() != Direction.Axis.Y || doubleblockhalf == DoubleBlockHalf.LOWER != (direction == Direction.UP) || neighborState.is(this) && neighborState.getValue(HALF) != doubleblockhalf) {
+            return doubleblockhalf == DoubleBlockHalf.LOWER && direction == Direction.DOWN && !blockState.canSurvive(levelReader, blockPos) ? Blocks.AIR.defaultBlockState() : super.updateShape(blockState, levelReader, scheduledTickAccess, blockPos, direction, neighborPos, neighborState, random);
         } else {
             return Blocks.AIR.defaultBlockState();
         }
@@ -117,7 +117,7 @@ public class ReassemblyUnitBlock extends BaseEntityBlock {
         Level level = context.getLevel();
         Direction playerFacing = context.getHorizontalDirection();
 
-        if (pos.getY() < level.getMaxBuildHeight() - 1 && level.getBlockState(pos.above()).canBeReplaced(context)) {
+        if (pos.getY() < level.getMaxY() - 1 && level.getBlockState(pos.above()).canBeReplaced(context)) {
             return this.defaultBlockState()
                     .setValue(HALF, DoubleBlockHalf.LOWER)
                     .setValue(FACING, playerFacing.getOpposite());
@@ -129,11 +129,6 @@ public class ReassemblyUnitBlock extends BaseEntityBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, HALF, REASSEMBLE_STAGE);
-    }
-
-    @Override
-    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     public ReassemblyUnitBlockEntity getMainPart(BlockState blockState, BlockPos pos, Level level) {
@@ -148,9 +143,9 @@ public class ReassemblyUnitBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected @NotNull ItemInteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos pos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
-        if (level.isClientSide) {
-            return ItemInteractionResult.FAIL;
+    protected @NotNull InteractionResult useItemOn(ItemStack itemStack, BlockState blockState, Level level, BlockPos pos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+        if (level.isClientSide()) {
+            return InteractionResult.FAIL;
         }
 
         pos = blockState.getValue(HALF) == DoubleBlockHalf.UPPER
@@ -192,9 +187,9 @@ public class ReassemblyUnitBlock extends BaseEntityBlock {
                             simpleContainer.setItem(0, slot0);
                             simpleContainer.setItem(1, slot1);
                         } else {
-                            player.displayClientMessage(Component.translatable("message.mega_showdown.not_enough_cells_core")
-                                    .withStyle(ChatFormatting.RED), true);
-                            return ItemInteractionResult.FAIL;
+                            player.sendOverlayMessage(Component.translatable("message.mega_showdown.not_enough_cells_core")
+                                    .withStyle(ChatFormatting.RED));
+                            return InteractionResult.FAIL;
                         }
 
                         itemStack.set(MegaShowdownDataComponents.INVENTORY.get(), inventoryStorage.save(registryAccess, simpleContainer));
@@ -222,10 +217,10 @@ public class ReassemblyUnitBlock extends BaseEntityBlock {
                         itemStack.set(DataComponents.CUSTOM_NAME, Component.translatable("item.mega_showdown.zygarde_cube.empty"));
                         itemStack.remove(MegaShowdownDataComponents.POKEMON_STORAGE.get());
                     }
-                    return ItemInteractionResult.SUCCESS;
+                    return InteractionResult.SUCCESS;
                 } else {
-                    player.displayClientMessage(Component.translatable("message.mega_showdown.machine_being_used")
-                            .withStyle(ChatFormatting.RED), true);
+                    player.sendOverlayMessage(Component.translatable("message.mega_showdown.machine_being_used")
+                            .withStyle(ChatFormatting.RED));
                 }
             } else if (itemStack.getItem() instanceof PokeBallItem pokeBall) {
                 if (blockEntity.isFinished()) {
@@ -248,17 +243,17 @@ public class ReassemblyUnitBlock extends BaseEntityBlock {
                     Cobblemon.INSTANCE.getStorage().getParty((ServerPlayer) player).add(zygarde);
                     itemStack.consume(1, player);
                     blockEntity.setStage(ReassemblyUnitBlockEntity.ReassembleStage.IDLE);
-                    return ItemInteractionResult.SUCCESS;
+                    return InteractionResult.SUCCESS;
                 }
             }
         }
 
-        return ItemInteractionResult.FAIL;
+        return InteractionResult.FAIL;
     }
 
     @Override
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState blockState, BlockEntityType<T> blockEntityType) {
-        return level.isClientSide ? null : createTickerHelper(blockEntityType, MegaShowdownBlockEntities.REASSEMBLY_UNIT_ENTITY.get(), ReassemblyUnitBlockEntity::tick);
+        return level.isClientSide() ? null : createTickerHelper(blockEntityType, MegaShowdownBlockEntities.REASSEMBLY_UNIT_ENTITY.get(), ReassemblyUnitBlockEntity::tick);
     }
 
     @Override

@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "cobblemon:grass_gem"
-  },
+  "ingredient": "cobblemon:grass_gem",
   "result": {
     "id": "mega_showdown:grass_tera_shard",
     "count": 2

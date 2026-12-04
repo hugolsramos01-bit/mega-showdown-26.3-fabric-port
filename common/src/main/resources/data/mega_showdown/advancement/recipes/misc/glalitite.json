@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:glalitite"
+        "recipes": "mega_showdown:glalitite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

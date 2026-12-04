@@ -1,18 +1,10 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "#": {
-      "item": "minecraft:diamond"
-    },
-    "b": {
-      "item": "minecraft:poppy"
-    },
-    "l": {
-      "item": "minecraft:netherite_ingot"
-    },
-    "e": {
-      "item": "mega_showdown:mega_stone"
-    }
+    "#": "minecraft:diamond",
+    "b": "minecraft:poppy",
+    "l": "minecraft:netherite_ingot",
+    "e": "mega_showdown:mega_stone"
   },
   "pattern": [" b ", "lel", " # "],
   "result": {

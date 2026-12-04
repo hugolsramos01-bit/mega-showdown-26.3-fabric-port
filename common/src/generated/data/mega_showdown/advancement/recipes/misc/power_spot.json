@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:power_spot"
+        "recipes": "mega_showdown:power_spot"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

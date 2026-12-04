@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:n_lunarizer"
+        "recipes": "mega_showdown:n_lunarizer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

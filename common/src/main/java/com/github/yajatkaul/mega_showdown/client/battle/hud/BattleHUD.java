@@ -19,7 +19,7 @@ import com.github.yajatkaul.mega_showdown.config.MegaShowdownConfig;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import org.jetbrains.annotations.Nullable;
@@ -150,7 +150,7 @@ public class BattleHUD {
                     if (pokemon.heldItem().isEmpty()) {
                         pokemonMemory.setItem("");
                     } else if (pokemonMemory.getItem() == null) { // Too many weird edge cases involving items, the packets will always be correct so skip this if its already been done.
-                        pokemonMemory.setItem(pokemon.heldItem().getDescriptionId());
+                        pokemonMemory.setItem(pokemon.heldItem().getItem().getDescriptionId());
                     }
 
                     PersistentStatusContainer status = pokemon.getStatus();
@@ -415,7 +415,7 @@ public class BattleHUD {
                         ActiveClientBattlePokemon pokemon = getPokemon(battle, owned);
                         if (pokemon != null && pokemon.getBattlePokemon() != null) {
                             BattlePokemonMemory mem = memory.computeIfAbsent(pokemon.getBattlePokemon().getUuid(), BattlePokemonMemory::new);
-                            mem.setItem(CobblemonItems.LIFE_ORB);
+                            mem.setItem(CobblemonItems.LIFE_ORB.getDescriptionId());
                         }
                     }
                 }
@@ -423,7 +423,7 @@ public class BattleHUD {
         }
     }
 
-    public static void hudCallback(GuiGraphics context, DeltaTracker counter) {
+    public static void hudCallback(GuiGraphicsExtractor context, DeltaTracker counter) {
         ClientBattle battle = CobblemonClient.INSTANCE.getBattle();
         if (battle == null) {
             memory.clear();
@@ -433,7 +433,7 @@ public class BattleHUD {
             return;
         }
 
-        if (Minecraft.getInstance().player != null && Minecraft.renderNames()) {
+        if (Minecraft.getInstance().player != null) {
             int time = Minecraft.getInstance().player.tickCount;
             if (time != prevTime) {
                 tickLocalBattleInfo();
@@ -448,12 +448,12 @@ public class BattleHUD {
 
             for (TeamPreviewWidget widget : teamPreviews) {
                 widget.realignToScreen();
-                widget.render(context, mouseX, mouseY, tickDelta);
+                widget.extractRenderState(context, mouseX, mouseY, tickDelta);
             }
         }
     }
 
-    public static void drawStatChanges(GuiGraphics context, ActiveClientBattlePokemon pokemon, boolean isLeft, int rank, boolean isCompact) {
+    public static void drawStatChanges(GuiGraphicsExtractor context, ActiveClientBattlePokemon pokemon, boolean isLeft, int rank, boolean isCompact) {
         BattlePokemonMemory mem = getMemory(pokemon);
         if (!MegaShowdownConfig.showStatChanges || mem == null) return;
 

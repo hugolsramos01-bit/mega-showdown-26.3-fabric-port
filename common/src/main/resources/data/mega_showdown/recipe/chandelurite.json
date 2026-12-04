@@ -1,18 +1,10 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "#": {
-      "item": "minecraft:diamond"
-    },
-    "b": {
-      "item": "cobblemon:ghost_gem"
-    },
-    "l": {
-      "item": "minecraft:lantern"
-    },
-    "e": {
-      "item": "mega_showdown:mega_stone"
-    }
+    "#": "minecraft:diamond",
+    "b": "cobblemon:ghost_gem",
+    "l": "minecraft:lantern",
+    "e": "mega_showdown:mega_stone"
   },
   "pattern": [" b ", "lel", " # "],
   "result": {

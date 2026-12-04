@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:aggroniite"
+        "recipes": "mega_showdown:aggronite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "mega_showdown:aggroniite"
+      "mega_showdown:aggronite"
     ]
   }
 }

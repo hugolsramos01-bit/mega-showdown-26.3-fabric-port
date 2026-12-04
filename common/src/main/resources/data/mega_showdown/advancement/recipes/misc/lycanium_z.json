@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:lycanium_z"
+        "recipes": "mega_showdown:lycanium_z"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

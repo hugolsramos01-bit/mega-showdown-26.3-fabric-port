@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:hapus_z_ring"
+        "recipes": "mega_showdown:hapus_z_ring"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

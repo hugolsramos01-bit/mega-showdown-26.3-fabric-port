@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "cobblemon:dark_gem"
-  },
+  "ingredient": "cobblemon:dark_gem",
   "result": {
     "id": "mega_showdown:dark_tera_shard",
     "count": 2

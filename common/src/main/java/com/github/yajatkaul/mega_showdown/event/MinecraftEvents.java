@@ -19,6 +19,7 @@ public class MinecraftEvents {
             MegaShowdownDatapackRegister.registerShowdownDatapackItems(minecraftServer);
             ShowdownItemsLoad.load();
         });
+        LifecycleEvent.SERVER_STOPPED.register(server -> MaxGimmick.clearScalingAnimations());
 
         TickEvent.SERVER_PRE.register(MaxGimmick::updateScalingAnimations);
 

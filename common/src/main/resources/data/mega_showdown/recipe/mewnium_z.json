@@ -7,12 +7,8 @@
     " f "
   ],
   "key": {
-    "f": {
-      "item": "cobblemon:psychic_seed"
-    },
-    "l": {
-      "item": "mega_showdown:psychium_z"
-    }
+    "f": "cobblemon:psychic_seed",
+    "l": "mega_showdown:psychium_z"
   },
   "result": {
     "id": "mega_showdown:mewnium_z"

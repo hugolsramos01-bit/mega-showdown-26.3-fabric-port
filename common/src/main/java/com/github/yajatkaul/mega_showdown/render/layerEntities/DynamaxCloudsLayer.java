@@ -2,6 +2,8 @@ package com.github.yajatkaul.mega_showdown.render.layerEntities;
 
 import com.cobblemon.mod.common.client.entity.PokemonClientDelegate;
 import com.cobblemon.mod.common.client.render.MatrixWrapper;
+import com.cobblemon.mod.common.client.render.block.LayerGeometryCapture;
+import com.cobblemon.mod.common.client.render.block.ModelGeometryCapture;
 import com.cobblemon.mod.common.client.render.models.blockbench.PosableModel;
 import com.cobblemon.mod.common.client.render.models.blockbench.repository.RenderContext;
 import com.cobblemon.mod.common.client.render.models.blockbench.repository.VaryingModelRepository;
@@ -11,29 +13,28 @@ import com.github.yajatkaul.mega_showdown.api.codec.sizer.LayerCodec;
 import com.github.yajatkaul.mega_showdown.render.LayerDataLoader;
 import com.github.yajatkaul.mega_showdown.render.layerEntities.states.DmaxHatState;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import kotlin.Unit;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import org.joml.Matrix4f;
 
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
 public class DynamaxCloudsLayer extends LayerEntity {
-    private final ResourceLocation poserId = ResourceLocation.fromNamespaceAndPath("cobblemon", "dmax_clouds");
+    private final Identifier poserId = Identifier.fromNamespaceAndPath("cobblemon", "dmax_clouds");
     private final Set<String> aspects = new HashSet<>();
 
     public DynamaxCloudsLayer() {
         super(new DmaxHatState());
     }
 
-    @Override
-    public void render(RenderContext context, PokemonClientDelegate clientDelegate, PokemonEntity entity, Pokemon pokemon, float entityYaw, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
-        super.render(context, clientDelegate, entity, pokemon, entityYaw, poseStack, buffer, packedLight);
+    public void submit(RenderContext context, PokemonClientDelegate clientDelegate, PokemonEntity entity, Pokemon pokemon, PoseStack poseStack, SubmitNodeCollector collector, int packedLight) {
+        updateAnimTime();
 
         if (entity.getPokemon().getSpecies().getName().equals("Calyrex")) {
             aspects.add("blue");
@@ -57,10 +58,8 @@ public class DynamaxCloudsLayer extends LayerEntity {
         // Get model and texture
         PosableModel model = VaryingModelRepository.INSTANCE.getPoser(poserId, state);
         model.context = context;
-        ResourceLocation texture = VaryingModelRepository.INSTANCE.getTexture(poserId, state);
-        VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityCutout(texture));
+        Identifier texture = VaryingModelRepository.INSTANCE.getTexture(poserId, state);
 
-        model.setBufferProvider(buffer);
         state.setCurrentModel(model);
 
         // Setup context
@@ -74,8 +73,8 @@ public class DynamaxCloudsLayer extends LayerEntity {
         poseStack.pushPose();
 
         poseStack.mulPose(headLocator.getMatrix());
-        poseStack.mulPose(Axis.XP.rotationDegrees(180));
-        poseStack.mulPose(Axis.YP.rotationDegrees(180));
+        poseStack.mulPose(Axis.XP.rotationDegrees(180).get(new Matrix4f()));
+        poseStack.mulPose(Axis.YP.rotationDegrees(180).get(new Matrix4f()));
 
         poseStack.translate(0.08, 0.0, 0.0);
 
@@ -85,9 +84,9 @@ public class DynamaxCloudsLayer extends LayerEntity {
             });
 
             settings.rotation().ifPresent((rotation) -> {
-                poseStack.mulPose(Axis.XP.rotationDegrees(rotation.get(0)));
-                poseStack.mulPose(Axis.YP.rotationDegrees(rotation.get(1)));
-                poseStack.mulPose(Axis.ZP.rotationDegrees(rotation.get(2)));
+                poseStack.mulPose(Axis.XP.rotationDegrees(rotation.get(0)).get(new Matrix4f()));
+                poseStack.mulPose(Axis.YP.rotationDegrees(rotation.get(1)).get(new Matrix4f()));
+                poseStack.mulPose(Axis.ZP.rotationDegrees(rotation.get(2)).get(new Matrix4f()));
             });
 
             settings.scale().ifPresent((scale) -> {
@@ -105,18 +104,21 @@ public class DynamaxCloudsLayer extends LayerEntity {
                 0F,
                 0F
         );
-        // Render
-        model.render(context, poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, -0x1);
-
+        ModelGeometryCapture geometry = new ModelGeometryCapture();
+        LayerGeometryCapture layerCapture = new LayerGeometryCapture();
         model.withLayerContext(
-                buffer,
+                layerCapture,
                 state,
                 VaryingModelRepository.INSTANCE.getLayers(poserId, state),
                 () -> {
-                    model.render(context, poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, -0x1);
+                    model.render(context, new PoseStack(), geometry, packedLight, OverlayTexture.NO_OVERLAY, -0x1);
                     return Unit.INSTANCE;
                 }
         );
+        var frozenGeometry = geometry.freeze();
+        collector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(texture),
+                (capturedPose, consumer) -> frozenGeometry.draw(capturedPose, consumer));
+        layerCapture.freeze().forEach(layer -> layer.submit(poseStack, collector));
         model.setDefault();
         poseStack.popPose();
     }

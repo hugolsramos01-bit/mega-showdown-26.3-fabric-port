@@ -7,21 +7,11 @@
     " c "
   ],
   "key": {
-    "a": {
-      "item": "cobblemon:grass_gem"
-    },
-    "b": {
-      "item": "cobblemon:psychic_gem"
-    },
-    "c": {
-      "item": "cobblemon:water_gem"
-    },
-    "d": {
-      "item": "cobblemon:electric_gem"
-    },
-    "l": {
-      "item": "mega_showdown:fairium_z"
-    }
+    "a": "cobblemon:grass_gem",
+    "b": "cobblemon:psychic_gem",
+    "c": "cobblemon:water_gem",
+    "d": "cobblemon:electric_gem",
+    "l": "mega_showdown:fairium_z"
   },
   "result": {
     "id": "mega_showdown:tapunium_z"

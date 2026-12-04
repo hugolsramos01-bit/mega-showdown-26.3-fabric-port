@@ -1,0 +1,68 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "mega_showdown:item/maxie_glasses"
+        }
+      },
+      {
+        "when": [
+          "head"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "mega_showdown:item/maxie_glasses_3d"
+        }
+      },
+      {
+        "when": [
+          "ground"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "mega_showdown:item/maxie_glasses"
+        }
+      },
+      {
+        "when": [
+          "fixed"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "mega_showdown:item/maxie_glasses"
+        }
+      },
+      {
+        "when": [
+          "firstperson_lefthand",
+          "firstperson_righthand"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "mega_showdown:item/maxie_glasses"
+        }
+      },
+      {
+        "when": [
+          "thirdperson_lefthand",
+          "thirdperson_righthand"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "mega_showdown:item/maxie_glasses"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "mega_showdown:item/maxie_glasses_3d"
+    }
+  }
+}

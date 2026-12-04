@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:keystone_block"
+        "recipes": "mega_showdown:keystone_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,18 +1,10 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "#": {
-      "item": "minecraft:diamond"
-    },
-    "l": {
-      "item": "minecraft:feather"
-    },
-    "q": {
-      "item": "cobblemon:fighting_gem"
-    },
-    "e": {
-      "item": "mega_showdown:mega_stone"
-    }
+    "#": "minecraft:diamond",
+    "l": "minecraft:feather",
+    "q": "cobblemon:fighting_gem",
+    "e": "mega_showdown:mega_stone"
   },
   "pattern": [" q ", "lel", " # "],
   "result": {

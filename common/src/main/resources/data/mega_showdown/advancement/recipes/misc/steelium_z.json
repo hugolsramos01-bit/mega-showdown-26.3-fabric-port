@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:steelium_z"
+        "recipes": "mega_showdown:steelium_z"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

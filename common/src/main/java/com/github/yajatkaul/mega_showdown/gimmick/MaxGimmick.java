@@ -42,7 +42,7 @@ public record MaxGimmick(
         pokemon.getEntity().setGlowingTag(false);
 
         float startScale = pokemon.getScaleModifier();
-        float targetScale = pokemon.getPersistentData().getFloat("orignal_size");
+        float targetScale = pokemon.getPersistentData().getFloatOr("orignal_size", 0.0f);
         if (targetScale == 0) {
             return;
         }
@@ -64,7 +64,7 @@ public record MaxGimmick(
 
             if (pokemon.getEntity() == null) {
                 iterator.remove();
-                pokemon.setScaleModifier(pokemon.getPersistentData().getFloat("orignal_size"));
+                pokemon.setScaleModifier(pokemon.getPersistentData().getFloatOr("orignal_size", 0.0f));
                 continue;
             }
 
@@ -77,6 +77,20 @@ public record MaxGimmick(
                 iterator.remove();
             }
         }
+    }
+
+    /** Restores every Pokémon before dropping references when an integrated or dedicated server stops. */
+    public static void clearScalingAnimations() {
+        for (Map.Entry<Pokemon, ScalingData> entry : ACTIVE_SCALING_ANIMATIONS.entrySet()) {
+            Pokemon pokemon = entry.getKey();
+            float originalScale = pokemon.getPersistentData().getFloatOr(
+                    "orignal_size", entry.getValue().targetScale);
+            pokemon.setScaleModifier(originalScale);
+            if (pokemon.getEntity() != null) {
+                pokemon.getEntity().setGlowingTag(false);
+            }
+        }
+        ACTIVE_SCALING_ANIMATIONS.clear();
     }
 
     private static class ScalingData {

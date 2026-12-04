@@ -2,6 +2,7 @@
   "parent": "mega_showdown:item/mega_bracelet_3d",
   "gui_light": "front",
   "textures": {
+    "particle": "#2",
     "2": "mega_showdown:item/mega_bracelet_yellow_3d"
   }
 }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:mega_bracelet_pink"
+        "recipes": "mega_showdown:mega_bracelet_pink"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -3,7 +3,7 @@ package com.github.yajatkaul.mega_showdown.utils
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.net.messages.client.animation.PlayPosableAnimationPacket
 import com.cobblemon.mod.common.net.messages.client.effect.SpawnSnowstormEntityParticlePacket
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.Entity
 
 class PokemonBehaviourHelper {
@@ -21,7 +21,7 @@ class PokemonBehaviourHelper {
 
         fun snowStormPartileSpawner(
             entity: PokemonEntity,
-            particleId: ResourceLocation,
+            particleId: Identifier,
             source: List<String>?,
             targetEntity: PokemonEntity?,
             target: List<String>?

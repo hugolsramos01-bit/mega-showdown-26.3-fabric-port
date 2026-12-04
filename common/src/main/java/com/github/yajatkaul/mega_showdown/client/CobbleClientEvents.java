@@ -15,7 +15,7 @@ import com.github.yajatkaul.mega_showdown.networking.server.packet.UltraBurstPac
 import dev.architectury.networking.NetworkManager;
 import kotlin.Unit;
 import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.joml.Vector3f;
 
 import java.util.Objects;
@@ -36,7 +36,7 @@ public class CobbleClientEvents {
 
         if (MegaShowdownConfig.outSideMega && WheelDataClient.shouldMega) {
             InteractWheelOption wheelOption = new InteractWheelOption(
-                    ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/interact/mega_evolve_wheel.png"),
+                    Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/interact/mega_evolve_wheel.png"),
                     null,
                     WheelDataClient.canMega,
                     "mega_showdown.ui.mega_evolve",
@@ -52,7 +52,7 @@ public class CobbleClientEvents {
         }
         if (MegaShowdownConfig.outSideUltraBurst && WheelDataClient.shouldUltra) {
             InteractWheelOption wheelOption = new InteractWheelOption(
-                    ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/interact/ultra_burst_wheel.png"),
+                    Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/interact/ultra_burst_wheel.png"),
                     null,
                     WheelDataClient.canUltra,
                     "mega_showdown.ui.ultra_burst",
@@ -68,7 +68,7 @@ public class CobbleClientEvents {
         }
         if (WheelDataClient.shouldPrimal) {
             InteractWheelOption wheelOption = new InteractWheelOption(
-                    ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/interact/" + (pokemon.getSpecies().getName().equals("Kyogre") ? "kyogre_primal.png" : "groudon_primal.png")),
+                    Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/interact/" + (pokemon.getSpecies().getName().equals("Kyogre") ? "kyogre_primal.png" : "groudon_primal.png")),
                     null,
                     WheelDataClient.canPrimal,
                     "mega_showdown.ui.primal",
@@ -84,7 +84,7 @@ public class CobbleClientEvents {
         }
         if (WheelDataClient.shouldCrown) {
             InteractWheelOption wheelOption = new InteractWheelOption(
-                    ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/interact/"  + (pokemon.getSpecies().getName().equals("Zacian") ? "zacian_crown.png" : "zamazenta_crown.png")),
+                    Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/interact/"  + (pokemon.getSpecies().getName().equals("Zacian") ? "zacian_crown.png" : "zamazenta_crown.png")),
                     null,
                     WheelDataClient.canCrown,
                     "mega_showdown.ui.crown",
@@ -101,6 +101,6 @@ public class CobbleClientEvents {
     }
 
     private static void closeGUI() {
-        Minecraft.getInstance().setScreen(null);
+        Minecraft.getInstance().gui.setScreen(null);
     }
 }

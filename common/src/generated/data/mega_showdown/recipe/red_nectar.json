@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "H": {
-      "item": "minecraft:honeycomb"
-    },
-    "R": {
-      "item": "minecraft:rose_bush"
-    }
+    "H": "minecraft:honeycomb",
+    "R": "minecraft:rose_bush"
   },
   "pattern": [
     "   ",

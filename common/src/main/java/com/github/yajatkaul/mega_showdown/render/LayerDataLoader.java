@@ -6,18 +6,15 @@ import com.github.yajatkaul.mega_showdown.api.codec.sizer.LayerCodec;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
-import net.minecraft.util.profiling.ProfilerFiller;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.InputStreamReader;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.Executor;
 
 public class LayerDataLoader implements ResourceManagerReloadListener {
     public static final HashMap<String, SizerRegStruct> LAYER_REGISTRY = new HashMap<>();
@@ -34,14 +31,17 @@ public class LayerDataLoader implements ResourceManagerReloadListener {
     }
 
     public static void load() {
-        ResourceManager rm = Minecraft.getInstance().getResourceManager();
+        load(Minecraft.getInstance().getResourceManager());
+    }
+
+    private static void load(ResourceManager rm) {
 
         LAYER_REGISTRY.clear();
 
-        Collection<ResourceLocation> resources =
+        Collection<Identifier> resources =
                 rm.listResources(DIRECTORY, path -> path.getPath().endsWith(".json")).keySet();
 
-        for (ResourceLocation id : resources) {
+        for (Identifier id : resources) {
             try (var stream = rm.getResource(id).get().open()) {
                 LayerCodec codec = LayerCodec.CODEC.parse(
                         JsonOps.INSTANCE,
@@ -65,14 +65,8 @@ public class LayerDataLoader implements ResourceManagerReloadListener {
     }
 
     @Override
-    public @NotNull CompletableFuture<Void> reload(PreparationBarrier preparationBarrier, ResourceManager resourceManager, ProfilerFiller profilerFiller, ProfilerFiller profilerFiller2, Executor executor, Executor executor2) {
-        load();
-        return ResourceManagerReloadListener.super.reload(preparationBarrier, resourceManager, profilerFiller, profilerFiller2, executor, executor2);
-    }
-
-    @Override
     public void onResourceManagerReload(ResourceManager resourceManager) {
-
+        load(resourceManager);
     }
 
     @Override

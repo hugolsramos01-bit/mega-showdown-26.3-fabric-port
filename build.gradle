@@ -1,8 +1,8 @@
 plugins {
-    id 'dev.architectury.loom' version '1.11-SNAPSHOT' apply false
-    id 'architectury-plugin' version '3.4-SNAPSHOT'
+    id 'dev.architectury.loom-no-remap' version '1.17.493' apply false
+    id 'architectury-plugin' version '3.5.170'
     id 'com.github.johnrengelman.shadow' version '8.1.1' apply false
-    id 'org.jetbrains.kotlin.jvm' version '2.2.10'
+    id 'org.jetbrains.kotlin.jvm' version '2.4.20'
     id 'co.uzzu.dotenv.gradle'
     id "me.modmuss50.mod-publish-plugin" version "1.1.0"
 }
@@ -16,8 +16,10 @@ allprojects {
     version = rootProject.mod_version
 }
 
+def cobblemonSourceDir = findProperty('cobblemonRepo') ?: new File(rootDir, '../cobblemon-26.3-port').absolutePath
+
 subprojects {
-    apply plugin: 'dev.architectury.loom'
+    apply plugin: 'dev.architectury.loom-no-remap'
     apply plugin: 'architectury-plugin'
     apply plugin: 'maven-publish'
     apply plugin: 'org.jetbrains.kotlin.jvm'
@@ -27,7 +29,11 @@ subprojects {
     }
 
     repositories {
+        mavenLocal()
         mavenCentral()
+        if (file("${cobblemonSourceDir}/deps").isDirectory()) {
+            maven { url = uri("${cobblemonSourceDir}/deps") }
+        }
         maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
         maven {
             name = "cobblemonSnapshots"
@@ -47,22 +53,41 @@ subprojects {
             name = "Modrinth"
             url = "https://api.modrinth.com/maven"
         }
+        ivy {
+            name = "AccessoriesFabric26_3Fork"
+            url = uri("https://github.com/roggy666/accessories-26.3/releases/download/Fabric-26.3")
+            patternLayout { artifact("[artifact]-[revision].[ext]") }
+            metadataSources { artifact() }
+        }
+        ivy {
+            name = "OwoFabric26_3Fork"
+            url = uri("https://github.com/roggy666/owo-lib-26.3/releases/download/Fabric-26.3")
+            patternLayout { artifact("[artifact]-[revision].[ext]") }
+            metadataSources { artifact() }
+        }
     }
 
     dependencies {
         minecraft "net.minecraft:minecraft:$rootProject.minecraft_version"
-        mappings loom.officialMojangMappings()
     }
 
     java {
         withSourcesJar()
 
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
+        sourceCompatibility = JavaVersion.VERSION_25
+        targetCompatibility = JavaVersion.VERSION_25
+    }
+
+    kotlin {
+        jvmToolchain(25)
+    }
+
+    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+        compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_25)
     }
 
     tasks.withType(JavaCompile).configureEach {
-        it.options.release = 21
+        it.options.release = 25
     }
 
     publishing {
@@ -108,14 +133,14 @@ publishMods {
         projectId = project.curseforge_id
         clientRequired = true
         serverRequired = true
-        minecraftVersions.add("1.21.1")
+        minecraftVersions.add("26.3")
         projectSlug = "cobblemon-mega-showdown"
     }
 
     def mrOptions = modrinthOptions {
         accessToken = modrinthToken
         projectId = project.modrinth_id
-        minecraftVersions.add("1.21.1")
+        minecraftVersions.add("26.3")
     }
 
     curseforge("curseforgeFabric") {
@@ -139,23 +164,33 @@ publishMods {
         requires("owo-lib")
     }
 
-    curseforge("curseforgeNeoForge") {
-        from cfOptions
-        file project(":neoforge")
-        modLoaders.add("neoforge")
-        requires("cobblemon")
-        requires("accessories")
-        requires("architectury-api")
-        requires("owo-lib")
+    if (project.findProject(":neoforge") != null) {
+        curseforge("curseforgeNeoForge") {
+            from cfOptions
+            file project(":neoforge")
+            modLoaders.add("neoforge")
+            requires("cobblemon")
+            requires("accessories")
+            requires("architectury-api")
+            requires("owo-lib")
+        }
+        modrinth("modrinthNeoForge") {
+            from mrOptions
+            file project(":neoforge")
+            modLoaders.add("neoforge")
+            requires("cobblemon")
+            requires("accessories")
+            requires("architectury-api")
+            requires("owo-lib")
+        }
     }
-    modrinth("modrinthNeoForge") {
-        from mrOptions
-        file project(":neoforge")
-        modLoaders.add("neoforge")
-        requires("cobblemon")
-        requires("accessories")
-        requires("architectury-api")
-        requires("owo-lib")
+
+    // Never publish this community fork to the original project's platform IDs.
+    // Releases require a separately configured destination and explicit review.
+    tasks.configureEach {
+        if (name.startsWith("publishMods")) {
+            enabled = false
+        }
     }
 
     discord {

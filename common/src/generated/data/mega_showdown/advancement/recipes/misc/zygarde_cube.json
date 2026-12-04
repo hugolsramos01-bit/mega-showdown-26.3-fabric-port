@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:zygarde_cube"
+        "recipes": "mega_showdown:zygarde_cube"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:gladion_z_power_ring"
+        "recipes": "mega_showdown:gladion_z_power_ring"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

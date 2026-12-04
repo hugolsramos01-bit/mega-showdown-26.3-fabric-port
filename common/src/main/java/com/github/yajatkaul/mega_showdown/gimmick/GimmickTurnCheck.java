@@ -7,7 +7,7 @@ import com.github.yajatkaul.mega_showdown.config.MegaShowdownConfig;
 import com.github.yajatkaul.mega_showdown.tag.MegaShowdownTags;
 import com.github.yajatkaul.mega_showdown.utils.AccessoriesUtils;
 import com.github.yajatkaul.mega_showdown.utils.PlayerUtils;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -16,33 +16,33 @@ public class GimmickTurnCheck {
     public static void check(ServerPlayer player) {
         GeneralPlayerData data = Cobblemon.INSTANCE.getPlayerDataManager().getGenericData(player);
 
-        if (PlayerUtils.isBlockNearby(player, MegaShowdownTags.Blocks.POWER_SPOT, MegaShowdownConfig.powerSpotRange)
-                || MegaShowdownConfig.dynamaxAnywhere) {
-            if (hasGimmick(ShowdownMoveset.Gimmick.DYNAMAX, player)) {
-                data.getKeyItems().add(ResourceLocation.fromNamespaceAndPath("cobblemon", "dynamax_band"));
-            } else {
-                data.getKeyItems().remove(ResourceLocation.fromNamespaceAndPath("cobblemon", "dynamax_band"));
-            }
+        Identifier dynamaxBand = Identifier.fromNamespaceAndPath("cobblemon", "dynamax_band");
+        boolean hasDynamaxAccess = MegaShowdownConfig.dynamax
+                && hasGimmick(ShowdownMoveset.Gimmick.DYNAMAX, player);
+        boolean canDynamax = hasDynamaxAccess && (MegaShowdownConfig.dynamaxAnywhere
+                || PlayerUtils.isBlockNearby(player, MegaShowdownTags.Blocks.POWER_SPOT, MegaShowdownConfig.powerSpotRange));
+        if (canDynamax) {
+            data.getKeyItems().add(dynamaxBand);
         } else {
-            data.getKeyItems().remove(ResourceLocation.fromNamespaceAndPath("cobblemon", "dynamax_band"));
+            data.getKeyItems().remove(dynamaxBand);
         }
 
         if (hasGimmick(ShowdownMoveset.Gimmick.TERASTALLIZATION, player)) {
-            data.getKeyItems().add(ResourceLocation.fromNamespaceAndPath("cobblemon", "tera_orb"));
+            data.getKeyItems().add(Identifier.fromNamespaceAndPath("cobblemon", "tera_orb"));
         } else {
-            data.getKeyItems().remove(ResourceLocation.fromNamespaceAndPath("cobblemon", "tera_orb"));
+            data.getKeyItems().remove(Identifier.fromNamespaceAndPath("cobblemon", "tera_orb"));
         }
 
         if (hasGimmick(ShowdownMoveset.Gimmick.MEGA_EVOLUTION, player)) {
-            data.getKeyItems().add(ResourceLocation.fromNamespaceAndPath("cobblemon", "key_stone"));
+            data.getKeyItems().add(Identifier.fromNamespaceAndPath("cobblemon", "key_stone"));
         } else {
-            data.getKeyItems().remove(ResourceLocation.fromNamespaceAndPath("cobblemon", "key_stone"));
+            data.getKeyItems().remove(Identifier.fromNamespaceAndPath("cobblemon", "key_stone"));
         }
 
         if (hasGimmick(ShowdownMoveset.Gimmick.Z_POWER, player)) {
-            data.getKeyItems().add(ResourceLocation.fromNamespaceAndPath("cobblemon", "z_ring"));
+            data.getKeyItems().add(Identifier.fromNamespaceAndPath("cobblemon", "z_ring"));
         } else {
-            data.getKeyItems().remove(ResourceLocation.fromNamespaceAndPath("cobblemon", "z_ring"));
+            data.getKeyItems().remove(Identifier.fromNamespaceAndPath("cobblemon", "z_ring"));
         }
     }
 

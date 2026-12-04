@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:scizorite"
+        "recipes": "mega_showdown:scizorite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

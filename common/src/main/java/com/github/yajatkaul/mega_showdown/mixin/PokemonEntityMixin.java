@@ -44,7 +44,7 @@ public abstract class PokemonEntityMixin implements PokemonEntityDuck {
     private void cancelRecallDuringEvolution(CallbackInfoReturnable<CompletableFuture<Pokemon>> cir) {
         PokemonEntity self = (PokemonEntity) (Object) this;
 
-        boolean form_changing = self.getPokemon().getPersistentData().getBoolean("form_changing");
+        boolean form_changing = self.getPokemon().getPersistentData().getBooleanOr("form_changing", false);
         if (form_changing) {
             CompletableFuture<Pokemon> future = new CompletableFuture<>();
             future.complete(self.getPokemon());
@@ -97,7 +97,7 @@ public abstract class PokemonEntityMixin implements PokemonEntityDuck {
         PokemonEntity self = (PokemonEntity) (Object) this;
         Pokemon pokemon = self.getPokemon();
 
-        if (pokemon.getPersistentData().getBoolean("form_changing")) {
+        if (pokemon.getPersistentData().getBooleanOr("form_changing", false)) {
             cir.cancel();
         }
     }
@@ -111,7 +111,7 @@ public abstract class PokemonEntityMixin implements PokemonEntityDuck {
         PokemonEntity self = (PokemonEntity) (Object) this;
         Pokemon pokemon = self.getPokemon();
 
-        if (pokemon.getPersistentData().getBoolean("form_changing")) {
+        if (pokemon.getPersistentData().getBooleanOr("form_changing", false)) {
             cir.cancel();
         }
     }

@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "item": "cobblemon:black_apricorn"
-    },
-    "G": {
-      "item": "minecraft:gold_ingot"
-    },
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "S": {
-      "item": "mega_showdown:sparkling_stone_dark"
-    }
+    "A": "cobblemon:black_apricorn",
+    "G": "minecraft:gold_ingot",
+    "I": "minecraft:iron_ingot",
+    "S": "mega_showdown:sparkling_stone_dark"
   },
   "pattern": [
     "GSG",

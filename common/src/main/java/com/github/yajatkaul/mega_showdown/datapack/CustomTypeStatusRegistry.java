@@ -12,7 +12,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 import kotlin.ranges.IntRange;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.PackType;
 import org.jetbrains.annotations.NotNull;
@@ -28,8 +28,8 @@ public class CustomTypeStatusRegistry implements JsonDataRegistry<CustomTypeStat
     }
 
     @Override
-    public @NotNull ResourceLocation getId() {
-        return ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, "mega_showdown/custom_status");
+    public @NotNull Identifier getId() {
+        return Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, "mega_showdown/custom_status");
     }
 
     @Override
@@ -66,7 +66,7 @@ public class CustomTypeStatusRegistry implements JsonDataRegistry<CustomTypeStat
     }
 
     @Override
-    public void reload(@NotNull Map<ResourceLocation, ? extends CustomStatusData> data) {
+    public void reload(@NotNull Map<Identifier, ? extends CustomStatusData> data) {
         data.forEach((identifier, typeData) -> {
             try {
 

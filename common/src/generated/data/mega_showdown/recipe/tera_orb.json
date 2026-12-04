@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "minecraft:blaze_powder"
-    },
-    "D": {
-      "item": "minecraft:diamond"
-    },
-    "E": {
-      "item": "minecraft:ender_pearl"
-    },
-    "G": {
-      "item": "minecraft:glowstone_dust"
-    },
-    "S": {
-      "item": "minecraft:amethyst_shard"
-    }
+    "B": "minecraft:blaze_powder",
+    "D": "minecraft:diamond",
+    "E": "minecraft:ender_pearl",
+    "G": "minecraft:glowstone_dust",
+    "S": "minecraft:amethyst_shard"
   },
   "pattern": [
     "SES",

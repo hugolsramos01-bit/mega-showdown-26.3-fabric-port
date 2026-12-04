@@ -6,20 +6,18 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "block": "mega_showdown:max_mushroom",
-              "condition": "minecraft:block_state_property",
-              "properties": {
-                "age": "2"
-              }
+          "condition": {
+            "block": "mega_showdown:max_mushroom",
+            "type": "minecraft:match_block",
+            "state": {
+              "age": "2"
             }
-          ],
-          "functions": [
+          },
+          "modifier": [
             {
               "add": false,
               "count": 1.0,
-              "function": "minecraft:set_count"
+              "type": "minecraft:set_count"
             }
           ],
           "name": "mega_showdown:max_mushroom"
@@ -32,20 +30,18 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "block": "mega_showdown:max_mushroom",
-              "condition": "minecraft:block_state_property",
-              "properties": {
-                "age": "3"
-              }
+          "condition": {
+            "block": "mega_showdown:max_mushroom",
+            "type": "minecraft:match_block",
+            "state": {
+              "age": "3"
             }
-          ],
-          "functions": [
+          },
+          "modifier": [
             {
               "add": false,
               "count": 3.0,
-              "function": "minecraft:set_count"
+              "type": "minecraft:set_count"
             }
           ],
           "name": "mega_showdown:max_mushroom"

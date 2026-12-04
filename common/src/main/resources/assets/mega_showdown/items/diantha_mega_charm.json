@@ -1,0 +1,68 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "mega_showdown:item/diantha_mega_charm"
+        }
+      },
+      {
+        "when": [
+          "head"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "mega_showdown:item/diantha_mega_charm_3d"
+        }
+      },
+      {
+        "when": [
+          "ground"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "mega_showdown:item/diantha_mega_charm"
+        }
+      },
+      {
+        "when": [
+          "fixed"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "mega_showdown:item/diantha_mega_charm"
+        }
+      },
+      {
+        "when": [
+          "firstperson_lefthand",
+          "firstperson_righthand"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "mega_showdown:item/diantha_mega_charm"
+        }
+      },
+      {
+        "when": [
+          "thirdperson_lefthand",
+          "thirdperson_righthand"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "mega_showdown:item/diantha_mega_charm"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "mega_showdown:item/diantha_mega_charm_3d"
+    }
+  }
+}

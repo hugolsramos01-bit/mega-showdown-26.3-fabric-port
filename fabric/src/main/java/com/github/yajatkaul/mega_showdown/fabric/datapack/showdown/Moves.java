@@ -11,7 +11,7 @@ import com.github.yajatkaul.mega_showdown.utils.datapack.NewMove;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import kotlin.Unit;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -28,7 +28,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public class Moves implements DataRegistry {
-    private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, "mega_showdown/showdown/moves");
+    private static final Identifier ID = Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, "mega_showdown/showdown/moves");
     private static final SimpleObservable<Moves> OBSERVABLE = new SimpleObservable<>();
     public static final Moves INSTANCE = new Moves();
     private final Map<String, String> moveScripts = new HashMap<>();
@@ -64,7 +64,7 @@ public class Moves implements DataRegistry {
 
     @NotNull
     @Override
-    public ResourceLocation getId() {
+    public Identifier getId() {
         return ID;
     }
 

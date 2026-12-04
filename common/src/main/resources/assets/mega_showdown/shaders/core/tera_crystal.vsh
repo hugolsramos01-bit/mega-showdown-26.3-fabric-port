@@ -1,15 +1,16 @@
-#version 150
+#version 330
+#extension GL_ARB_separate_shader_objects : require
 
-in vec3 Position;
-in vec2 UV0;
-in vec3 Normal;
+#include <minecraft:dynamictransforms.glsl>
+#include <minecraft:projection.glsl>
 
-uniform mat4 ModelViewMat;
-uniform mat4 ProjMat;
+layout(location = 0) in vec3 Position;
+layout(location = 2) in vec2 UV0;
+layout(location = 5) in vec3 Normal;
 
-out vec2 vUv;
-out vec3 vNormal;
-out float vDepth;
+layout(location = 0) out vec2 vUv;
+layout(location = 1) out vec3 vNormal;
+layout(location = 2) out float vDepth;
 
 void main() {
     vUv = UV0;
@@ -17,6 +18,5 @@ void main() {
 
     vec4 viewPos = ModelViewMat * vec4(Position, 1.0);
     vDepth = -viewPos.z;
-
     gl_Position = ProjMat * viewPos;
 }

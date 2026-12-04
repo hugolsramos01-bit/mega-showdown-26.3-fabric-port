@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "minecraft:copper_block"
-    },
-    "D": {
-      "item": "minecraft:blaze_powder"
-    },
-    "R": {
-      "item": "minecraft:redstone"
-    },
-    "T": {
-      "item": "minecraft:iron_trapdoor"
-    }
+    "B": "minecraft:copper_block",
+    "D": "minecraft:blaze_powder",
+    "R": "minecraft:redstone",
+    "T": "minecraft:iron_trapdoor"
   },
   "pattern": [
     "BBB",

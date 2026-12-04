@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "P": {
-      "item": "minecraft:blaze_powder"
-    }
+    "L": "minecraft:leather",
+    "P": "minecraft:blaze_powder"
   },
   "pattern": [
     "   ",

@@ -6,15 +6,9 @@
     "bbc"
   ],
   "key": {
-    "a": {
-      "item": "minecraft:nether_star"
-    },
-    "b": {
-      "item": "minecraft:iron_ingot"
-    },
-    "c": {
-      "item": "minecraft:diamond"
-    }
+    "a": "minecraft:nether_star",
+    "b": "minecraft:iron_ingot",
+    "c": "minecraft:diamond"
   },
   "result": {
     "count": 1,

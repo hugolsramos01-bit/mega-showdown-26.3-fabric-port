@@ -10,7 +10,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import kotlin.Unit;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.List;
 import java.util.Optional;
@@ -116,7 +116,7 @@ public record SnowStormParticle(
         };
 
         particle.ifPresentOrElse(particles -> {
-            ResourceLocation particleId = ResourceLocation.tryParse(particles);
+            Identifier particleId = Identifier.tryParse(particles);
 
             if (particleId == null) {
                 MegaShowdown.LOGGER.error(

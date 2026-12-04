@@ -204,7 +204,7 @@ public class AspectUtils {
 
     public static void revertPokemonsIfRequired(Pokemon pokemon, boolean battleStart) {
         if (battleStart) {
-            if (pokemon.getPersistentData().getBoolean(MegaGimmick.IS_MEGA_TAG)) {
+            if (pokemon.getPersistentData().getBooleanOr(MegaGimmick.IS_MEGA_TAG, false)) {
                 pokemon.getPersistentData().remove(MegaGimmick.IS_MEGA_TAG);
                 MegaGimmick.unmegaEvolve(pokemon);
             }
@@ -249,7 +249,8 @@ public class AspectUtils {
             pokemon.getPersistentData().remove("revert_aspects");
         }
 
-        if (pokemon.getPersistentData().getBoolean("is_tera") || pokemon.getAspects().stream().anyMatch((s) -> s.startsWith("msd:tera_"))) {
+        if (pokemon.getPersistentData().getBooleanOr("is_tera", false) || pokemon.getAspects().stream().anyMatch((s) -> s.startsWith("msd:tera_"))) {
+            invalidateTeraVisualTasks(pokemon);
             pokemon.getAspects().stream().filter(a -> a.startsWith("msd:tera_")).forEach(name -> {
                 UnaspectPropertyType.INSTANCE.fromString(name).apply(pokemon);
             });
@@ -266,7 +267,7 @@ public class AspectUtils {
             pokemon.getPersistentData().remove("is_tera");
         }
 
-        if (pokemon.getPersistentData().getBoolean("is_max")) {
+        if (pokemon.getPersistentData().getBooleanOr("is_max", false)) {
             if (pokemon.getAspects().contains("gmax")) {
                 Effect.getEffect("mega_showdown:dynamax").revertEffects(pokemon, List.of("dynamax_form=none"), Optional.empty(), null);
             } else {
@@ -276,14 +277,22 @@ public class AspectUtils {
             if (pokemon.getEntity() != null) {
                 MaxGimmick.startGradualScalingDown(pokemon);
             } else {
-                pokemon.setScaleModifier(pokemon.getPersistentData().getFloat("orignal_size"));
+                pokemon.setScaleModifier(pokemon.getPersistentData().getFloatOr("orignal_size", 0.0f));
             }
             pokemon.getPersistentData().remove("is_max");
         }
 
-        if (pokemon.getPersistentData().getBoolean("form_changing")) {
+        if (pokemon.getPersistentData().getBooleanOr("form_changing", false)) {
             pokemon.getPersistentData().remove("form_changing");
         }
+    }
+
+    /** Invalidates delayed Terastallization visuals when a battle ends or the Pokémon faints. */
+    public static void invalidateTeraVisualTasks(Pokemon pokemon) {
+        pokemon.getPersistentData().putLong("tera_visual_generation",
+                pokemon.getPersistentData().getLongOr("tera_visual_generation", 0L) + 1L);
+        pokemon.getPersistentData().remove("is_tera");
+        UnaspectPropertyType.INSTANCE.fromString("play_tera").apply(pokemon);
     }
 
     public static void updatePackets(BattlePokemon battlePokemon) {

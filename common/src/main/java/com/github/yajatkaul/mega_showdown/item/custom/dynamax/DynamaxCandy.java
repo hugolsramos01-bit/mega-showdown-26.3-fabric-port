@@ -8,7 +8,8 @@ import com.github.yajatkaul.mega_showdown.utils.ParticlesList;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
+import com.cobblemon.mod.common.util.CobblemonInteractionResults;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
@@ -21,16 +22,16 @@ public class DynamaxCandy extends MSDPokemonSelectingItem {
 
     @Nullable
     @Override
-    public InteractionResultHolder<ItemStack> applyToPokemon(@NotNull ServerPlayer player, @NotNull ItemStack itemStack, @NotNull Pokemon pokemon) {
+    public InteractionResult applyToPokemon(@NotNull ServerPlayer player, @NotNull ItemStack itemStack, @NotNull Pokemon pokemon) {
         if (!canUseOnPokemon(itemStack, pokemon)) {
-            return InteractionResultHolder.fail(itemStack);
+            return CobblemonInteractionResults.INSTANCE.fail(itemStack);
         }
 
         if (pokemon.getDmaxLevel() < Cobblemon.config.getMaxDynamaxLevel()) {
             pokemon.setDmaxLevel(pokemon.getDmaxLevel() + 1);
 
-            player.displayClientMessage(Component.translatable("message.mega_showdown.dmax_level_up", pokemon.getDisplayName(false), pokemon.getDmaxLevel())
-                    .withStyle(ChatFormatting.GREEN), true);
+            player.sendOverlayMessage(Component.translatable("message.mega_showdown.dmax_level_up", pokemon.getDisplayName(false), pokemon.getDmaxLevel())
+                    .withStyle(ChatFormatting.GREEN));
 
             if (pokemon.getDmaxLevel() == Cobblemon.config.getMaxDynamaxLevel()) {
                 AdvancementHelper.grantAdvancement(pokemon.getOwnerPlayer(), "dynamax/dynamax_candy_max");
@@ -43,12 +44,12 @@ public class DynamaxCandy extends MSDPokemonSelectingItem {
             }
             itemStack.consume(1, player);
 
-            return InteractionResultHolder.success(itemStack);
+            return CobblemonInteractionResults.INSTANCE.success(itemStack);
         } else {
-            player.displayClientMessage(Component.translatable("message.mega_showdown.dmax_level_cap")
-                    .withStyle(ChatFormatting.RED), true);
+            player.sendOverlayMessage(Component.translatable("message.mega_showdown.dmax_level_cap")
+                    .withStyle(ChatFormatting.RED));
         }
-        return InteractionResultHolder.pass(itemStack);
+        return CobblemonInteractionResults.INSTANCE.pass(itemStack);
     }
 
     @Override

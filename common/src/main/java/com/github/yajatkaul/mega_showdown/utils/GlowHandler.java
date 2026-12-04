@@ -7,6 +7,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.server.ServerScoreboard;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.scores.PlayerTeam;
+import net.minecraft.world.scores.TeamColor;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Locale;
@@ -32,7 +33,7 @@ public class GlowHandler {
             PlayerTeam team = scoreboard.getPlayerTeam(teamName);
             if (team == null) {
                 team = scoreboard.addPlayerTeam(teamName);
-                team.setColor(teamColour);
+                team.setColor(java.util.Optional.of(toTeamColor(teamColour)));
             }
 
             scoreboard.addPlayerToTeam(pokemonEntity.getScoreboardName(), team);
@@ -53,7 +54,7 @@ public class GlowHandler {
                 team = scoreboard.addPlayerTeam(teamName);
             }
 
-            team.setColor(color);
+            team.setColor(java.util.Optional.of(toTeamColor(color)));
 
             scoreboard.addPlayerToTeam(pokemonEntity.getScoreboardName(), team);
         }
@@ -73,7 +74,7 @@ public class GlowHandler {
                 team = scoreboard.addPlayerTeam(teamName);
             }
 
-            team.setColor(color);
+            team.setColor(java.util.Optional.of(toTeamColor(color)));
 
             scoreboard.addPlayerToTeam(pokemon.getScoreboardName(), team);
 
@@ -126,5 +127,9 @@ public class GlowHandler {
             case "yellow" -> ChatFormatting.YELLOW;
             default -> ChatFormatting.WHITE;
         };
+    }
+
+    private static TeamColor toTeamColor(ChatFormatting color) {
+        return TeamColor.valueOf(color.name());
     }
 }

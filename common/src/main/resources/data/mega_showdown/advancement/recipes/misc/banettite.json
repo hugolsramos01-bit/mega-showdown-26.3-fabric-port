@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:banettite"
+        "recipes": "mega_showdown:banettite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

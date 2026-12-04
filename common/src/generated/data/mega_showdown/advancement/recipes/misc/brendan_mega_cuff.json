@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:brendan_mega_cuff"
+        "recipes": "mega_showdown:brendan_mega_cuff"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

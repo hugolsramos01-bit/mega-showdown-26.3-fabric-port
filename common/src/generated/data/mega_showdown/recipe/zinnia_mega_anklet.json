@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "C": {
-      "item": "minecraft:chain"
-    },
-    "K": {
-      "item": "mega_showdown:keystone"
-    },
-    "T": {
-      "item": "cobblemon:sky_tumblestone"
-    }
+    "C": "minecraft:iron_chain",
+    "K": "mega_showdown:keystone",
+    "T": "cobblemon:sky_tumblestone"
   },
   "pattern": [
     "CTC",

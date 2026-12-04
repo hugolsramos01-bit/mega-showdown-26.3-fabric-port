@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:maxie_glasses"
+        "recipes": "mega_showdown:maxie_glasses"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

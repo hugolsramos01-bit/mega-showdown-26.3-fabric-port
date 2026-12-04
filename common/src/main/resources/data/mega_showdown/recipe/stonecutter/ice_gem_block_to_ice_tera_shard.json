@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "cobblemon:ice_gem_block"
-  },
+  "ingredient": "cobblemon:ice_gem_block",
   "result": {
     "id": "mega_showdown:ice_tera_shard",
     "count": 8

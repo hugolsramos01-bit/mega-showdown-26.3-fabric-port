@@ -13,7 +13,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.NotNull;
 
@@ -23,7 +23,7 @@ import java.util.function.Function;
 @SuppressWarnings("unused")
 public record BattleStatePacketS2C(List<String> fieldEffects,
                                    List<BattleSideState> sides) implements CustomPacketPayload {
-    public static final Type<BattleStatePacketS2C> ID = new Type<>(ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, "battle_state"));
+    public static final Type<BattleStatePacketS2C> ID = new Type<>(Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, "battle_state"));
     public static final BattleStatePacketS2C NULL_PACKET = new BattleStatePacketS2C(List.of(), List.of());
 
     public static final Codec<BattleStatePacketS2C> CODEC = RecordCodecBuilder.create(instance -> instance.group(

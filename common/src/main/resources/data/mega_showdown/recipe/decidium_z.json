@@ -7,12 +7,8 @@
     " f "
   ],
   "key": {
-    "f": {
-      "item": "cobblemon:ghost_gem"
-    },
-    "l": {
-      "item": "mega_showdown:grassium_z"
-    }
+    "f": "cobblemon:ghost_gem",
+    "l": "mega_showdown:grassium_z"
   },
   "result": {
     "id": "mega_showdown:decidium_z"

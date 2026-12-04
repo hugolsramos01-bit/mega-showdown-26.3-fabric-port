@@ -7,7 +7,7 @@ import com.cobblemon.mod.common.api.storage.player.GeneralPlayerData;
 import com.cobblemon.mod.common.battles.ShowdownActionRequest;
 import com.cobblemon.mod.common.battles.ShowdownMoveset;
 import com.github.yajatkaul.mega_showdown.gimmick.GimmickTurnCheck;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -24,12 +24,17 @@ public class ShowdownActionRequestMixin {
 
     @Inject(method = "sanitize", at = @At("HEAD"), remap = false)
     private void beforeSanitize(PokemonBattle battle, BattleActor battleActor, CallbackInfo ci) {
-        battle.getPlayers().forEach(GimmickTurnCheck::check);
+        for (ServerPlayer player : battle.getPlayers()) {
+            if (player.getUUID().equals(battleActor.getUuid())) {
+                GimmickTurnCheck.check(player);
+                return;
+            }
+        }
     }
 
     @Inject(method = "sanitize", at = @At("TAIL"), remap = false)
     private void afterSanitize(PokemonBattle battle, BattleActor battleActor, CallbackInfo ci) {
-        ResourceLocation dynamaxBandId = ResourceLocation.fromNamespaceAndPath("cobblemon", "dynamax_band");
+        Identifier dynamaxBandId = Identifier.fromNamespaceAndPath("cobblemon", "dynamax_band");
 
         for (ServerPlayer player : battle.getPlayers()) {
             GeneralPlayerData data = Cobblemon.INSTANCE.getPlayerDataManager().getGenericData(player);

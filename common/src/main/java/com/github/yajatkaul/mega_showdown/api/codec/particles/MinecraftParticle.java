@@ -7,7 +7,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.Vec3;
 
@@ -51,8 +51,8 @@ public record MinecraftParticle(
                 String[] partsParticle;
                 partsParticle = particle_apply.split(":");
 
-                ResourceLocation custom_particle_id = ResourceLocation.fromNamespaceAndPath(partsParticle[0], partsParticle[1]);
-                ParticleType<?> particleType = BuiltInRegistries.PARTICLE_TYPE.get(custom_particle_id);
+                Identifier custom_particle_id = Identifier.fromNamespaceAndPath(partsParticle[0], partsParticle[1]);
+                ParticleType<?> particleType = BuiltInRegistries.PARTICLE_TYPE.getOptional(custom_particle_id).orElse(null);
 
                 double entityWidth = context.getBbWidth();
                 double entityHeight = context.getBbHeight();
@@ -112,8 +112,8 @@ public record MinecraftParticle(
                 String[] partsParticle;
                 partsParticle = particle_revert.split(":");
 
-                ResourceLocation custom_particle_id = ResourceLocation.fromNamespaceAndPath(partsParticle[0], partsParticle[1]);
-                ParticleType<?> particleType = BuiltInRegistries.PARTICLE_TYPE.get(custom_particle_id);
+                Identifier custom_particle_id = Identifier.fromNamespaceAndPath(partsParticle[0], partsParticle[1]);
+                ParticleType<?> particleType = BuiltInRegistries.PARTICLE_TYPE.getOptional(custom_particle_id).orElse(null);
 
                 double entityWidth = context.getBbWidth();
                 double entityHeight = context.getBbHeight();

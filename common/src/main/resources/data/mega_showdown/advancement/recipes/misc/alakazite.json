@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:alakazite"
+        "recipes": "mega_showdown:alakazite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

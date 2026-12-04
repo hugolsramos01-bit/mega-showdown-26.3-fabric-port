@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "minecraft:copper_block"
-    },
-    "D": {
-      "item": "minecraft:iron_door"
-    },
-    "I": {
-      "item": "minecraft:ice"
-    },
-    "R": {
-      "item": "minecraft:redstone"
-    }
+    "B": "minecraft:copper_block",
+    "D": "minecraft:iron_door",
+    "I": "minecraft:ice",
+    "R": "minecraft:redstone"
   },
   "pattern": [
     "BBB",

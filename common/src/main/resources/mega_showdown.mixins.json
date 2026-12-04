@@ -9,16 +9,13 @@
     "battle.BattleMoveSelectionMixin",
     "battle.BattleOverlayMixin",
     "battle.BattleTargetSelectionMixin",
-    "client.ItemRendererMixin",
     "client.LivingEntityRendererMixin",
-    "client.ModeBakeryMixin",
     "client.PokemonRendererMixin",
     "client.battle.BattleMessagePacketHandlerMixin",
     "client.ui.MoveTileMixin",
     "client.ui.PCGUIMixin",
     "client.ui.SummaryCompanionMixin",
-    "client.ui.SummaryMixin",
-    "minecraft.ItemInHandRendererMixin"
+    "client.ui.SummaryMixin"
   ],
   "mixins": [
     "ElementsAccessor",

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:diantha_mega_charm"
+        "recipes": "mega_showdown:diantha_mega_charm"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

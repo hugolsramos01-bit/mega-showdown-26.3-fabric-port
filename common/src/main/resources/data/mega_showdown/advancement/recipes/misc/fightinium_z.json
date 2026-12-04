@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:fightinium_z"
+        "recipes": "mega_showdown:fightinium_z"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

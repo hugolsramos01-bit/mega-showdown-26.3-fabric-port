@@ -3,7 +3,7 @@ package com.github.yajatkaul.mega_showdown.api.codec;
 import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.List;
 import java.util.Optional;
@@ -11,13 +11,13 @@ import java.util.Optional;
 public record HeldItemFormChange(
         List<String> pokemons,
         AspectConditions aspect_conditions,
-        Optional<ResourceLocation> effect,
+        Optional<Identifier> effect,
         boolean tradable
 ) {
     public static final Codec<HeldItemFormChange> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.STRING.listOf().fieldOf("pokemons").forGetter(HeldItemFormChange::pokemons),
             AspectConditions.CODEC.fieldOf("aspect_conditions").forGetter(HeldItemFormChange::aspect_conditions),
-            ResourceLocation.CODEC.optionalFieldOf("effect").forGetter(HeldItemFormChange::effect),
+            Identifier.CODEC.optionalFieldOf("effect").forGetter(HeldItemFormChange::effect),
             Codec.BOOL.optionalFieldOf("tradable", true).forGetter(HeldItemFormChange::tradable)
     ).apply(instance, HeldItemFormChange::new));
 

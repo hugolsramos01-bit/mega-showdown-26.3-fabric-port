@@ -2,14 +2,14 @@ package com.github.yajatkaul.mega_showdown.cobblemon.status
 
 import com.cobblemon.mod.common.pokemon.Pokemon
 import com.cobblemon.mod.common.pokemon.status.PersistentStatus
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.server.level.ServerPlayer
 import kotlin.math.max
 import kotlin.math.round
 import kotlin.random.Random
 
 class DamageStatus(
-    name: ResourceLocation,
+    name: Identifier,
     showdownName: String,
     applyMessage: String,
     removeMessage: String,

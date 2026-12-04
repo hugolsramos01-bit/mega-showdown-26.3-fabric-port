@@ -2,24 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "minecraft:book"
-    },
-    "F": {
-      "item": "mega_showdown:rotom_fan"
-    },
-    "G": {
-      "item": "mega_showdown:rotom_fridge"
-    },
-    "M": {
-      "item": "mega_showdown:rotom_mow"
-    },
-    "O": {
-      "item": "mega_showdown:rotom_oven"
-    },
-    "W": {
-      "item": "mega_showdown:rotom_washing_machine"
-    }
+    "B": "minecraft:book",
+    "F": "mega_showdown:rotom_fan",
+    "G": "mega_showdown:rotom_fridge",
+    "M": "mega_showdown:rotom_mow",
+    "O": "mega_showdown:rotom_oven",
+    "W": "mega_showdown:rotom_washing_machine"
   },
   "pattern": [
     "   ",

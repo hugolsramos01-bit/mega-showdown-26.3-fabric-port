@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "G": {
-      "item": "minecraft:gold_ingot"
-    },
-    "K": {
-      "item": "mega_showdown:keystone"
-    },
-    "N": {
-      "item": "minecraft:gold_nugget"
-    },
-    "S": {
-      "item": "minecraft:string"
-    }
+    "G": "minecraft:gold_ingot",
+    "K": "mega_showdown:keystone",
+    "N": "minecraft:gold_nugget",
+    "S": "minecraft:string"
   },
   "pattern": [
     " NS",

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:kangaskhanite"
+        "recipes": "mega_showdown:kangaskhanite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

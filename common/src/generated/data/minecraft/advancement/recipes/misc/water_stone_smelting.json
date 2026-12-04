@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:water_stone_smelting"
+        "recipes": "minecraft:water_stone_smelting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

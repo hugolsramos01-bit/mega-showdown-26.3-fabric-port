@@ -8,7 +8,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
+import com.cobblemon.mod.common.util.CobblemonInteractionResults;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
@@ -21,21 +22,21 @@ public class SweetMaxSoup extends MSDPokemonSelectingItem {
     }
 
     @Override
-    public @Nullable InteractionResultHolder<ItemStack> applyToPokemon(@NotNull ServerPlayer serverPlayer, @NotNull ItemStack itemStack, @NotNull Pokemon pokemon) {
+    public @Nullable InteractionResult applyToPokemon(@NotNull ServerPlayer serverPlayer, @NotNull ItemStack itemStack, @NotNull Pokemon pokemon) {
         if (!canUseOnPokemon(itemStack, pokemon)) {
-            return InteractionResultHolder.fail(itemStack);
+            return CobblemonInteractionResults.INSTANCE.fail(itemStack);
         }
 
         if (pokemon.getGmaxFactor()) {
             pokemon.setGmaxFactor(false);
 
-            serverPlayer.displayClientMessage(Component.translatable("message.mega_showdown.gmax_not_possible")
-                    .withStyle(ChatFormatting.GREEN), true);
+            serverPlayer.sendOverlayMessage(Component.translatable("message.mega_showdown.gmax_not_possible")
+                    .withStyle(ChatFormatting.GREEN));
         } else {
             pokemon.setGmaxFactor(true);
 
-            serverPlayer.displayClientMessage(Component.translatable("message.mega_showdown.gmax_possible")
-                    .withStyle(ChatFormatting.GREEN), true);
+            serverPlayer.sendOverlayMessage(Component.translatable("message.mega_showdown.gmax_possible")
+                    .withStyle(ChatFormatting.GREEN));
         }
         if (!serverPlayer.isCreative()) {
             serverPlayer.setItemInHand(serverPlayer.getUsedItemHand(), new ItemStack(Items.BOWL));
@@ -60,7 +61,7 @@ public class SweetMaxSoup extends MSDPokemonSelectingItem {
             );
         }
 
-        return InteractionResultHolder.success(itemStack);
+        return CobblemonInteractionResults.INSTANCE.success(itemStack);
     }
 
     @Override

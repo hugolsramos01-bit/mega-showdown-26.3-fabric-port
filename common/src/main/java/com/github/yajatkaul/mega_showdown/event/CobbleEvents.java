@@ -85,7 +85,7 @@ public class CobbleEvents {
     }
 
     private static void ridePre(RidePokemonEvent.Pre event) {
-        if (event.getPokemon().getPokemon().getPersistentData().getBoolean("form_changing")) {
+        if (event.getPokemon().getPokemon().getPersistentData().getBooleanOr("form_changing", false)) {
             event.cancel();
         }
     }
@@ -190,7 +190,7 @@ public class CobbleEvents {
     private static void pokemonSent(PokemonSentEvent.Post event) {
         PokemonEntity pokemon = event.getPokemonEntity();
 
-        if (pokemon.getPokemon().getPersistentData().getBoolean("is_tera") && MegaShowdownConfig.legacyTeraEffect) {
+        if (pokemon.getPokemon().getPersistentData().getBooleanOr("is_tera", false) && MegaShowdownConfig.legacyTeraEffect) {
             GlowHandler.applyTeraGlow(pokemon, "msd:tera_" + pokemon.getPokemon().getTeraType().showdownId());
         }
     }
@@ -207,7 +207,8 @@ public class CobbleEvents {
             pokemon.getPersistentData().remove("battle_end_revert");
         }
 
-        if (pokemon.getPersistentData().getBoolean("is_tera")) {
+        if (pokemon.getPersistentData().getBooleanOr("is_tera", false)) {
+            AspectUtils.invalidateTeraVisualTasks(pokemon);
             pokemon.getAspects().stream().filter(a -> a.startsWith("msd:tera_")).forEach(name -> {
                 UnaspectPropertyType.INSTANCE.fromString(name).apply(pokemon);
             });
@@ -219,7 +220,7 @@ public class CobbleEvents {
             pokemon.getPersistentData().remove("is_tera");
         }
 
-        if (pokemon.getPersistentData().getBoolean("is_max")) {
+        if (pokemon.getPersistentData().getBooleanOr("is_max", false)) {
             if (pokemon.getAspects().contains("gmax")) {
                 Effect.getEffect("mega_showdown:dynamax").revertEffectsBattle(pokemon, List.of("dynamax_form=none"), Optional.empty(), null, event.getKilled());
             } else {
@@ -232,7 +233,7 @@ public class CobbleEvents {
     }
 
     private static void ultraBurst(PokemonBattle battle, BattlePokemon battlePokemon) {
-        Pokemon pokemon = battlePokemon.getEntity().getPokemon();
+        Pokemon pokemon = battlePokemon.getEffectedPokemon();
         UltraGimmick.ultraBurstInBattle(pokemon, battlePokemon);
     }
 
@@ -246,6 +247,7 @@ public class CobbleEvents {
             UnaspectPropertyType.INSTANCE.fromString("msd:dmax").apply(pokemon);
             Effect.getEffect("mega_showdown:dynamax").revertEffectsBattle(pokemon, List.of(), Optional.empty(), null, battlePokemon);
         }
+        pokemon.getPersistentData().putBoolean("is_max", false);
     }
 
     private static void dynamaxStarted(PokemonBattle battle, BattlePokemon battlePokemon, Boolean gmax) {
@@ -315,11 +317,18 @@ public class CobbleEvents {
     private static void terrastallizationUsed(TerastallizationEvent event) {
         PokemonEntity pokemonEntity = event.getPokemon().getEffectedPokemon().getEntity();
         Pokemon pokemon = pokemonEntity.getPokemon();
+        long visualGeneration = pokemon.getPersistentData().getLongOr("tera_visual_generation", 0L) + 1L;
+        pokemon.getPersistentData().putLong("tera_visual_generation", visualGeneration);
+        pokemon.getPersistentData().putBoolean("is_tera", true);
 
         Effect.getEffect("mega_showdown:tera_init_" + pokemon.getTeraType().showdownId().toLowerCase(Locale.ROOT)).applyEffectsBattle(pokemon, List.of(), Optional.empty(), null, event.getPokemon());
 
         pokemonEntity.after(1.5f, () -> {
-            AspectPropertyType.INSTANCE.fromString("msd:tera_" + pokemon.getTeraType().showdownId()).apply(pokemon);
+            if (pokemon.getPersistentData().getBooleanOr("is_tera", false)
+                    && pokemon.getPersistentData().getLongOr("tera_visual_generation", 0L) == visualGeneration
+                    && pokemon.getEntity() == pokemonEntity && pokemonEntity.isAlive()) {
+                AspectPropertyType.INSTANCE.fromString("msd:tera_" + pokemon.getTeraType().showdownId()).apply(pokemon);
+            }
             return Unit.INSTANCE;
         });
         AdvancementHelper.grantAdvancement(pokemon.getOwnerPlayer(), "tera/terastallized");
@@ -327,11 +336,12 @@ public class CobbleEvents {
         AspectPropertyType.INSTANCE.fromString("play_tera").apply(pokemon);
 
         pokemonEntity.after(3f, () -> {
-            UnaspectPropertyType.INSTANCE.fromString("play_tera").apply(pokemon);
+            if (pokemon.getPersistentData().getLongOr("tera_visual_generation", 0L) == visualGeneration) {
+                UnaspectPropertyType.INSTANCE.fromString("play_tera").apply(pokemon);
+            }
             return Unit.INSTANCE;
         });
 
-        pokemon.getPersistentData().putBoolean("is_tera", true);
         if (MegaShowdownConfig.legacyTeraEffect) {
             GlowHandler.applyTeraGlow(pokemonEntity, "msd:tera_" + pokemon.getTeraType().showdownId());
         }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:steelixite"
+        "recipes": "mega_showdown:steelixite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

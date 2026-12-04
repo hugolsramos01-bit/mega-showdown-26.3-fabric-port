@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:max_honey"
+        "recipes": "mega_showdown:max_honey"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

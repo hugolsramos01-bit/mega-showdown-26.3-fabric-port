@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:leaf_stone_blasting"
+        "recipes": "minecraft:leaf_stone_blasting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

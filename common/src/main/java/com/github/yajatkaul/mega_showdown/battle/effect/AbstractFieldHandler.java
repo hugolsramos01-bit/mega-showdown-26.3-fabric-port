@@ -5,7 +5,7 @@ import com.cobblemon.mod.common.api.battles.model.actor.BattleActor;
 import com.cobblemon.mod.common.api.battles.model.actor.EntityBackedBattleActor;
 import com.cobblemon.mod.common.battles.ActiveBattlePokemon;
 import com.cobblemon.mod.common.net.messages.client.effect.SpawnSnowstormParticlePacket;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class AbstractFieldHandler {
-    protected static void sendFieldEffect(ResourceLocation snowstormParticle, PokemonBattle battle) {
+    protected static void sendFieldEffect(Identifier snowstormParticle, PokemonBattle battle) {
         Vec3 centre = getBattleCentre(battle);
         Level level = getBattleWorld(battle);
         if (level == null) return;

@@ -7,7 +7,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
+import com.cobblemon.mod.common.util.CobblemonInteractionResults;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
@@ -22,9 +23,9 @@ public class MaxSoup extends MSDPokemonSelectingItem {
     }
 
     @Override
-    public @Nullable InteractionResultHolder<ItemStack> applyToPokemon(@NotNull ServerPlayer player, @NotNull ItemStack itemStack, @NotNull Pokemon pokemon) {
+    public @Nullable InteractionResult applyToPokemon(@NotNull ServerPlayer player, @NotNull ItemStack itemStack, @NotNull Pokemon pokemon) {
         if (!canUseOnPokemon(itemStack, pokemon)) {
-            return InteractionResultHolder.fail(itemStack);
+            return CobblemonInteractionResults.INSTANCE.fail(itemStack);
         }
 
         PokemonEntity pokemonEntity = pokemon.getEntity();
@@ -45,8 +46,8 @@ public class MaxSoup extends MSDPokemonSelectingItem {
                     SoundSource.PLAYERS, 0.4f, 0.5f + (float) Math.random() * 0.5f
             );
 
-            player.displayClientMessage(Component.translatable("message.mega_showdown.gmax_not_possible")
-                    .withColor(0xFFFFFF), true);
+            player.sendOverlayMessage(Component.translatable("message.mega_showdown.gmax_not_possible")
+                    .withColor(0xFFFFFF));
         } else {
             pokemon.setGmaxFactor(true);
 
@@ -61,10 +62,10 @@ public class MaxSoup extends MSDPokemonSelectingItem {
                     SoundSource.PLAYERS, 0.4f, 0.5f + (float) Math.random() * 0.5f
             );
 
-            player.displayClientMessage(Component.translatable("message.mega_showdown.gmax_possible")
-                    .withColor(0xFFFFFF), true);
+            player.sendOverlayMessage(Component.translatable("message.mega_showdown.gmax_possible")
+                    .withColor(0xFFFFFF));
         }
-        return InteractionResultHolder.success(itemStack);
+        return CobblemonInteractionResults.INSTANCE.success(itemStack);
     }
 
     @Override

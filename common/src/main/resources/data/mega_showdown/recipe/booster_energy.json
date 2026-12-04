@@ -6,15 +6,9 @@
     "ab "
   ],
   "key": {
-    "a": {
-      "item": "minecraft:copper_ingot"
-    },
-    "b": {
-      "item": "minecraft:iron_ingot"
-    },
-    "c": {
-      "item": "minecraft:echo_shard"
-    }
+    "a": "minecraft:copper_ingot",
+    "b": "minecraft:iron_ingot",
+    "c": "minecraft:echo_shard"
   },
   "result": {
     "count": 1,

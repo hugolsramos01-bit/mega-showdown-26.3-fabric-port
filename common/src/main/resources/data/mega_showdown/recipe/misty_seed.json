@@ -1,14 +1,8 @@
 {
   "type": "minecraft:smithing_transform",
-  "base": {
-    "item": "cobblemon:fairy_gem"
-  },
-  "addition": {
-    "tag": "minecraft:chicken_food"
-  },
-  "template": {
-    "item": "cobblemon:terrain_extender"
-  },
+  "base": "cobblemon:fairy_gem",
+  "addition": "#minecraft:chicken_food",
+  "template": "cobblemon:terrain_extender",
   "result": {
     "id": "cobblemon:misty_seed",
     "count": 1

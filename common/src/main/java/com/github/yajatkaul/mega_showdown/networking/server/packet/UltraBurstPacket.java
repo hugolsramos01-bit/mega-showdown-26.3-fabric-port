@@ -5,12 +5,12 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.UUID;
 
 public record UltraBurstPacket(UUID pokemonId) implements CustomPacketPayload {
-    public static final ResourceLocation PACKET_ID = ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, "ultra_burst");
+    public static final Identifier PACKET_ID = Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, "ultra_burst");
     public static final Type<UltraBurstPacket> TYPE = new Type<>(PACKET_ID);
 
     public static final StreamCodec<ByteBuf, UltraBurstPacket> STREAM_CODEC = StreamCodec.composite(

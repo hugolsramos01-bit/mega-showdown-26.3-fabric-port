@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "mega_showdown:mega_meteorid_brick"
-  },
+  "ingredient": "mega_showdown:mega_meteorid_brick",
   "result": {
     "count": 1,
     "id": "mega_showdown:chiseled_mega_meteorid_brick"

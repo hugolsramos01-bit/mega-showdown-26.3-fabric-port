@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "D": {
-      "item": "minecraft:diamond"
-    },
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "K": {
-      "item": "mega_showdown:keystone"
-    }
+    "D": "minecraft:diamond",
+    "I": "minecraft:iron_ingot",
+    "K": "mega_showdown:keystone"
   },
   "pattern": [
     "IDI",

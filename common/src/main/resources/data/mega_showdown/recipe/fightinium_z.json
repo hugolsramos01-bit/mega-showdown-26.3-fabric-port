@@ -7,12 +7,8 @@
     " f "
   ],
   "key": {
-    "f": {
-      "item": "cobblemon:fighting_gem"
-    },
-    "l": {
-      "item": "mega_showdown:blank_z"
-    }
+    "f": "cobblemon:fighting_gem",
+    "l": "mega_showdown:blank_z"
   },
   "result": {
     "id": "mega_showdown:fightinium_z"

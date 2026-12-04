@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:altarianite"
+        "recipes": "mega_showdown:altarianite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

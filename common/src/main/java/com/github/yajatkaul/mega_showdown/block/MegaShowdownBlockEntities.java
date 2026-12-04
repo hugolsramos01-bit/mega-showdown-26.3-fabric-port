@@ -10,6 +10,8 @@ import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
+import java.util.Set;
+
 public class MegaShowdownBlockEntities {
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(MegaShowdown.MOD_ID, Registries.BLOCK_ENTITY_TYPE);
 
@@ -19,21 +21,21 @@ public class MegaShowdownBlockEntities {
 
     public static final RegistrySupplier<BlockEntityType<ReassemblyUnitBlockEntity>> REASSEMBLY_UNIT_ENTITY =
             BLOCK_ENTITIES.register("reassembly_unit_entity", () ->
-                    BlockEntityType.Builder.of(ReassemblyUnitBlockEntity::new, MegaShowdownBlocks.REASSEMBLY_UNIT.get()).build(null)
+                    new BlockEntityType<>(ReassemblyUnitBlockEntity::new, Set.of(MegaShowdownBlocks.REASSEMBLY_UNIT.get()))
             );
 
     public static final RegistrySupplier<BlockEntityType<PedestalBlockEntity>> PEDESTAL_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("pedestal_block_entity", () ->
-                    BlockEntityType.Builder.of(PedestalBlockEntity::new, MegaShowdownBlocks.PEDESTAL.get()).build(null)
+                    new BlockEntityType<>(PedestalBlockEntity::new, Set.of(MegaShowdownBlocks.PEDESTAL.get()))
             );
 
     public static final RegistrySupplier<BlockEntityType<MegaStoneStandEntity>> MEGA_STONE_STAND_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("mega_stone_stand_be", () ->
-                    BlockEntityType.Builder.of(MegaStoneStandEntity::new, MegaShowdownBlocks.MEGA_STONE_CRYSTAL.get()).build(null)
+                    new BlockEntityType<>(MegaStoneStandEntity::new, Set.of(MegaShowdownBlocks.MEGA_STONE_CRYSTAL.get()))
             );
 
     public static final RegistrySupplier<BlockEntityType<WishingStarEntity>> WISHINGSTAR_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("wishingstar_be", () ->
-                    BlockEntityType.Builder.of(WishingStarEntity::new, MegaShowdownBlocks.WISHING_STAR_CRYSTAL.get()).build(null)
+                    new BlockEntityType<>(WishingStarEntity::new, Set.of(MegaShowdownBlocks.WISHING_STAR_CRYSTAL.get()))
             );
 }

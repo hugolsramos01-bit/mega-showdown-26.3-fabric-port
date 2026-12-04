@@ -11,12 +11,14 @@ import com.github.yajatkaul.mega_showdown.item.custom.ToolTipItem;
 import com.github.yajatkaul.mega_showdown.utils.PlayerUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
+import com.cobblemon.mod.common.util.CobblemonInteractionResults;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -58,10 +60,10 @@ public class SoloFusion extends ToolTipItem {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (level.isClientSide) {
-            return InteractionResultHolder.pass(stack);
+        if (level.isClientSide()) {
+            return CobblemonInteractionResults.INSTANCE.pass(stack);
         }
 
         EntityHitResult hitResult = PlayerUtils.getEntityLookingAt(player, 4.5f);
@@ -80,7 +82,7 @@ public class SoloFusion extends ToolTipItem {
             Pokemon pokemon = pokemonEntity.getPokemon();
 
             if (pokemon.getOwnerPlayer() != player || pokemonEntity.isBattling() || pokemon.getPersistentData().contains("form_changing") || pokemonEntity.getTethering() != null) {
-                return InteractionResultHolder.pass(stack);
+                return CobblemonInteractionResults.INSTANCE.pass(stack);
             }
 
             boolean isMain = mainPokemons.contains(pokemon.getSpecies().getName());
@@ -88,9 +90,9 @@ public class SoloFusion extends ToolTipItem {
 
             if (isMain && checkEnabled(pokemon)) {
                 if (pokemonStored != null) {
-                    player.displayClientMessage(Component.translatable("message.mega_showdown.already_fused")
-                            .withStyle(ChatFormatting.RED), true);
-                    return InteractionResultHolder.pass(stack);
+                    player.sendOverlayMessage(Component.translatable("message.mega_showdown.already_fused")
+                            .withStyle(ChatFormatting.RED));
+                    return CobblemonInteractionResults.INSTANCE.pass(stack);
                 }
 
                 Effect.getEffect(effectId).revertEffects(pokemon, revertAspect, Optional.empty(), null);
@@ -100,7 +102,7 @@ public class SoloFusion extends ToolTipItem {
                 Pokemon pokemonInside =
                         Pokemon.Companion.loadFromNBT(
                                 level.registryAccess(),
-                                pokemon.getPersistentData().getCompound("fusion_pokemon")
+                                pokemon.getPersistentData().getCompoundOrEmpty("fusion_pokemon")
                         );
                 playerPartyStore.add(pokemonInside);
                 pokemon.getPersistentData().remove("fusion_forme");
@@ -117,24 +119,29 @@ public class SoloFusion extends ToolTipItem {
                 stack.remove(MegaShowdownDataComponents.POKEMON_STORAGE.get());
                 stack.set(DataComponents.CUSTOM_NAME, Component.translatable("item.mega_showdown." + namespace + ".inactive"));
             } else if (pokemonStored == null && isFusion) {
-                pokemon.getPersistentData().putUUID("lastOwner", player.getUUID());
+                pokemon.getPersistentData().putIntArray("lastOwner", UUIDUtil.uuidToIntArray(player.getUUID()));
                 stack.set(MegaShowdownDataComponents.POKEMON_STORAGE.get(), pokemonStorge.save(registryAccess, pokemon));
                 stack.set(DataComponents.CUSTOM_NAME, Component.translatable("item.mega_showdown." + namespace + ".charged"));
 
                 playerPartyStore.remove(pokemon);
             }
         } else if (pokemonStored != null) {
-            if (!pokemonStored.getTradeable() && !pokemonStored.getPersistentData().getUUID("lastOwner").equals(player.getUUID())) {
-                player.displayClientMessage(Component.translatable("message.mega_showdown.untradable")
-                        .withStyle(ChatFormatting.RED), true);
-                return InteractionResultHolder.pass(stack);
+            if (!pokemonStored.getTradeable() && !pokemonStored.getPersistentData()
+                    .getIntArray("lastOwner")
+                    .filter(uuid -> uuid.length == 4)
+                    .map(UUIDUtil::uuidFromIntArray)
+                    .orElseThrow(IllegalArgumentException::new)
+                    .equals(player.getUUID())) {
+                player.sendOverlayMessage(Component.translatable("message.mega_showdown.untradable")
+                        .withStyle(ChatFormatting.RED));
+                return CobblemonInteractionResults.INSTANCE.pass(stack);
             }
             playerPartyStore.add(pokemonStored);
             stack.remove(MegaShowdownDataComponents.POKEMON_STORAGE.get());
             stack.set(DataComponents.CUSTOM_NAME, Component.translatable("item.mega_showdown." + namespace + ".inactive"));
         }
 
-        return InteractionResultHolder.pass(stack);
+        return CobblemonInteractionResults.INSTANCE.pass(stack);
     }
 
     private boolean checkEnabled(Pokemon pokemon) {

@@ -57,7 +57,7 @@ public class PlayerUtils {
 
     public static boolean isBlockNearby(ServerPlayer player, TagKey<Block> blockTag, int radius) {
         BlockPos playerPos = player.blockPosition();
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = (ServerLevel) player.level();
 
         // scan a cube around the player
         for (int dx = -radius; dx <= radius; dx++) {

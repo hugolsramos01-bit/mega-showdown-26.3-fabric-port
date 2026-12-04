@@ -4,7 +4,7 @@ import com.github.yajatkaul.mega_showdown.MegaShowdown;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
 
 public record InteractionWheelPacket(
@@ -18,8 +18,8 @@ public record InteractionWheelPacket(
         boolean canCrown
 ) implements CustomPacketPayload {
 
-    public static final ResourceLocation PACKET_ID =
-            ResourceLocation.fromNamespaceAndPath(
+    public static final Identifier PACKET_ID =
+            Identifier.fromNamespaceAndPath(
                     MegaShowdown.MOD_ID,
                     "interaction_wheel_packet"
             );

@@ -7,15 +7,9 @@
     " f "
   ],
   "key": {
-    "a": {
-      "item": "cobblemon:moon_stone"
-    },
-    "f": {
-      "item": "cobblemon:ghost_gem"
-    },
-    "l": {
-      "item": "mega_showdown:psychium_z"
-    }
+    "a": "cobblemon:moon_stone",
+    "f": "cobblemon:ghost_gem",
+    "l": "mega_showdown:psychium_z"
   },
   "result": {
     "id": "mega_showdown:lunalium_z"

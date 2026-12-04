@@ -1,10 +1,14 @@
 architectury {
     common rootProject.enabled_platforms.split(',')
+    compileOnly()
 }
+
+// Minecraft 26.3's game jar is already in Mojang names; there is no separate
+// official-mappings artifact for Loom to apply to this version.
 
 loom {
     enableTransitiveAccessWideners.set(true)
-    accessWidenerPath.set(file("src/main/resources/mega_showdown.accesswidener"))
+    accessWidenerPath = file("src/main/resources/mega_showdown.accesswidener")
 }
 
 File generatedResources = file("src/generated")
@@ -15,12 +19,35 @@ sourceSets {
     }
 }
 
+tasks.register('generateItemDefinitions26_3', Exec) {
+    inputs.dir 'src/main/resources/assets/mega_showdown'
+    inputs.dir 'src/generated/assets/mega_showdown'
+    inputs.file rootProject.file('tools/generate_item_definitions_26_3.py')
+    outputs.dir layout.buildDirectory.dir('generated-item-definitions-26.3')
+    commandLine 'python', rootProject.file('tools/generate_item_definitions_26_3.py')
+}
+
+tasks.register('verifyPublicSoundMappings') {
+    def sounds = file('src/main/resources/assets/cobblemon/sounds.json')
+    inputs.file sounds
+    doLast {
+        if (sounds.getText('UTF-8').contains('private_voices/')) {
+            throw new GradleException('Public sound mappings reference private voice files')
+        }
+    }
+}
+tasks.named('processResources') { dependsOn 'verifyPublicSoundMappings' }
+sourceSets.main.resources.srcDir(layout.buildDirectory.dir('generated-item-definitions-26.3'))
+tasks.named('processResources') { dependsOn 'generateItemDefinitions26_3' }
+
 dependencies {
-    modCompileOnly "net.fabricmc:fabric-loader:$project.fabric_loader_version"
-    modImplementation "dev.architectury:architectury:$project.architectury_api_version"
+    compileOnly "net.fabricmc:fabric-loader:$project.fabric_loader_version"
+    compileOnly "net.fabricmc.fabric-api:fabric-api:$project.fabric_api_version"
+    compileOnly "dev.architectury:architectury:$project.architectury_api_version"
 
-    modCompileOnly "io.wispforest:accessories-common:${project.accessories_version}"
-    modCompileOnly "com.cobblemon:mod:${project.cobblemon_version}"
+    compileOnly "io.wispforest:accessories-fabric:${project.accessories_version}"
+    compileOnly "io.wispforest:owo-lib:${project.owo_version}"
+    compileOnly "com.cobblemon:mod:${project.cobblemon_version}:dev"
 
-    modCompileOnly "maven.modrinth:jade:${project.jade_version_fabric}"
+    compileOnly "maven.modrinth:jade:${project.jade_version_fabric}"
 }

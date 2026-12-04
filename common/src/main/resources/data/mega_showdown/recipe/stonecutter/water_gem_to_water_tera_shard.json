@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "cobblemon:water_gem"
-  },
+  "ingredient": "cobblemon:water_gem",
   "result": {
     "id": "mega_showdown:water_tera_shard",
     "count": 2

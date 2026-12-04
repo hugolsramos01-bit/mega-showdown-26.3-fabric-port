@@ -1,14 +1,8 @@
 {
   "type": "minecraft:smithing_transform",
-  "base": {
-    "item": "cobblemon:psychic_gem"
-  },
-  "addition": {
-    "tag": "minecraft:chicken_food"
-  },
-  "template": {
-    "item": "cobblemon:terrain_extender"
-  },
+  "base": "cobblemon:psychic_gem",
+  "addition": "#minecraft:chicken_food",
+  "template": "cobblemon:terrain_extender",
   "result": {
     "id": "cobblemon:psychic_seed",
     "count": 1

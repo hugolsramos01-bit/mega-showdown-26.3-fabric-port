@@ -4,7 +4,6 @@ import com.github.yajatkaul.mega_showdown.block.MegaShowdownBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -14,10 +13,10 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Optional;
 
 public class PedestalBlockEntity extends BlockEntity {
     public final SimpleContainer inventory = new SimpleContainer(1);
@@ -36,30 +35,23 @@ public class PedestalBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
 
         ItemStack stack = inventory.getItem(0);
         if (!stack.isEmpty()) {
-            Tag encodedStack = stack.save(registries);
-            tag.put("Item", encodedStack);
+            output.store("Item", ItemStack.CODEC, stack);
         }
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        inventory.setItem(0, ItemStack.EMPTY);
 
-        if (tag.contains("Item")) {
-            CompoundTag itemTag = tag.getCompound("Item");
-            Optional<ItemStack> optionalStack = ItemStack.parse(registries, itemTag);
-
-            optionalStack.ifPresent(stack -> {
-                if (!stack.isEmpty()) {
-                    inventory.setItem(0, stack);
-                }
-            });
-        }
+        input.read("Item", ItemStack.CODEC)
+                .filter(stack -> !stack.isEmpty())
+                .ifPresent(stack -> inventory.setItem(0, stack));
     }
 
     @Nullable

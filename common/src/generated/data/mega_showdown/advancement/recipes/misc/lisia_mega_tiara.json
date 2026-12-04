@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:lisia_mega_tiara"
+        "recipes": "mega_showdown:lisia_mega_tiara"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

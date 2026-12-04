@@ -5,11 +5,12 @@ import com.github.yajatkaul.mega_showdown.item.custom.ToolTipItem;
 import io.wispforest.accessories.api.AccessoriesCapability;
 import io.wispforest.accessories.api.AccessoriesContainer;
 import io.wispforest.accessories.data.SlotTypeLoader;
-import io.wispforest.accessories.impl.ExpandedSimpleContainer;
+import io.wispforest.accessories.impl.core.ExpandedContainer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
+import com.cobblemon.mod.common.util.CobblemonInteractionResults;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -20,20 +21,20 @@ public class TeraOrb extends ToolTipItem {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         AccessoriesCapability capability = AccessoriesCapability.get(player);
 
-        if (level.isClientSide || capability == null) {
-            return InteractionResultHolder.pass(stack);
+        if (level.isClientSide() || capability == null) {
+            return CobblemonInteractionResults.INSTANCE.pass(stack);
         }
 
         AccessoriesContainer slot = capability.getContainer(SlotTypeLoader.getSlotType(level, "tera_slot"));
-        ExpandedSimpleContainer accessories = slot.getAccessories();
+        ExpandedContainer accessories = slot.getAccessories();
 
         if (accessories == null) {
             MegaShowdown.LOGGER.info("No tera_slot found");
-            return InteractionResultHolder.pass(stack);
+            return CobblemonInteractionResults.INSTANCE.pass(stack);
         }
 
         for (int i = 0; i < accessories.getContainerSize(); i++) {
@@ -47,6 +48,6 @@ public class TeraOrb extends ToolTipItem {
             }
         }
 
-        return InteractionResultHolder.pass(stack);
+        return CobblemonInteractionResults.INSTANCE.pass(stack);
     }
 }

@@ -1,18 +1,10 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "s": {
-      "item": "minecraft:diamond"
-    },
-    "#": {
-      "item": "minecraft:shield"
-    },
-    "l": {
-      "item": "cobblemon:rocky_helmet"
-    },
-    "e": {
-      "item": "mega_showdown:mega_stone"
-    }
+    "s": "minecraft:diamond",
+    "#": "minecraft:shield",
+    "l": "cobblemon:rocky_helmet",
+    "e": "mega_showdown:mega_stone"
   },
   "pattern": [" # ", "lel", " s "],
   "result": {

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:meteor_brick_from_polished_stonecutting"
+        "recipes": "minecraft:meteor_brick_from_polished_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

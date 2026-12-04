@@ -8,7 +8,7 @@ import com.github.yajatkaul.mega_showdown.item.custom.PokemonSelectingBlockItem;
 import kotlin.Unit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -22,10 +22,10 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Objects;
 
 public class PokemonSelectingBlock extends Block {
-    private final ResourceLocation id;
+    private final Identifier id;
     private final boolean canUseInBattle;
 
-    public PokemonSelectingBlock(Properties properties, ResourceLocation id, boolean canUseInBattle) {
+    public PokemonSelectingBlock(Properties properties, Identifier id, boolean canUseInBattle) {
         super(properties);
         this.id = id;
         this.canUseInBattle = canUseInBattle;
@@ -33,11 +33,11 @@ public class PokemonSelectingBlock extends Block {
 
     @Override
     protected @NotNull InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult blockHitResult) {
-        if (player.level().isClientSide) {
+        if (player.level().isClientSide()) {
             return InteractionResult.SUCCESS;
         }
 
-        Item item = BuiltInRegistries.ITEM.get(this.id);
+        Item item = BuiltInRegistries.ITEM.getOptional(this.id).orElse(null);
         PokemonBattle battle = BattleRegistry.getBattleByParticipatingPlayer((ServerPlayer) player);
 
         if (!canUseInBattle && battle != null) return InteractionResult.FAIL;

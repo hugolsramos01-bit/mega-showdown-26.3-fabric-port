@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:ash_cap"
+        "recipes": "mega_showdown:ash_cap"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

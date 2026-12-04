@@ -2,6 +2,8 @@ package com.github.yajatkaul.mega_showdown.render.layerEntities;
 
 import com.cobblemon.mod.common.client.entity.PokemonClientDelegate;
 import com.cobblemon.mod.common.client.render.MatrixWrapper;
+import com.cobblemon.mod.common.client.render.block.LayerGeometryCapture;
+import com.cobblemon.mod.common.client.render.block.ModelGeometryCapture;
 import com.cobblemon.mod.common.client.render.models.blockbench.PosableModel;
 import com.cobblemon.mod.common.client.render.models.blockbench.repository.RenderContext;
 import com.cobblemon.mod.common.client.render.models.blockbench.repository.VaryingModelRepository;
@@ -13,29 +15,29 @@ import com.github.yajatkaul.mega_showdown.render.LayerDataLoader;
 import com.github.yajatkaul.mega_showdown.render.layerEntities.states.TeraHatState;
 import com.github.yajatkaul.mega_showdown.render.renderTypes.MSDRenderTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import kotlin.Unit;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import org.joml.Matrix4f;
 
 import java.util.Map;
 import java.util.Set;
 
 public class TeraHatsLayer extends LayerEntity {
-    private final ResourceLocation poserId = ResourceLocation.fromNamespaceAndPath("cobblemon", "tera_hat");
+    private final Identifier poserId = Identifier.fromNamespaceAndPath("cobblemon", "tera_hat");
 
     public TeraHatsLayer() {
         super(new TeraHatState());
     }
 
-    @Override
-    public void render(String aspect, RenderContext context, PokemonClientDelegate clientDelegate, PokemonEntity entity, Pokemon pokemon, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+    public void submit(String aspect, RenderContext context, PokemonClientDelegate clientDelegate, PokemonEntity entity, Pokemon pokemon, float partialTicks, PoseStack poseStack, SubmitNodeCollector collector, int packedLight) {
         if (pokemon.getSpecies().getName().equals("Terapagos")) return;
 
-        super.render(context, clientDelegate, entity, pokemon, entityYaw, poseStack, buffer, packedLight);
+        updateAnimTime();
         state.setCurrentAspects(Set.of(aspect));
 
         Map<String, MatrixWrapper> locatorStates = clientDelegate.getLocatorStates();
@@ -44,10 +46,9 @@ public class TeraHatsLayer extends LayerEntity {
 
         // Get model and texture
         PosableModel model = VaryingModelRepository.INSTANCE.getPoser(poserId, state);
-        ResourceLocation texture = VaryingModelRepository.INSTANCE.getTexture(poserId, state);
+        Identifier texture = VaryingModelRepository.INSTANCE.getTexture(poserId, state);
 
         model.context = context;
-        model.setBufferProvider(buffer);
         state.setCurrentModel(model);
 
         // Setup context
@@ -61,8 +62,8 @@ public class TeraHatsLayer extends LayerEntity {
         poseStack.pushPose();
 
         poseStack.mulPose(headLocator.getMatrix());
-        poseStack.mulPose(Axis.XP.rotationDegrees(180));
-        poseStack.mulPose(Axis.YP.rotationDegrees(180));
+        poseStack.mulPose(Axis.XP.rotationDegrees(180).get(new Matrix4f()));
+        poseStack.mulPose(Axis.YP.rotationDegrees(180).get(new Matrix4f()));
 
         if (settings != null) {
             settings.translate().ifPresent((translate) -> {
@@ -70,9 +71,9 @@ public class TeraHatsLayer extends LayerEntity {
             });
 
             settings.rotation().ifPresent((rotation) -> {
-                poseStack.mulPose(Axis.XP.rotationDegrees(rotation.get(0)));
-                poseStack.mulPose(Axis.YP.rotationDegrees(rotation.get(1)));
-                poseStack.mulPose(Axis.ZP.rotationDegrees(rotation.get(2)));
+                poseStack.mulPose(Axis.XP.rotationDegrees(rotation.get(0)).get(new Matrix4f()));
+                poseStack.mulPose(Axis.YP.rotationDegrees(rotation.get(1)).get(new Matrix4f()));
+                poseStack.mulPose(Axis.ZP.rotationDegrees(rotation.get(2)).get(new Matrix4f()));
             });
 
             settings.scale().ifPresent((scale) -> {
@@ -91,25 +92,23 @@ public class TeraHatsLayer extends LayerEntity {
                 0F
         );
 
-        // Render
-        VertexConsumer vertexConsumer;
-        if (MegaShowdownConfig.legacyTeraEffect) {
-            vertexConsumer = buffer.getBuffer(RenderType.entityCutout(texture));
-        } else {
-            vertexConsumer = buffer.getBuffer(MSDRenderTypes.pokemonShader(texture, aspect));
-        }
-
-        model.render(context, poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, -0x1);
-
+        ModelGeometryCapture geometry = new ModelGeometryCapture();
+        LayerGeometryCapture layerCapture = new LayerGeometryCapture();
         model.withLayerContext(
-                buffer,
+                layerCapture,
                 state,
                 VaryingModelRepository.INSTANCE.getLayers(poserId, state),
                 () -> {
-                    model.render(context, poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, -0x1);
+                    model.render(context, new PoseStack(), geometry, packedLight, OverlayTexture.NO_OVERLAY, -0x1);
                     return Unit.INSTANCE;
                 }
         );
+        RenderType renderType = MegaShowdownConfig.legacyTeraEffect
+                ? RenderTypes.entityCutout(texture)
+                : MSDRenderTypes.pokemonShader(texture, aspect);
+        var frozenGeometry = geometry.freeze();
+        collector.submitCustomGeometry(poseStack, renderType, (capturedPose, consumer) -> frozenGeometry.draw(capturedPose, consumer));
+        layerCapture.freeze().forEach(layer -> layer.submit(poseStack, collector));
         model.setDefault();
         poseStack.popPose();
     }

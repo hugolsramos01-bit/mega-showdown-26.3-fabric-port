@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:douse_drive"
+        "recipes": "mega_showdown:douse_drive"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

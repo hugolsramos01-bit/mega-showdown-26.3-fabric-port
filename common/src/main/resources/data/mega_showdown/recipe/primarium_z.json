@@ -7,12 +7,8 @@
     " f "
   ],
   "key": {
-    "f": {
-      "item": "cobblemon:fairy_gem"
-    },
-    "l": {
-      "item": "mega_showdown:waterium_z"
-    }
+    "f": "cobblemon:fairy_gem",
+    "l": "mega_showdown:waterium_z"
   },
   "result": {
     "id": "mega_showdown:primarium_z"

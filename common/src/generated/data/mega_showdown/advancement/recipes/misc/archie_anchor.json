@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:archie_anchor"
+        "recipes": "mega_showdown:archie_anchor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

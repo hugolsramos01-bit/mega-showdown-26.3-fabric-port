@@ -6,18 +6,10 @@
     " i "
   ],
   "key": {
-    "c": {
-      "item": "cobblemon:soothe_bell"
-    },
-    "r": {
-      "item": "mega_showdown:mega_stone"
-    },
-    "b": {
-      "item": "minecraft:iron_ingot"
-    },
-    "i": {
-      "item": "cobblemon:dragon_gem"
-    }
+    "c": "cobblemon:soothe_bell",
+    "r": "mega_showdown:mega_stone",
+    "b": "minecraft:iron_ingot",
+    "i": "cobblemon:dragon_gem"
   },
   "result": {
     "count": 1,

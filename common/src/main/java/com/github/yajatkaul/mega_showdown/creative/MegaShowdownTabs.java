@@ -18,7 +18,7 @@ public class MegaShowdownTabs {
             "mega_tab",
             () -> CreativeTabRegistry.create(
                     Component.translatable("creativeTab.mega_showdown.mega_tab"),
-                    () -> new ItemStack(MegaShowdownItems.MEGA_BRACELET) // Icon
+                    () -> new ItemStack(MegaShowdownItems.MEGA_BRACELET.get()) // Icon
             )
     );
 
@@ -26,7 +26,7 @@ public class MegaShowdownTabs {
             "compi_tab",
             () -> CreativeTabRegistry.create(
                     Component.translatable("creativeTab.mega_showdown.compi_tab"),
-                    () -> new ItemStack(MegaShowdownItems.BOOSTER_ENERGY) // Icon
+                    () -> new ItemStack(MegaShowdownItems.BOOSTER_ENERGY.get()) // Icon
             )
     );
 
@@ -34,7 +34,7 @@ public class MegaShowdownTabs {
             "tera_tab",
             () -> CreativeTabRegistry.create(
                     Component.translatable("creativeTab.mega_showdown.tera_tab"),
-                    () -> new ItemStack(MegaShowdownItems.TERA_ORB) // Icon
+                    () -> new ItemStack(MegaShowdownItems.TERA_ORB.get()) // Icon
             )
     );
 
@@ -42,7 +42,7 @@ public class MegaShowdownTabs {
             "key_tab",
             () -> CreativeTabRegistry.create(
                     Component.translatable("creativeTab.mega_showdown.key_tab"),
-                    () -> new ItemStack(MegaShowdownItems.OMNI_RING) // Icon
+                    () -> new ItemStack(MegaShowdownItems.OMNI_RING.get()) // Icon
             )
     );
 
@@ -50,7 +50,7 @@ public class MegaShowdownTabs {
             "z_tab",
             () -> CreativeTabRegistry.create(
                     Component.translatable("creativeTab.mega_showdown.z_tab"),
-                    () -> new ItemStack(MegaShowdownItems.Z_RING) // Icon
+                    () -> new ItemStack(MegaShowdownItems.Z_RING.get()) // Icon
             )
     );
 
@@ -58,7 +58,7 @@ public class MegaShowdownTabs {
             "dynamax_tab",
             () -> CreativeTabRegistry.create(
                     Component.translatable("creativeTab.mega_showdown.dynamax_tab"),
-                    () -> new ItemStack(MegaShowdownItems.DYNAMAX_BAND) // Icon
+                    () -> new ItemStack(MegaShowdownItems.DYNAMAX_BAND.get()) // Icon
             )
     );
 
@@ -66,7 +66,7 @@ public class MegaShowdownTabs {
             "form_tab",
             () -> CreativeTabRegistry.create(
                     Component.translatable("creativeTab.mega_showdown.form_tab"),
-                    () -> new ItemStack(MegaShowdownItems.BLUE_ORB) // Icon
+                    () -> new ItemStack(MegaShowdownItems.BLUE_ORB.get()) // Icon
             )
     );
 

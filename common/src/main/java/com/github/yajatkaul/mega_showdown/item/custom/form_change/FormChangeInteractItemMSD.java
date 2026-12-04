@@ -4,7 +4,8 @@ import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.github.yajatkaul.mega_showdown.api.codec.Effect;
 import com.github.yajatkaul.mega_showdown.item.custom.MSDPokemonSelectingItem;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
+import com.cobblemon.mod.common.util.CobblemonInteractionResults;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -41,24 +42,24 @@ public class FormChangeInteractItemMSD extends MSDPokemonSelectingItem {
     }
 
     @Override
-    public @Nullable InteractionResultHolder<ItemStack> applyToPokemon(@NotNull ServerPlayer serverPlayer, @NotNull ItemStack itemStack, @NotNull Pokemon pokemon) {
+    public @Nullable InteractionResult applyToPokemon(@NotNull ServerPlayer serverPlayer, @NotNull ItemStack itemStack, @NotNull Pokemon pokemon) {
         if (!canUseOnPokemon(itemStack, pokemon)) {
-            return InteractionResultHolder.fail(itemStack);
+            return CobblemonInteractionResults.INSTANCE.fail(itemStack);
         }
 
         if (pokemon.getAspects().contains(form_aspect_name) && !revertable) {
-            return InteractionResultHolder.pass(itemStack);
+            return CobblemonInteractionResults.INSTANCE.pass(itemStack);
         } else if (pokemon.getAspects().contains(form_aspect_name)) {
             Effect.getEffect(effectId).revertEffects(pokemon, List.of(form_aspect_revert), Optional.empty(), null);
             itemStack.consume(consume, serverPlayer);
 
-            return InteractionResultHolder.success(itemStack);
+            return CobblemonInteractionResults.INSTANCE.success(itemStack);
         }
 
         Effect.getEffect(effectId).applyEffects(pokemon, List.of(form_aspect_apply), Optional.empty(), null);
         itemStack.consume(consume, serverPlayer);
 
-        return InteractionResultHolder.success(itemStack);
+        return CobblemonInteractionResults.INSTANCE.success(itemStack);
     }
 
     @Override

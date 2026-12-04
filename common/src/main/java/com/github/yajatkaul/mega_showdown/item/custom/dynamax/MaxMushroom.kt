@@ -14,6 +14,7 @@ import com.cobblemon.mod.common.battles.BattleRegistry
 import com.cobblemon.mod.common.battles.pokemon.BattlePokemon
 import com.cobblemon.mod.common.item.battle.BagItem
 import com.cobblemon.mod.common.util.battleLang
+import com.cobblemon.mod.common.util.CobblemonInteractionResults
 import com.cobblemon.mod.common.util.isHeld
 import com.github.yajatkaul.mega_showdown.item.custom.ToolTipBlockItem
 import net.minecraft.core.registries.BuiltInRegistries
@@ -21,7 +22,6 @@ import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
-import net.minecraft.world.InteractionResultHolder
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
@@ -56,9 +56,9 @@ open class MaxMushroom(
         }
     }
 
-    override fun use(world: Level, user: Player, hand: InteractionHand): InteractionResultHolder<ItemStack> {
+    override fun use(world: Level, user: Player, hand: InteractionHand): InteractionResult {
         if (world !is ServerLevel) {
-            return InteractionResultHolder.pass(user.getItemInHand(hand))
+            return CobblemonInteractionResults.pass(user.getItemInHand(hand))
         } else {
             val player = user as ServerPlayer
             val stack = user.getItemInHand(hand)
@@ -68,7 +68,7 @@ open class MaxMushroom(
                 val battlePokemon = actor.pokemonList
                 if (!actor.canFitForcedAction()) {
                     player.sendSystemMessage(battleLang("bagitem.cannot").red(), true)
-                    return InteractionResultHolder.consume(stack)
+                    return CobblemonInteractionResults.consume(stack)
                 } else {
                     val turn = battle.turn
                     PartySelectCallbacks.createBattleSelect(
@@ -93,7 +93,7 @@ open class MaxMushroom(
                             )
                         }
                     }
-                    return InteractionResultHolder.success(stack)
+                    return CobblemonInteractionResults.success(stack)
                 }
             }
             return super.use(world, user, hand)

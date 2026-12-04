@@ -24,7 +24,7 @@ public class DormantCrystal extends CrystalBlock {
                         .sound(SoundType.MEDIUM_AMETHYST_BUD)
                         .noOcclusion()
                         .requiresCorrectToolForDrops()
-                        .pushReaction(PushReaction.IGNORE)
+                        .pushReaction(PushReaction.IMMOVEABLE)
                         .lightLevel((state) -> 15)
                 , dropExp);
     }

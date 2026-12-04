@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:lopunnite"
+        "recipes": "mega_showdown:lopunnite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

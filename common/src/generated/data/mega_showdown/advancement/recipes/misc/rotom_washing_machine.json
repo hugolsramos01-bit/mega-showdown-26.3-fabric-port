@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:rotom_washing_machine"
+        "recipes": "mega_showdown:rotom_washing_machine"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

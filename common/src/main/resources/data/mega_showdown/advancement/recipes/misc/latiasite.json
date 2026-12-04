@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:latiasite"
+        "recipes": "mega_showdown:latiasite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

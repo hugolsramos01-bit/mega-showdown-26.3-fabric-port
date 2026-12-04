@@ -8,7 +8,7 @@ import com.github.yajatkaul.mega_showdown.api.codec.SoloFusion;
 import com.github.yajatkaul.mega_showdown.utils.RegistryLocator;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class ItemStackMixin {
     @Inject(method = "onDestroyed", at = @At("HEAD"))
     private void onDestroyed(ItemEntity itemEntity, CallbackInfo ci) {
-        if (!itemEntity.level().isClientSide) {
+        if (!itemEntity.level().isClientSide()) {
             ItemStack stack = itemEntity.getItem();
 
             DuFusion duFusion = RegistryLocator.getComponent(DuFusion.class, stack);
@@ -39,8 +39,8 @@ public class ItemStackMixin {
     }
 
     @Inject(method = "use", at = @At("HEAD"), cancellable = true)
-    private void useOnEntity(Level level, Player player, InteractionHand interactionHand, CallbackInfoReturnable<InteractionResultHolder<ItemStack>> cir) {
-        if (!level.isClientSide) {
+    private void useOnEntity(Level level, Player player, InteractionHand interactionHand, CallbackInfoReturnable<InteractionResult> cir) {
+        if (!level.isClientSide()) {
             ItemStack stack = player.getItemInHand(interactionHand);
             DuFusion duFusion = RegistryLocator.getComponent(DuFusion.class, stack);
             if (duFusion != null) {
@@ -55,7 +55,7 @@ public class ItemStackMixin {
 
     @Inject(method = "interactLivingEntity", at = @At("HEAD"), cancellable = true)
     private void useOnEntity(Player player, LivingEntity entity, InteractionHand interactionHand, CallbackInfoReturnable<InteractionResult> cir) {
-        if (!player.level().isClientSide) {
+        if (!player.level().isClientSide()) {
             if (entity instanceof PokemonEntity pokemonEntity) {
                 ItemStack stack = player.getItemInHand(interactionHand);
                 FormChangeToggleInteractItem formChangeToggleInteractItem = RegistryLocator.getComponent(FormChangeToggleInteractItem.class, stack);

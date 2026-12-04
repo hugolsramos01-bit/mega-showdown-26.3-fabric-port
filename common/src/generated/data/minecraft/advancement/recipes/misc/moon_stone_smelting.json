@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:moon_stone_smelting"
+        "recipes": "minecraft:moon_stone_smelting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

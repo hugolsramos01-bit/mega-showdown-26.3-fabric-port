@@ -3,8 +3,8 @@ package com.github.yajatkaul.mega_showdown.block.block_entity;
 import com.github.yajatkaul.mega_showdown.block.MegaShowdownBlockEntities;
 import com.github.yajatkaul.mega_showdown.block.custom.ReassemblyUnitBlock;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.Level;
@@ -25,7 +25,7 @@ public class ReassemblyUnitBlockEntity extends BlockEntity {
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, ReassemblyUnitBlockEntity be) {
-        if (level.isClientSide) return;
+        if (level.isClientSide()) return;
 
         if (be.isCooking()) {
             be.cookTime++;
@@ -109,19 +109,24 @@ public class ReassemblyUnitBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.saveAdditional(tag, provider);
-        tag.putInt("CookTime", cookTime);
-        tag.putInt("MaxCookTime", maxCookTime);
-        tag.putString("Stage", stage.name());
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putInt("CookTime", cookTime);
+        output.putInt("MaxCookTime", maxCookTime);
+        output.putString("Stage", stage.name());
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
-        super.loadAdditional(tag, provider);
-        this.cookTime = tag.getInt("CookTime");
-        this.maxCookTime = tag.getInt("MaxCookTime");
-        this.stage = ReassembleStage.valueOf(tag.getString("Stage"));
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        this.cookTime = input.getIntOr("CookTime", 0);
+        this.maxCookTime = input.getIntOr("MaxCookTime", 0);
+        String savedStage = input.getStringOr("Stage", ReassembleStage.IDLE.name());
+        try {
+            this.stage = ReassembleStage.valueOf(savedStage);
+        } catch (IllegalArgumentException ignored) {
+            this.stage = ReassembleStage.IDLE;
+        }
     }
 
     public enum ReassembleStage implements StringRepresentable {

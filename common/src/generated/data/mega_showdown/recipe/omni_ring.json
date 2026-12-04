@@ -2,26 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "K": {
-      "item": "mega_showdown:keystone"
-    },
-    "N": {
-      "item": "minecraft:netherite_ingot"
-    },
+    "K": "mega_showdown:keystone",
+    "N": "minecraft:netherite_ingot",
     "S": [
-      {
-        "item": "mega_showdown:sparkling_stone_dark"
-      },
-      {
-        "item": "mega_showdown:sparkling_stone_light"
-      }
+      "mega_showdown:sparkling_stone_dark",
+      "mega_showdown:sparkling_stone_light"
     ],
-    "T": {
-      "item": "mega_showdown:tera_orb"
-    },
-    "W": {
-      "item": "mega_showdown:wishing_star"
-    }
+    "T": "mega_showdown:tera_orb",
+    "W": "mega_showdown:wishing_star"
   },
   "pattern": [
     " W ",

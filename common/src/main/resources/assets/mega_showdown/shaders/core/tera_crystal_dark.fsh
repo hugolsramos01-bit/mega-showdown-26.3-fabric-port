@@ -1,16 +1,17 @@
-#version 150
+#version 330
+#extension GL_ARB_separate_shader_objects : require
 
 uniform sampler2D Sampler0;
 
-in vec2 vUv;
-in vec3 vNormal;
-in float vDepth;
+layout(location = 0) in vec2 vUv;
+layout(location = 1) in vec3 vNormal;
+layout(location = 2) in float vDepth;
 
-out vec4 FragColor;
+layout(location = 0) out vec4 fragColor;
 
 void main() {
     vec4 baseTex = texture(Sampler0, vUv);
-    vec4 TeraTint = vec4(0.30f, 0.30f, 0.30f, 1.0f);
+    vec4 TeraTint = vec4(0.30, 0.30, 0.30, 1.0);
 
     if (baseTex.a < 0.5) discard;
 
@@ -38,5 +39,5 @@ void main() {
     crystal += edge * TeraTint.rgb * 0.35;
     crystal *= mix(vec3(1.0), TeraTint.rgb, 0.9);
 
-    FragColor = vec4(crystal, 1.0);
+    fragColor = vec4(crystal, 1.0);
 }

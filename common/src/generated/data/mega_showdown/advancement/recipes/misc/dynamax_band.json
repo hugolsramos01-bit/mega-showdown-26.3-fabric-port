@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:dynamax_band"
+        "recipes": "mega_showdown:dynamax_band"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

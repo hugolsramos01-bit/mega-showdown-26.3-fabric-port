@@ -4,77 +4,76 @@ import com.github.yajatkaul.mega_showdown.tag.MegaShowdownTags;
 import com.github.yajatkaul.mega_showdown.utils.AccessoriesUtils;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import io.wispforest.accessories.api.client.AccessoryRenderer;
-import io.wispforest.accessories.api.slot.SlotReference;
+import io.wispforest.accessories.api.AccessoriesStorageLookup;
+import io.wispforest.accessories.api.client.AccessoryRenderState;
+import io.wispforest.accessories.api.client.renderers.AccessoryRenderer;
+import io.wispforest.accessories.api.slot.SlotPath;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.ArmedModel;
 import net.minecraft.client.model.EntityModel;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 public class HandRenderer implements AccessoryRenderer {
+    private static final ContextKey<RenderData> RENDER_DATA = ContextKey.vanilla("mega_showdown_hand_render_data");
+
     @Override
-    public <M extends LivingEntity> void render(
+    public void extractRenderState(
             ItemStack stack,
-            SlotReference reference,
-            PoseStack poseStack,
-            EntityModel<M> model,
-            MultiBufferSource multiBufferSource,
-            int light,
-            float limbSwing,
-            float limbSwingAmount,
-            float partialTicks,
-            float ageInTicks,
-            float netHeadYaw,
-            float headPitch
+            SlotPath path,
+            AccessoriesStorageLookup storageLookup,
+            LivingEntity entity,
+            LivingEntityRenderState entityRenderState,
+            AccessoryRenderState accessoryRenderState
     ) {
-        LivingEntity entity = reference.entity();
-
-        ItemStack handStack = entity.getItemInHand(entity.getUsedItemHand());
+        HumanoidArm mainHandArm = entity.getMainArm();
+        ItemStack usedItem = entity.getItemInHand(entity.getUsedItemHand());
         boolean hasOmniRing = AccessoriesUtils.checkTagInAccessories(entity, MegaShowdownTags.Items.OMNI_RING);
+        boolean render = !((hasOmniRing && stack.is(MegaShowdownTags.Items.DYNAMAX_BAND))
+                || usedItem.is(MegaShowdownTags.Items.MEGA_BRACELET)
+                || usedItem.is(MegaShowdownTags.Items.Z_RING)
+                || usedItem.is(MegaShowdownTags.Items.DYNAMAX_BAND)
+                || usedItem.is(MegaShowdownTags.Items.OMNI_RING));
 
-        if ((hasOmniRing && stack.is(MegaShowdownTags.Items.DYNAMAX_BAND)) || handStack.is(MegaShowdownTags.Items.MEGA_BRACELET) || handStack.is(MegaShowdownTags.Items.Z_RING) || handStack.is(MegaShowdownTags.Items.DYNAMAX_BAND) || handStack.is(MegaShowdownTags.Items.OMNI_RING)) {
-            return;
-        }
-
-        poseStack.pushPose();
-
-        // Determine which arm is the offhand
-        HumanoidArm mainHandArm = (entity.getMainArm() == HumanoidArm.RIGHT) ? HumanoidArm.RIGHT : HumanoidArm.LEFT;
-
-        if (model instanceof ArmedModel armedModel) {
-            armedModel.translateToHand(mainHandArm, poseStack);
-
-            poseStack.mulPose(Axis.XP.rotationDegrees(-90.0F));
-
-            if (mainHandArm == HumanoidArm.RIGHT) {
-                poseStack.translate(-1.0F / 16.0F, 1.0F / 8.0F, 3.0F / 16.0F);
-            } else {
-                poseStack.translate(1.0F / 16.0F, 1.0F / 8.0F, 3.0F / 16.0F);
-            }
-        }
-
-        ItemDisplayContext context = (mainHandArm == HumanoidArm.RIGHT)
+        ItemDisplayContext displayContext = mainHandArm == HumanoidArm.RIGHT
                 ? ItemDisplayContext.THIRD_PERSON_RIGHT_HAND
                 : ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
+        ItemStackRenderState itemRenderState = new ItemStackRenderState();
+        if (render) {
+            Minecraft.getInstance().getItemModelResolver().updateForLiving(itemRenderState, stack, displayContext, entity);
+        }
+        accessoryRenderState.setStateData(RENDER_DATA, new RenderData(itemRenderState, render, mainHandArm));
+    }
 
-        Minecraft.getInstance().getItemRenderer().renderStatic(
-                entity,
-                stack,
-                context,
-                mainHandArm == HumanoidArm.RIGHT,
-                poseStack,
-                multiBufferSource,
-                entity.level(),
-                light,
-                OverlayTexture.NO_OVERLAY,
-                0
-        );
+    @Override
+    public <S extends LivingEntityRenderState> void render(
+            AccessoryRenderState accessoryRenderState,
+            S entityRenderState,
+            EntityModel<S> model,
+            PoseStack poseStack,
+            SubmitNodeCollector collector
+    ) {
+        RenderData data = accessoryRenderState.getStateData(RENDER_DATA);
+        if (data == null || !data.render) return;
 
+        poseStack.pushPose();
+        if (model instanceof ArmedModel armedModel) {
+            armedModel.translateToHand(entityRenderState, data.mainHandArm, poseStack);
+            poseStack.rotate(Axis.XP.rotationDegrees(-90.0f));
+            float handX = data.mainHandArm == HumanoidArm.RIGHT ? -1.0f / 16.0f : 1.0f / 16.0f;
+            poseStack.translate(handX, 1.0f / 8.0f, 3.0f / 16.0f);
+        }
+
+        data.itemRenderState.submit(poseStack, collector, entityRenderState.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         poseStack.popPose();
     }
+
+    private record RenderData(ItemStackRenderState itemRenderState, boolean render, HumanoidArm mainHandArm) {}
 }

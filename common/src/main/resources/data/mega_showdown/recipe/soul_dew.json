@@ -6,18 +6,10 @@
     "acb"
   ],
   "key": {
-    "a": {
-      "item": "cobblemon:psychic_gem"
-    },
-    "b": {
-      "item": "cobblemon:dragon_gem"
-    },
-    "c": {
-      "item": "minecraft:tinted_glass"
-    },
-    "d": {
-      "item": "minecraft:ender_pearl"
-    }
+    "a": "cobblemon:psychic_gem",
+    "b": "cobblemon:dragon_gem",
+    "c": "minecraft:tinted_glass",
+    "d": "minecraft:ender_pearl"
   },
   "result": {
     "count": 1,

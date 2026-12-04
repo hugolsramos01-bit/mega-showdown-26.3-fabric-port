@@ -72,6 +72,7 @@ public class TerrainEffect extends AbstractFieldHandler {
                     viewer,
                     getDustParticleForType(type, 1.5f),
                     false,
+                    false,
                     particlePos.x(),
                     particlePos.y(),
                     particlePos.z(),
@@ -85,6 +86,6 @@ public class TerrainEffect extends AbstractFieldHandler {
     }
 
     static ScalableParticleOptionsBase getDustParticleForType(ElementalType type, float scale) {
-        return new DustParticleOptions(Vec3.fromRGB24(type.getHue()).toVector3f(), scale);
+        return new DustParticleOptions(type.getHue(), scale);
     }
 }

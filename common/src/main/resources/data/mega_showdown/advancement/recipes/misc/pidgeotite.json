@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:pidgeotite"
+        "recipes": "mega_showdown:pidgeotite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

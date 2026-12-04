@@ -7,6 +7,8 @@ import kotlin.Unit;
 
 public class GlobalFeatureManager {
     public static void update(Pokemon pokemon) {
+        // Party slot collections can contain empty (null) slots in the summary UI.
+        if (pokemon == null) return;
         DynamaxLevelHandler.update(pokemon);
     }
 

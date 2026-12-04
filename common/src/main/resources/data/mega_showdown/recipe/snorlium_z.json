@@ -7,12 +7,8 @@
     " f "
   ],
   "key": {
-    "f": {
-      "item": "cobblemon:iron_ball"
-    },
-    "l": {
-      "item": "mega_showdown:normalium_z"
-    }
+    "f": "cobblemon:iron_ball",
+    "l": "mega_showdown:normalium_z"
   },
   "result": {
     "id": "mega_showdown:snorlium_z"

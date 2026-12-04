@@ -12,24 +12,27 @@ import com.github.yajatkaul.mega_showdown.utils.PokemonBehaviourHelper;
 import io.wispforest.accessories.api.AccessoriesCapability;
 import io.wispforest.accessories.api.AccessoriesContainer;
 import io.wispforest.accessories.data.SlotTypeLoader;
-import io.wispforest.accessories.impl.ExpandedSimpleContainer;
+import io.wispforest.accessories.impl.core.ExpandedContainer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
+import com.cobblemon.mod.common.util.CobblemonInteractionResults;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
@@ -37,6 +40,8 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class LikosPendant extends ToolTipItem {
+    private static final int LEGACY_DEFAULT_DURATION_TICKS = 72_000;
+
     public LikosPendant(Properties properties) {
         super(properties);
     }
@@ -55,22 +60,22 @@ public class LikosPendant extends ToolTipItem {
     }
 
     @Override
-    public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand interactionHand) {
+    public @NotNull InteractionResult use(Level level, Player player, InteractionHand interactionHand) {
         ItemStack stack = player.getItemInHand(interactionHand);
         AccessoriesCapability capability = AccessoriesCapability.get(player);
 
-        if (level.isClientSide || capability == null) {
-            return InteractionResultHolder.pass(stack);
+        if (level.isClientSide() || capability == null) {
+            return CobblemonInteractionResults.INSTANCE.pass(stack);
         }
 
         AccessoriesContainer slot = capability.getContainer(SlotTypeLoader.getSlotType(level, "tera_slot"));
 
         if (slot == null) {
             MegaShowdown.LOGGER.info("No tera_slot found");
-            return InteractionResultHolder.pass(stack);
+            return CobblemonInteractionResults.INSTANCE.pass(stack);
         }
 
-        ExpandedSimpleContainer accessories = slot.getAccessories();
+        ExpandedContainer accessories = slot.getAccessories();
 
         for (int i = 0; i < accessories.getContainerSize(); i++) {
             if (accessories.getItem(i).isEmpty()) {
@@ -83,20 +88,27 @@ public class LikosPendant extends ToolTipItem {
             }
         }
 
-        return InteractionResultHolder.pass(stack);
+        return CobblemonInteractionResults.INSTANCE.pass(stack);
     }
 
     @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        super.inventoryTick(stack, level, entity, slot, selected);
+    public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, EquipmentSlot slot) {
+        super.inventoryTick(stack, level, entity, slot);
 
-        if (entity.level().isClientSide) return;
+        var durationComponent = MegaShowdownDataComponents.LIKO_PENDANT_TICK_COMPONENT.get();
+        int configuredDuration = Math.max(0, MegaShowdownConfig.likoPendentDuration);
+        Integer storedDuration = stack.get(durationComponent);
+        int tick = storedDuration == null ? configuredDuration : storedDuration;
 
-        int tick = stack.getOrDefault(MegaShowdownDataComponents.LIKO_PENDANT_TICK_COMPONENT.get(), MegaShowdownConfig.likoPendentDuration);
+        // Older builds put 72,000 ticks into every new stack before the config loaded.
+        // Treat that untouched default as uninitialized, while preserving any used stack.
+        if (tick == LEGACY_DEFAULT_DURATION_TICKS && configuredDuration != LEGACY_DEFAULT_DURATION_TICKS) {
+            tick = configuredDuration;
+        }
 
         if (tick > 0) {
             tick--;
-            stack.set(MegaShowdownDataComponents.LIKO_PENDANT_TICK_COMPONENT.get(), tick);
+            stack.set(durationComponent, tick);
 
             if (tick % 20 == 0) {
                 Component loreLine = Component.literal(ticksToTime(tick))
@@ -106,6 +118,7 @@ public class LikosPendant extends ToolTipItem {
         }
 
         if (tick <= 0) {
+            stack.set(durationComponent, 0);
             int shinyRoll = ThreadLocalRandom.current().nextInt(1, (int) (Cobblemon.config.getShinyRate() + 1)); // 8193 is exclusive
 
             stack.shrink(1);
@@ -135,21 +148,24 @@ public class LikosPendant extends ToolTipItem {
             double spawnY = entity.getY();
             double spawnZ = entity.getZ() + dz * distance;
 
-            terapagos.moveTo(spawnX, spawnY, spawnZ, entity.getYRot(), 0.0f);
+            terapagos.setPos(spawnX, spawnY, spawnZ);
+            terapagos.setYRot(entity.getYRot());
 
             level.addFreshEntity(terapagos);
 
             terapagos.setNoAi(true);
-            SoundEvent soundEvent = BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.tryParse("mega_showdown:terapagos_spawn"));
+            SoundEvent soundEvent = BuiltInRegistries.SOUND_EVENT.getOptional(Identifier.parse("mega_showdown:terapagos_spawn")).orElse(null);
             Vec3 entityPos = terapagos.position();
             PokemonBehaviourHelper.Companion.snowStormPartileSpawner(
-                    terapagos, ResourceLocation.parse("cobblemon:pendant_effect"), List.of("target"), null, null
+                    terapagos, Identifier.parse("cobblemon:pendant_effect"), List.of("target"), null, null
             );
-            terapagos.level().playSound(
-                    null, entityPos.x, entityPos.y, entityPos.z,
-                    soundEvent,
-                    SoundSource.PLAYERS, 0.6f, 1f
-            );
+            if (soundEvent != null) {
+                terapagos.level().playSound(
+                        null, entityPos.x, entityPos.y, entityPos.z,
+                        soundEvent,
+                        SoundSource.PLAYERS, 0.6f, 1f
+                );
+            }
         }
     }
 }

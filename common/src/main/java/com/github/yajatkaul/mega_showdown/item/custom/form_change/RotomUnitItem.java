@@ -5,7 +5,8 @@ import com.github.yajatkaul.mega_showdown.advancement.AdvancementHelper;
 import com.github.yajatkaul.mega_showdown.api.codec.Effect;
 import com.github.yajatkaul.mega_showdown.item.custom.PokemonSelectingBlockItem;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
+import com.cobblemon.mod.common.util.CobblemonInteractionResults;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.NotNull;
@@ -30,15 +31,15 @@ public class RotomUnitItem extends PokemonSelectingBlockItem {
     }
 
     @Override
-    public @Nullable InteractionResultHolder<ItemStack> applyToPokemon(@NotNull ServerPlayer serverPlayer, @NotNull ItemStack itemStack, @NotNull Pokemon pokemon) {
+    public @Nullable InteractionResult applyToPokemon(@NotNull ServerPlayer serverPlayer, @NotNull ItemStack itemStack, @NotNull Pokemon pokemon) {
         if (!canUseOnPokemon(itemStack, pokemon)) {
-            return InteractionResultHolder.fail(itemStack);
+            return CobblemonInteractionResults.INSTANCE.fail(itemStack);
         }
 
         Effect.getEffect("mega_showdown:rotom_" + form + "_effect").applyEffects(pokemon, List.of(String.format("appliance=%s", this.form)), Optional.empty(), null);
         itemStack.consume(1, serverPlayer);
         AdvancementHelper.grantAdvancement(serverPlayer, "rotom/rotom_form_change");
-        return InteractionResultHolder.success(itemStack);
+        return CobblemonInteractionResults.INSTANCE.success(itemStack);
     }
 
     @Override

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:zinnia_mega_anklet"
+        "recipes": "mega_showdown:zinnia_mega_anklet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

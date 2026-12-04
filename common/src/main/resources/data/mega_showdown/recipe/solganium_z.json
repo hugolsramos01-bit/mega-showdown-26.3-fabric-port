@@ -7,15 +7,9 @@
     " f "
   ],
   "key": {
-    "a": {
-      "item": "cobblemon:sun_stone"
-    },
-    "f": {
-      "item": "cobblemon:steel_gem"
-    },
-    "l": {
-      "item": "mega_showdown:psychium_z"
-    }
+    "a": "cobblemon:sun_stone",
+    "f": "cobblemon:steel_gem",
+    "l": "mega_showdown:psychium_z"
   },
   "result": {
     "id": "mega_showdown:solganium_z"

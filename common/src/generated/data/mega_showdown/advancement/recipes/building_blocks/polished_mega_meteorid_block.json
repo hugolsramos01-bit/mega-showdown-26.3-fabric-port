@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:polished_mega_meteorid_block"
+        "recipes": "mega_showdown:polished_mega_meteorid_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

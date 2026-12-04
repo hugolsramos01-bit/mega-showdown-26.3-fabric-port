@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "cobblemon:black_apricorn"
-    },
-    "G": {
-      "item": "cobblemon:green_apricorn"
-    },
-    "N": {
-      "item": "minecraft:netherite_ingot"
-    }
+    "B": "cobblemon:black_apricorn",
+    "G": "cobblemon:green_apricorn",
+    "N": "minecraft:netherite_ingot"
   },
   "pattern": [
     "BGB",

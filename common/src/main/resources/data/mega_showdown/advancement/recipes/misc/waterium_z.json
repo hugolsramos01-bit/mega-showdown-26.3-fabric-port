@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:waterium_z"
+        "recipes": "mega_showdown:waterium_z"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

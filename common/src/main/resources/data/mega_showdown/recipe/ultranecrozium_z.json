@@ -7,15 +7,9 @@
     " c "
   ],
   "key": {
-    "c": {
-      "item": "cobblemon:dragon_gem"
-    },
-    "d": {
-      "item": "mega_showdown:lunalium_z"
-    },
-    "l": {
-      "item": "mega_showdown:solganium_z"
-    }
+    "c": "cobblemon:dragon_gem",
+    "d": "mega_showdown:lunalium_z",
+    "l": "mega_showdown:solganium_z"
   },
   "result": {
     "id": "mega_showdown:ultranecrozium_z"

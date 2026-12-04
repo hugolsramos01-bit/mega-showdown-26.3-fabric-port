@@ -1,8 +1,8 @@
 {
   "type":"cobblemon:cooking_pot",
   "category":"foods","key":{
-    "a":{"item":"mega_showdown:max_mushroom"},
-    "b":{"item":"minecraft:bowl"}
+    "a":"mega_showdown:max_mushroom",
+    "b":"minecraft:bowl"
   },
   "pattern":[
     "aaa",

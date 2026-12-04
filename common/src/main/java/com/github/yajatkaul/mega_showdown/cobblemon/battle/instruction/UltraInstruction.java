@@ -19,11 +19,14 @@ public record UltraInstruction(
         BattlePokemon battlePokemon = message.battlePokemon(0, pokemonBattle);
         if (battlePokemon == null) return;
 
+        // Apply the authoritative form change before Showdown advances. Only the presentation message
+        // needs a delay; deferring the state change can leave the battle queue without the Ultra form.
+        pokemonBattle.getMinorBattleActions().put(battlePokemon.getUuid(), message);
+        UltraBurstCallback.EVENT.invoker().onUltraBurst(pokemonBattle, battlePokemon);
+
         pokemonBattle.dispatchWaiting(1f, () -> {
             MutableComponent pokemonName = battlePokemon.getName();
             pokemonBattle.broadcastChatMessage(LocalizationUtilsKt.battleLang("ultra", pokemonName).withStyle(ChatFormatting.YELLOW));
-            pokemonBattle.getMinorBattleActions().put(battlePokemon.getUuid(), message);
-            UltraBurstCallback.EVENT.invoker().onUltraBurst(pokemonBattle, battlePokemon);
             return Unit.INSTANCE;
         });
     }

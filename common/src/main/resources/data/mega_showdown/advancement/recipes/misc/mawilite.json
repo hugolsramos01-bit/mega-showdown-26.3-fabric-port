@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:mawilite"
+        "recipes": "mega_showdown:mawilite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

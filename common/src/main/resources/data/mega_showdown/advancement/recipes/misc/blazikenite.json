@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:blazikenite"
+        "recipes": "mega_showdown:blazikenite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

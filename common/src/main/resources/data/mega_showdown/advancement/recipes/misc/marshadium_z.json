@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:marshadium_z"
+        "recipes": "mega_showdown:marshadium_z"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

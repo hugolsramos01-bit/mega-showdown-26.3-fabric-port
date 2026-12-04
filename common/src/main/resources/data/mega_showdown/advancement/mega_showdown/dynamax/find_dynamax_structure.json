@@ -3,19 +3,17 @@
   "criteria": {
     "in_dynamax_structure": {
       "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "structures": [
-                  "mega_showdown:wishing_weald"
-                ]
-              }
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": [
+                "mega_showdown:wishing_weald"
+              ]
             }
           }
-        ]
+        }
       },
       "trigger": "minecraft:location"
     }

@@ -5,8 +5,9 @@ import com.cobblemon.mod.common.client.gui.battle.BattleOverlay;
 import com.github.yajatkaul.mega_showdown.client.battle.storage.BattlePokemonMemory;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 
@@ -20,7 +21,7 @@ public final class StatChangeRenderer {
     private static final int TEXT_HEIGHT = 11;
     private static final Font TEXT_RENDERER = Minecraft.getInstance().font;
 
-    public static void render(GuiGraphics context, BattlePokemonMemory memory, boolean isLeft, int order, boolean isCompact) {
+    public static void render(GuiGraphicsExtractor context, BattlePokemonMemory memory, boolean isLeft, int order, boolean isCompact) {
         int screenWidth = Minecraft.getInstance().getWindow().getGuiScaledWidth();
 
         int startingLeftX = isCompact ? BattleOverlay.HORIZONTAL_INSET + BattleOverlay.TILE_WIDTH - 5 - order * 4 : BattleOverlay.HORIZONTAL_INSET;
@@ -31,6 +32,8 @@ public final class StatChangeRenderer {
         int y = isCompact ? BattleOverlay.VERTICAL_INSET + order * BattleOverlay.COMPACT_TILE_HEIGHT : BattleOverlay.VERTICAL_INSET + BattleOverlay.TILE_HEIGHT - 1;
 
         int iterations = 0;
+        boolean hasChanges = memory.getStatChanges().values().stream().anyMatch(value -> value != 0);
+        if (hasChanges) context.nextStratum();
 
         for (Map.Entry<String, Integer> statChange : memory.getStatChanges().entrySet()) {
             if (statChange.getValue() == 0) continue;
@@ -40,7 +43,7 @@ public final class StatChangeRenderer {
             String statString = statChange.getValue() > 0 ? "+" + statChange.getValue() : String.valueOf(statChange.getValue());
             MutableComponent text = Component.translatable("gui.battle.mega_showdown.stat", stat, statString);
 
-            text.setStyle(Style.EMPTY.withFont(CobblemonResources.INSTANCE.getDEFAULT_LARGE()).withBold(true));
+            text.setStyle(Style.EMPTY.withFont(new FontDescription.Resource(CobblemonResources.INSTANCE.getDEFAULT_LARGE())).withBold(true));
 
             if (isLeft) {
                 x += renderBorderedText(context, x, y, text);
@@ -57,12 +60,15 @@ public final class StatChangeRenderer {
         }
     }
 
-    private static int renderBorderedText(GuiGraphics context, int x, int y, Component text) {
+    private static int renderBorderedText(GuiGraphicsExtractor context, int x, int y, Component text) {
         int textWidth = TEXT_RENDERER.width(text) + 5;
         context.fill(x, y, x + textWidth, y + TEXT_HEIGHT, 0xFF8D8D8D);
         context.fill(x + 2, y + 2, x + textWidth - 2, y + TEXT_HEIGHT - 2, 0xFF676767);
-        context.renderOutline(x, y, textWidth, TEXT_HEIGHT, 0xFF2F2F2F);
-        context.drawString(TEXT_RENDERER, text, x + 3, y + 1, -1, false);
+        context.fill(x, y, x + textWidth, y + 1, 0xFF2F2F2F);
+        context.fill(x, y + TEXT_HEIGHT - 1, x + textWidth, y + TEXT_HEIGHT, 0xFF2F2F2F);
+        context.fill(x, y + 1, x + 1, y + TEXT_HEIGHT - 1, 0xFF2F2F2F);
+        context.fill(x + textWidth - 1, y + 1, x + textWidth, y + TEXT_HEIGHT - 1, 0xFF2F2F2F);
+        context.text(TEXT_RENDERER, text, x + 3, y + 1, -1, false);
         return textWidth - 1;
     }
 }

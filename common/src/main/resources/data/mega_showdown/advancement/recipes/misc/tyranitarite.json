@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:tyranitarite"
+        "recipes": "mega_showdown:tyranitarite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

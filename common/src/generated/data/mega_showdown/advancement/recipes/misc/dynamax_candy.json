@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:dynamax_candy"
+        "recipes": "mega_showdown:dynamax_candy"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

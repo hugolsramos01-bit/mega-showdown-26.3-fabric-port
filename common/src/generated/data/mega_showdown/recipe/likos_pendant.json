@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "D": {
-      "item": "mega_showdown:dormant_crystal"
-    },
-    "S": {
-      "item": "minecraft:string"
-    }
+    "D": "mega_showdown:dormant_crystal",
+    "S": "minecraft:string"
   },
   "pattern": [
     "S S",

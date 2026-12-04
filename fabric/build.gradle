@@ -1,10 +1,25 @@
-plugins {
-    id 'com.github.johnrengelman.shadow'
-}
-
 architectury {
     platformSetupLoomIde()
     fabric()
+}
+
+sourceSets {
+    main {
+        // In dev runs Fabric treats this platform output as the mod root. Include
+        // common resources there as well, so datapacks/mixins are visible before
+        // the distributable shadow JAR is assembled.
+        resources.srcDir project(':common').sourceSets.main.resources
+    }
+}
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "mega-showdown-gametest"
+        enableGameTests = true
+        enableClientGameTests = true
+        eula = true
+    }
 }
 
 configurations {
@@ -14,33 +29,37 @@ configurations {
     }
     compileClasspath.extendsFrom common
     runtimeClasspath.extendsFrom common
-    developmentFabric.extendsFrom common
 
-    shadowBundle {
-        canBeResolved = true
-        canBeConsumed = false
-    }
 }
 
 dependencies {
-    modImplementation "net.fabricmc:fabric-loader:$project.fabric_loader_version"
+    implementation "net.fabricmc:fabric-loader:$project.fabric_loader_version"
 
-    modImplementation "net.fabricmc.fabric-api:fabric-api:$project.fabric_api_version"
+    implementation "net.fabricmc.fabric-api:fabric-api:$project.fabric_api_version"
 
-    modImplementation "dev.architectury:architectury-fabric:$project.architectury_api_version"
+    implementation "dev.architectury:architectury-fabric:$project.architectury_api_version"
 
-    common(project(path: ':common', configuration: 'namedElements')) { transitive false }
-    shadowBundle project(path: ':common', configuration: 'transformProductionFabric')
+    compileOnly "com.cobblemon:mod:$project.cobblemon_version:dev"
+    compileOnly "local.com.bedrockk:molang:1.1.20"
+    // Owo bundles Endec 0.1.12 at runtime; GameTests need its API to compile
+    // Cobblemon's Pokemon#getPersistentData signature, which references MapCarrier.
+    gametestCompileOnly "io.wispforest:endec:0.1.12"
 
-    modImplementation "net.fabricmc:fabric-language-kotlin:$project.kotlin_fabric_version"
+    common(project(path: ':common')) { transitive false }
 
-    modImplementation "io.wispforest:accessories-fabric:${project.accessories_version}"
-    modImplementation "com.cobblemon:fabric:${project.cobblemon_version}"
+    implementation "net.fabricmc:fabric-language-kotlin:$project.kotlin_fabric_version"
 
-    modImplementation "maven.modrinth:jade:${project.jade_version_fabric}"
+    implementation "io.wispforest:accessories-fabric:${project.accessories_version}"
+    implementation "io.wispforest:owo-lib:${project.owo_version}"
+    // The slim artifact omits Cobblemon's common mixin config/resources required
+    // when launching this dev runtime; use the complete local dev runtime artifact.
+    implementation "com.cobblemon:fabric:${project.cobblemon_version}:dev-runtime"
+
+    implementation "maven.modrinth:jade:${project.jade_version_fabric}"
 }
 
 processResources {
+    dependsOn ':common:processResources'
     inputs.property 'version', project.version
 
     filesMatching('fabric.mod.json') {
@@ -48,12 +67,87 @@ processResources {
     }
 }
 
-shadowJar {
-    configurations = [project.configurations.shadowBundle]
-    archiveClassifier = 'dev-shadow'
+// Sources include the common generated resource directory. Declare its
+// producer explicitly so clean parallel builds do not race sourcesJar.
+tasks.named('sourcesJar') {
+    dependsOn ':common:generateItemDefinitions26_3'
 }
 
-remapJar {
-    input.set shadowJar.archiveFile
+// The development runtime loads :common as a separate project dependency. A
+// distributable Fabric mod is a single JAR, so bundle the compiled common
+// classes into the normal artifact. Common resources are already added to this
+// source set above and go through processResources.
+tasks.named('jar') {
+    dependsOn project(':common').tasks.named('classes')
+    from project(':common').sourceSets.main.output.classesDirs
 }
 
+tasks.register('verifyFabricJarMixins') {
+    group = 'verification'
+    description = 'Verifies every mixin declared by the Fabric mod is present in its distributable JAR.'
+    dependsOn tasks.named('jar')
+
+    doLast {
+        def artifact = tasks.named('jar').get().archiveFile.get().asFile
+        def declaredConfigs = ['mega_showdown.mixins.json', 'mega_showdown.fabric.mixins.json']
+        def missing = []
+
+        new java.util.zip.ZipFile(artifact).withCloseable { zip ->
+            def metadataEntry = zip.getEntry('fabric.mod.json')
+            if (metadataEntry == null) {
+                missing << 'Missing fabric.mod.json'
+            } else {
+                try {
+                    def metadata = new groovy.json.JsonSlurper().parse(zip.getInputStream(metadataEntry))
+                    if (metadata.id != 'mega_showdown') missing << "Unexpected mod id ${metadata.id}"
+                    if (metadata.version != project.version.toString()) {
+                        missing << "Metadata version ${metadata.version} does not match ${project.version}"
+                    }
+                } catch (Exception exception) {
+                    missing << "Invalid fabric.mod.json: ${exception.message}"
+                }
+            }
+
+            declaredConfigs.each { configName ->
+                def configEntry = zip.getEntry(configName)
+                if (configEntry == null) {
+                    missing << "Missing mixin config ${configName}"
+                } else {
+                    def config = new groovy.json.JsonSlurper().parse(zip.getInputStream(configEntry))
+                    def packagePath = config.package.replace('.', '/')
+                    ['mixins', 'client', 'server'].each { section ->
+                        (config[section] ?: []).each { mixinName ->
+                            def classPath = "${packagePath}/${mixinName.replace('.', '/')}.class"
+                            if (zip.getEntry(classPath) == null) {
+                                missing << "${configName} declares ${mixinName}, but ${classPath} is absent"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        if (!missing.isEmpty()) {
+            throw new GradleException('Invalid Fabric mod JAR:\n - ' + missing.join('\n - '))
+        }
+        logger.lifecycle("Verified ${declaredConfigs.size()} Fabric mixin configs in ${artifact.name}")
+    }
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('verifyFabricJarMixins')
+}
+
+// Architectury Transformer's development javaagent leaks its classpath-reader and
+// TinyRemapper executor pools after Fabric API's client GameTest process exits.
+// Launch through the same Dev Launch Injector entry point without that agent so
+// the Minecraft client can terminate cleanly and the Gradle task can report the
+// real test result (the project does not declare @ExpectPlatform classes).
+tasks.matching { it.name == 'runClientGameTest' }.configureEach {
+    doFirst {
+        mainClass.set('net.fabricmc.devlaunchinjector.Main')
+        jvmArgs = jvmArgs.findAll { !it.startsWith('-javaagent:') || !it.contains('architectury-transformer') }
+        def clientFocus = providers.gradleProperty('megaClientFocus').orNull
+        if (clientFocus != null) jvmArgs "-Dmega_showdown.clientFocus=${clientFocus}"
+    }
+}

@@ -4,7 +4,7 @@ import com.github.yajatkaul.mega_showdown.MegaShowdown;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 
 public class MegaShowdownSounds {
@@ -24,7 +24,7 @@ public class MegaShowdownSounds {
     public static final RegistrySupplier<SoundEvent> TERAPAGOS_SPAWN = registerSoundEvent("terapagos_spawn");
 
     private static RegistrySupplier<SoundEvent> registerSoundEvent(String name) {
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, name);
+        Identifier id = Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, name);
         return SOUND_EVENTS.register(name, () -> SoundEvent.createVariableRangeEvent(id));
     }
 

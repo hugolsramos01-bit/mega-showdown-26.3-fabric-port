@@ -11,14 +11,16 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
+import com.cobblemon.mod.common.util.CobblemonInteractionResults;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -38,8 +40,8 @@ public record DuFusion(
         AspectConditions pokemon_2_aspect_conditions,
         List<String> mainPokemons,
         AspectConditions pokemon_main_aspect_conditions,
-        Optional<ResourceLocation> effect1,
-        Optional<ResourceLocation> effect2
+        Optional<Identifier> effect1,
+        Optional<Identifier> effect2
 ) {
     public static final Codec<DuFusion> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.STRING.listOf().fieldOf("fusions1").forGetter(DuFusion::fusions1),
@@ -50,16 +52,16 @@ public record DuFusion(
             AspectConditions.CODEC.fieldOf("pokemon_2_aspect_conditions").forGetter(DuFusion::pokemon_1_aspect_conditions),
             Codec.STRING.listOf().fieldOf("main_pokemons").forGetter(DuFusion::mainPokemons),
             AspectConditions.CODEC.fieldOf("pokemon_main_aspect_conditions").forGetter(DuFusion::pokemon_1_aspect_conditions),
-            ResourceLocation.CODEC.optionalFieldOf("effect_for_fusion1").forGetter(DuFusion::effect1),
-            ResourceLocation.CODEC.optionalFieldOf("effect_for_fusion2").forGetter(DuFusion::effect2)
+            Identifier.CODEC.optionalFieldOf("effect_for_fusion1").forGetter(DuFusion::effect1),
+            Identifier.CODEC.optionalFieldOf("effect_for_fusion2").forGetter(DuFusion::effect2)
     ).apply(instance, DuFusion::new));
 
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         String namespace = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
 
-        if (level.isClientSide) {
-            return InteractionResultHolder.pass(stack);
+        if (level.isClientSide()) {
+            return CobblemonInteractionResults.INSTANCE.pass(stack);
         }
 
         EntityHitResult hitResult = PlayerUtils.getEntityLookingAt(player, 4.5f);
@@ -81,20 +83,20 @@ public record DuFusion(
                     pokemon.getOwnerPlayer() != player ||
                     pokemon.getPersistentData().contains("form_changing") ||
                     pokemonEntity.getTethering() != null) {
-                return InteractionResultHolder.pass(stack);
+                return CobblemonInteractionResults.INSTANCE.pass(stack);
             }
 
             if (mainPokemons.contains(pokemon.getSpecies().getName()) && checkEnabled(pokemon)) {
                 if (pokemonStored != null) {
-                    player.displayClientMessage(Component.translatable("message.mega_showdown.already_fused")
-                            .withStyle(ChatFormatting.RED), true);
-                    return InteractionResultHolder.pass(stack);
+                    player.sendOverlayMessage(Component.translatable("message.mega_showdown.already_fused")
+                            .withStyle(ChatFormatting.RED));
+                    return CobblemonInteractionResults.INSTANCE.pass(stack);
                 }
 
                 Pokemon pokemonInside =
                         Pokemon.Companion.loadFromNBT(
                                 level.registryAccess(),
-                                pokemon.getPersistentData().getCompound("fusion_pokemon")
+                                pokemon.getPersistentData().getCompoundOrEmpty("fusion_pokemon")
                         );
                 playerPartyStore.add(pokemonInside);
 
@@ -104,7 +106,7 @@ public record DuFusion(
                 } else if (pokemon_2_aspect_conditions.validate_revert(pokemon)) {
                     Effect.getEffect(effect2.get()).revertEffects(pokemon, pokemon_2_aspect_conditions.aspectRevert().aspects(), pokemon_2_aspect_conditions.aspectRevert().pokemonProperties(), null);
                 } else {
-                    return InteractionResultHolder.pass(stack);
+                    return CobblemonInteractionResults.INSTANCE.pass(stack);
                 }
 
                 pokemon.setTradeable(true);
@@ -127,31 +129,36 @@ public record DuFusion(
                 } else if (pokemon_2_aspect_conditions.validate_apply(pokemon)) {
                     Effect.getEffect(effect2.get()).applyEffects(pokemon, pokemon_2_aspect_conditions.aspectApply().aspects(), pokemon_2_aspect_conditions.aspectApply().pokemonProperties(), null);
                 } else {
-                    return InteractionResultHolder.pass(stack);
+                    return CobblemonInteractionResults.INSTANCE.pass(stack);
                 }
 
             } else if (pokemonStored == null &&
                     (pokemons1.contains(pokemon.getSpecies().getName()) ||
                             pokemons2.contains(pokemon.getSpecies().getName()))
             ) {
-                pokemon.getPersistentData().putUUID("lastOwner", player.getUUID());
+                pokemon.getPersistentData().putIntArray("lastOwner", UUIDUtil.uuidToIntArray(player.getUUID()));
                 stack.set(MegaShowdownDataComponents.POKEMON_STORAGE.get(), pokemonStorge.save(registryAccess, pokemon));
                 stack.set(DataComponents.CUSTOM_NAME, Component.translatable("item.mega_showdown." + namespace + ".charged"));
 
                 playerPartyStore.remove(pokemon);
             }
         } else if (pokemonStored != null) {
-            if (!pokemonStored.getTradeable() && !pokemonStored.getPersistentData().getUUID("lastOwner").equals(player.getUUID())) {
-                player.displayClientMessage(Component.translatable("message.mega_showdown.untradable")
-                        .withStyle(ChatFormatting.RED), true);
-                return InteractionResultHolder.pass(stack);
+            if (!pokemonStored.getTradeable() && !pokemonStored.getPersistentData()
+                    .getIntArray("lastOwner")
+                    .filter(uuid -> uuid.length == 4)
+                    .map(UUIDUtil::uuidFromIntArray)
+                    .orElseThrow(IllegalArgumentException::new)
+                    .equals(player.getUUID())) {
+                player.sendOverlayMessage(Component.translatable("message.mega_showdown.untradable")
+                        .withStyle(ChatFormatting.RED));
+                return CobblemonInteractionResults.INSTANCE.pass(stack);
             }
             playerPartyStore.add(pokemonStored);
             stack.remove(MegaShowdownDataComponents.POKEMON_STORAGE.get());
             stack.set(DataComponents.CUSTOM_NAME, Component.translatable("item.mega_showdown." + namespace + ".inactive"));
         }
 
-        return InteractionResultHolder.pass(stack);
+        return CobblemonInteractionResults.INSTANCE.pass(stack);
     }
 
     private boolean checkEnabled(Pokemon pokemon) {

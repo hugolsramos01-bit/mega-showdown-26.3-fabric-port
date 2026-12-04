@@ -3,7 +3,7 @@ package com.github.yajatkaul.mega_showdown.cobblemon.battle.button
 import com.cobblemon.mod.common.api.gui.blitk
 import com.cobblemon.mod.common.client.battle.SingleActionRequest
 import com.cobblemon.mod.common.util.cobblemonResource
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
 
 class BattleShiftButton(val x: Float, val y: Float, val request: SingleActionRequest) {
     companion object {
@@ -17,11 +17,11 @@ class BattleShiftButton(val x: Float, val y: Float, val request: SingleActionReq
         get() = request.activePokemon.getFormat().battleType.slotsPerActor == 3
                 && (request.activePokemon.getPNX()[2] == 'a' || request.activePokemon.getPNX()[2] == 'c')
 
-    fun render(context: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
+    fun render(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
         if (!enabled)
             return
         blitk(
-            matrixStack = context.pose(),
+            context = context,
             texture = baseTexture,
             x = x * 6,
             y = y * 2,

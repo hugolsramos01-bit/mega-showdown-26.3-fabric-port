@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:pink_nectar"
+        "recipes": "mega_showdown:pink_nectar"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

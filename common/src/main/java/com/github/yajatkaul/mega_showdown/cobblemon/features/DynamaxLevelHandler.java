@@ -8,7 +8,7 @@ import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.cobblemon.mod.common.util.MiscUtilsKt;
 import com.github.yajatkaul.mega_showdown.MegaShowdown;
 import com.github.yajatkaul.mega_showdown.config.MegaShowdownConfig;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
@@ -30,7 +30,7 @@ public class DynamaxLevelHandler {
             display.setColour(new Vec3(198, 0, 0));
             display.setName("cobblemon.ui.stats.dynamax_level");
             display.setUnderlay(MiscUtilsKt.cobblemonResource("textures/gui/summary/summary_stats_other_bar.png"));
-            display.setOverlay(ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/stats/dynamax_level.png"));
+            display.setOverlay(Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/stats/dynamax_level.png"));
             DynamaxLevel.setDisplay(display);
         }
     }

@@ -9,12 +9,13 @@ import com.github.yajatkaul.mega_showdown.utils.TypeEffectivenessUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
 
 import java.util.List;
@@ -24,7 +25,7 @@ import java.util.stream.StreamSupport;
 public class MovePreviewWidget extends AbstractWidget {
     public static final int WIDTH = 193;
     public static final int HEIGHT = 68;
-    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/battle/move_preview.png");
+    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/battle/move_preview.png");
     private static final Font TEXT_RENDERER = Minecraft.getInstance().font;
     private final MoveTemplate move;
     private boolean isSTAB = false;
@@ -35,12 +36,11 @@ public class MovePreviewWidget extends AbstractWidget {
     }
 
     @Override
-    protected void renderWidget(GuiGraphics context, int mouseX, int mouseY, float delta) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
         this.realignToScreen();
-        context.pose().pushPose();
-        context.pose().translate(0, 0, 100);
+        context.nextStratum();
 
-        context.blit(TEXTURE, this.getX(), this.getY(), 0, 0, this.getWidth(), this.getHeight(), this.getWidth(), this.getHeight());
+        context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.getX(), this.getY(), 0f, 0f, this.getWidth(), this.getHeight(), this.getWidth(), this.getHeight());
 
         Component none = Component.literal("-");
         Component power = this.move.getPower() > 0 ? this.stabPower() : none;
@@ -86,8 +86,8 @@ public class MovePreviewWidget extends AbstractWidget {
         int accuracyWidth = TEXT_RENDERER.width(accuracy);
 
         float scale = 0.75f;
-        context.pose().pushPose();
-        context.pose().scale(scale, scale, 1);
+        context.pose().pushMatrix();
+        context.pose().scale(scale, scale);
 
         int leftTextStart = (int) ((this.getX() + 15) / scale);
         int leftNumberStart = leftTextStart + 104;
@@ -97,22 +97,20 @@ public class MovePreviewWidget extends AbstractWidget {
         int row1Y = (int) ((this.getY() + 6.5) / scale);
         int row2Y = (int) ((this.getY() + 18.5) / scale);
 
-        context.drawString(TEXT_RENDERER, Component.translatable("cobblemon.ui.power"), leftTextStart, row1Y, CommonColors.WHITE, false);
-        context.drawString(TEXT_RENDERER, power, leftNumberStart - powerWidth, row1Y, CommonColors.WHITE, false);
+        context.text(TEXT_RENDERER, Component.translatable("cobblemon.ui.power"), leftTextStart, row1Y, CommonColors.WHITE, false);
+        context.text(TEXT_RENDERER, power, leftNumberStart - powerWidth, row1Y, CommonColors.WHITE, false);
 
-        context.drawString(TEXT_RENDERER, Component.translatable("cobblemon.ui.effectiveness"), rightTextStart, row1Y, CommonColors.WHITE, false);
-        context.drawString(TEXT_RENDERER, effectiveness, rightNumberStart - effectivenessWidth, row1Y, CommonColors.WHITE, false);
+        context.text(TEXT_RENDERER, Component.translatable("cobblemon.ui.effectiveness"), rightTextStart, row1Y, CommonColors.WHITE, false);
+        context.text(TEXT_RENDERER, effectiveness, rightNumberStart - effectivenessWidth, row1Y, CommonColors.WHITE, false);
 
-        context.drawString(TEXT_RENDERER, Component.translatable("cobblemon.ui.effect"), leftTextStart, row2Y, CommonColors.WHITE, false);
-        context.drawString(TEXT_RENDERER, effectChance, leftNumberStart - effectWidth, row2Y, CommonColors.WHITE, false);
+        context.text(TEXT_RENDERER, Component.translatable("cobblemon.ui.effect"), leftTextStart, row2Y, CommonColors.WHITE, false);
+        context.text(TEXT_RENDERER, effectChance, leftNumberStart - effectWidth, row2Y, CommonColors.WHITE, false);
 
-        context.drawString(TEXT_RENDERER, Component.translatable("cobblemon.ui.accuracy"), rightTextStart, row2Y, CommonColors.WHITE, false);
-        context.drawString(TEXT_RENDERER, accuracy, rightNumberStart - accuracyWidth, row2Y, CommonColors.WHITE, false);
+        context.text(TEXT_RENDERER, Component.translatable("cobblemon.ui.accuracy"), rightTextStart, row2Y, CommonColors.WHITE, false);
+        context.text(TEXT_RENDERER, accuracy, rightNumberStart - accuracyWidth, row2Y, CommonColors.WHITE, false);
 
-        context.drawWordWrap(TEXT_RENDERER, this.move.getDescription(), (int) ((this.getX() + 6) / scale), (int) ((this.getY() + 35) / scale), (int) (182 / scale), CommonColors.WHITE);
-        context.pose().popPose();
-
-        context.pose().popPose();
+        context.textWithWordWrap(TEXT_RENDERER, this.move.getDescription(), (int) ((this.getX() + 6) / scale), (int) ((this.getY() + 35) / scale), (int) (182 / scale), CommonColors.WHITE);
+        context.pose().popMatrix();
     }
 
     @Override

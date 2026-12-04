@@ -9,7 +9,8 @@ import com.github.yajatkaul.mega_showdown.item.custom.MSDPokemonSelectingItem;
 import com.github.yajatkaul.mega_showdown.utils.ParticlesList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
+import com.cobblemon.mod.common.util.CobblemonInteractionResults;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -23,11 +24,11 @@ public class TeraShard extends MSDPokemonSelectingItem {
     }
 
     @Override
-    public @Nullable InteractionResultHolder<ItemStack> applyToPokemon(@NotNull ServerPlayer player, @NotNull ItemStack itemStack, @NotNull Pokemon pokemon) {
+    public @Nullable InteractionResult applyToPokemon(@NotNull ServerPlayer player, @NotNull ItemStack itemStack, @NotNull Pokemon pokemon) {
         if (pokemon.getSpecies().getName().equals("Ogerpon") ||
                 pokemon.getSpecies().getName().equals("Terapagos") ||
                 pokemon.getTeraType() == teraType) {
-            return InteractionResultHolder.pass(itemStack);
+            return CobblemonInteractionResults.INSTANCE.pass(itemStack);
         }
 
         final int required_shards = MegaShowdownConfig.teraShardRequired;
@@ -46,11 +47,11 @@ public class TeraShard extends MSDPokemonSelectingItem {
             pokemon.setTeraType(teraType);
             AdvancementHelper.grantAdvancement(pokemon.getOwnerPlayer(), "tera/change_tera");
         } else {
-            player.displayClientMessage(Component.translatable("message.mega_showdown.tera_requirements", required_shards)
-                    .withColor(0xFF0000), true);
+            player.sendOverlayMessage(Component.translatable("message.mega_showdown.tera_requirements", required_shards)
+                    .withColor(0xFF0000));
         }
 
-        return InteractionResultHolder.success(itemStack);
+        return CobblemonInteractionResults.INSTANCE.success(itemStack);
     }
 
     @Override

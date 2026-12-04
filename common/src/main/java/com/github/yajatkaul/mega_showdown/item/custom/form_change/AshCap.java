@@ -8,7 +8,8 @@ import com.github.yajatkaul.mega_showdown.item.custom.MSDPokemonSelectingItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
+import com.cobblemon.mod.common.util.CobblemonInteractionResults;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -27,19 +28,19 @@ public class AshCap extends MSDPokemonSelectingItem {
     }
 
     @Override
-    public @Nullable InteractionResultHolder<ItemStack> applyToPokemon(@NotNull ServerPlayer serverPlayer, @NotNull ItemStack itemStack, @NotNull Pokemon pokemon) {
+    public @Nullable InteractionResult applyToPokemon(@NotNull ServerPlayer serverPlayer, @NotNull ItemStack itemStack, @NotNull Pokemon pokemon) {
         if (!canUseOnPokemon(itemStack, pokemon)) {
-            return InteractionResultHolder.fail(itemStack);
+            return CobblemonInteractionResults.INSTANCE.fail(itemStack);
         }
 
         if (pokemon.getFriendship() < MegaShowdownConfig.minBondingRequired) {
-            serverPlayer.displayClientMessage(Component.translatable("message.mega_showdown.friendship_requirement")
-                    .withStyle(ChatFormatting.RED), true);
-            return InteractionResultHolder.pass(itemStack);
+            serverPlayer.sendOverlayMessage(Component.translatable("message.mega_showdown.friendship_requirement")
+                    .withStyle(ChatFormatting.RED));
+            return CobblemonInteractionResults.INSTANCE.pass(itemStack);
         }
         Effect.getEffect("mega_showdown:heart_effect").applyEffects(pokemon, List.of("battle_bond=bond"), Optional.empty(), null);
         AdvancementHelper.grantAdvancement(serverPlayer, "bond/ash_cap_bond");
         itemStack.consume(1, serverPlayer);
-        return InteractionResultHolder.success(itemStack);
+        return CobblemonInteractionResults.INSTANCE.success(itemStack);
     }
 }

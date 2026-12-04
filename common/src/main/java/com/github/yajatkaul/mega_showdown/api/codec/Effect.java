@@ -11,11 +11,10 @@ import com.github.yajatkaul.mega_showdown.datapack.MegaShowdownDatapackRegister;
 import com.github.yajatkaul.mega_showdown.utils.AspectUtils;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 
 public record Effect(
@@ -39,14 +38,15 @@ public record Effect(
         if (effectId == null) {
             return Effect.empty();
         }
-        return Objects.requireNonNullElseGet(MegaShowdownDatapackRegister.EFFECT_REGISTRY.get(ResourceLocation.tryParse(effectId)), Effect::empty);
+        Identifier identifier = Identifier.tryParse(effectId);
+        return identifier == null ? Effect.empty() : MegaShowdownDatapackRegister.EFFECT_REGISTRY.getOptional(identifier).orElseGet(Effect::empty);
     }
 
-    public static Effect getEffect(ResourceLocation effectId) {
+    public static Effect getEffect(Identifier effectId) {
         if (effectId == null) {
             return Effect.empty();
         }
-        return Objects.requireNonNullElseGet(MegaShowdownDatapackRegister.EFFECT_REGISTRY.get(effectId), Effect::empty);
+        return MegaShowdownDatapackRegister.EFFECT_REGISTRY.getOptional(effectId).orElseGet(Effect::empty);
     }
 
     public void applyEffects(Pokemon context, List<String> aspects, Optional<String> properties, @Nullable PokemonEntity other) {

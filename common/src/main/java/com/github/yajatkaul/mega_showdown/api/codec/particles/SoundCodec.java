@@ -5,7 +5,7 @@ import com.github.yajatkaul.mega_showdown.MegaShowdown;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.Vec3;
@@ -22,7 +22,8 @@ public record SoundCodec(
     ).apply(instance, SoundCodec::new));
 
     public void play(PokemonEntity context) {
-        SoundEvent soundEvent = BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.tryParse(id));
+        Identifier soundId = Identifier.tryParse(id);
+        SoundEvent soundEvent = soundId == null ? null : BuiltInRegistries.SOUND_EVENT.getOptional(soundId).orElse(null);
         Vec3 entityPos = context.position();
 
         if (soundEvent == null) {

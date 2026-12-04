@@ -2,7 +2,7 @@ package com.github.yajatkaul.mega_showdown.tag;
 
 import com.github.yajatkaul.mega_showdown.MegaShowdown;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.Biome;
@@ -16,7 +16,7 @@ public class MegaShowdownTags {
         public static final TagKey<Block> POWER_SPOT = createTag("power_spot");
 
         private static TagKey<Block> createTag(String string) {
-            return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, string));
+            return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, string));
         }
     }
 
@@ -34,24 +34,24 @@ public class MegaShowdownTags {
         public static final TagKey<Item> ROTOM_APPLIANCES = createTag("rotom_appliances");
 
         private static TagKey<Item> createTag(String string) {
-            return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, string));
+            return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, string));
         }
     }
 
     public static class Biomes {
         public static final Set<TagKey<Biome>> PLANT_BIOMES = Set.of(
-                TagKey.create(Registries.BIOME, ResourceLocation.tryParse("cobblemon:is_forest")),
-                TagKey.create(Registries.BIOME, ResourceLocation.tryParse("cobblemon:is_floral")),
-                TagKey.create(Registries.BIOME, ResourceLocation.tryParse("cobblemon:is_plains"))
+                TagKey.create(Registries.BIOME, Identifier.tryParse("cobblemon:is_forest")),
+                TagKey.create(Registries.BIOME, Identifier.tryParse("cobblemon:is_floral")),
+                TagKey.create(Registries.BIOME, Identifier.tryParse("cobblemon:is_plains"))
         );
         public static final Set<TagKey<Biome>> SANDY_BIOMES = Set.of(
-                TagKey.create(Registries.BIOME, ResourceLocation.tryParse("cobblemon:is_sandy")),
-                TagKey.create(Registries.BIOME, ResourceLocation.tryParse("cobblemon:is_beach")),
-                TagKey.create(Registries.BIOME, ResourceLocation.tryParse("cobblemon:is_cave"))
+                TagKey.create(Registries.BIOME, Identifier.tryParse("cobblemon:is_sandy")),
+                TagKey.create(Registries.BIOME, Identifier.tryParse("cobblemon:is_beach")),
+                TagKey.create(Registries.BIOME, Identifier.tryParse("cobblemon:is_cave"))
         );
         public static final TagKey<Structure> VILLAGE = TagKey.create(
                 Registries.STRUCTURE,
-                ResourceLocation.tryParse("minecraft:village")
+                Identifier.tryParse("minecraft:village")
         );
     }
 }

@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "minecraft:copper_block"
-    },
-    "C": {
-      "item": "minecraft:copper_ingot"
-    },
-    "M": {
-      "item": "minecraft:minecart"
-    },
-    "R": {
-      "item": "minecraft:redstone"
-    }
+    "B": "minecraft:copper_block",
+    "C": "minecraft:copper_ingot",
+    "M": "minecraft:minecart",
+    "R": "minecraft:redstone"
   },
   "pattern": [
     " C ",

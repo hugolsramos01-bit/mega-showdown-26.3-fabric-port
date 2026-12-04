@@ -14,4 +14,8 @@ rootProject.name = 'mega_showdown'
 
 include 'common'
 include 'fabric'
-include 'neoforge'
+// The NeoForge source module is preserved but intentionally not included in
+// the first Minecraft 26.3 compatibility lane. Opt in only after its port.
+if (providers.gradleProperty('enableNeoForge').orNull == 'true') {
+    include 'neoforge'
+}

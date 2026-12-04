@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:gardevoirite"
+        "recipes": "mega_showdown:gardevoirite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,3 +1,71 @@
+# Mega Showdown — Fabric 26.3 community port
+
+> **Experimental source candidate.** This unofficial adaptation is based on
+> [Mega Showdown](https://github.com/yajatkaul/CobblemonMegaShowdown) 1.3.1 by
+> Yajat Kaul and contributors. It is not an official release or endorsement.
+> Back up worlds and use matching builds on all clients and the server.
+
+| Minecraft | Loader | Java | Original baseline |
+| --- | --- | --- | --- |
+| 26.3 | Fabric 0.19.5+ | 25 | Mega Showdown 1.3.1 |
+
+The source build requires compatible 26.3 versions of Cobblemon, Fabric API,
+Architectury, Accessories and owo-lib; see `gradle.properties` and the build
+files for the development dependency setup. The historical server tests used
+the Cobblemon 1.8.2 port; the 1.8.4 integration and final public artifact need
+their own validation. NeoForge, TBCS and real-player multiplayer have not been
+validated. Individual battle and resource checks do not prove every gimmick or
+combination works.
+
+An [experimental dev.2 JAR](https://github.com/hugolsramos01-bit/mega-showdown-26.3-fabric-port/releases/tag/mega-1.3.1-26.3-dev.2)
+is available for testing. Check its release notes and use matching builds; it
+is not a stable release.
+
+The `dev.2` build removes inherited references to private voice files from
+Mega's sound mappings. Standard Cobblemon ambience and user-provided resource
+packs remain responsible for their own sound events. A build guard prevents
+accidentally merging those private mappings into a public artifact again.
+
+On 3 December 2026, all 21 required server GameTests passed with the local
+Cobblemon 1.8.2 development runtime and Fabric API 0.162.0+26.3. These include
+selected real Showdown battle scenarios; they do not establish compatibility
+with the public Cobblemon 1.8.4 build or authenticated multiplayer.
+
+### Building the candidate
+
+Install JDK 25 and Python 3. This development build resolves Cobblemon's
+`1.8.2+26.3` compile and full development-runtime artifacts from Maven local;
+those artifacts are not currently published to a public Maven repository. One
+preparation route is to check out the [public 1.8.2 port](https://github.com/hugolsramos01-bit/cobblemon-26.3-fabric-port/tree/main),
+then use the RCT port's [`prepare-cobblemon-runtime.ps1`](https://github.com/hugolsramos01-bit/rctmod-26.3-fabric-port/blob/fabric/26.3-public-candidate/scripts/prepare-cobblemon-runtime.ps1)
+with `-CobblemonPath` pointing at that checkout. The script publishes both
+required artifacts to Maven local. Point `-PcobblemonRepo` at the same checkout
+if it is not `../cobblemon-26.3-port`, then run:
+
+```powershell
+.\gradlew.bat :fabric:build -PcobblemonRepo="C:\path\to\cobblemon"
+```
+
+On other systems use `./gradlew` and prepare the same Maven coordinates with an
+equivalent script. The generated Fabric JAR appears in `fabric/build/libs/`.
+The build still relies on locally prepared Cobblemon artifacts and the
+documented 26.3 Accessories and owo-lib forks; it is not yet a one-command
+clean-room build. Automated CurseForge/Modrinth publishing to the original
+project's IDs is deliberately disabled.
+
+The original [Mega Showdown license](LICENSE.md), model credits and other
+upstream notices apply. The license contains restrictions and is not presented
+as an OSI-approved open-source license. This repository does not include the
+user-supplied private Pokémon audio of the separate Cobblemon installation.
+
+Related 26.3 projects: [Cobblemon](https://github.com/hugolsramos01-bit/cobblemon-26.3-fabric-port/tree/fabric/26.3-cobblemon-1.8.4),
+[Raid Dens](https://github.com/hugolsramos01-bit/cobblemon-raiddens-26.3-fabric-port),
+and the [community port index](https://github.com/hugolsramos01-bit/cobblemon-26.3-ecosystem).
+
+Original project description follows.
+
+---
+
 ![](https://media.forgecdn.net/attachments/description/1189523/description_6488e172-95fe-46d0-b211-c47ba4ba1b76.png)
 ![](https://media.forgecdn.net/attachments/description/1189523/description_b45b4497-b99b-478b-bb78-816ecf83e727.png)
 

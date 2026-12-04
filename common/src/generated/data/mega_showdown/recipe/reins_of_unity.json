@@ -2,18 +2,10 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "G": {
-      "item": "cobblemon:ghost_gem"
-    },
-    "I": {
-      "item": "cobblemon:ice_gem"
-    },
-    "L": {
-      "item": "minecraft:lapis_lazuli"
-    },
-    "S": {
-      "item": "minecraft:string"
-    }
+    "G": "cobblemon:ghost_gem",
+    "I": "cobblemon:ice_gem",
+    "L": "minecraft:lapis_lazuli",
+    "S": "minecraft:string"
   },
   "pattern": [
     "SGS",

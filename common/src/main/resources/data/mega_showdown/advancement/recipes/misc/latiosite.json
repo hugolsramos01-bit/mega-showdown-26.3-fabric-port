@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:latiosite"
+        "recipes": "mega_showdown:latiosite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

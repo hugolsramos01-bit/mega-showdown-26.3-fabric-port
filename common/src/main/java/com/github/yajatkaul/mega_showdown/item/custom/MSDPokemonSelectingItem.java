@@ -6,7 +6,8 @@ import com.cobblemon.mod.common.battles.pokemon.BattlePokemon;
 import com.cobblemon.mod.common.item.battle.BagItem;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
+import com.cobblemon.mod.common.util.CobblemonInteractionResults;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -25,11 +26,11 @@ public abstract class MSDPokemonSelectingItem extends ToolTipItem implements Pok
     }
 
     @Override
-    public @NotNull InteractionResultHolder<ItemStack> use(Level world, Player user, InteractionHand hand) {
+    public @NotNull InteractionResult use(Level world, Player user, InteractionHand hand) {
         if (user instanceof ServerPlayer serverPlayer) {
             return this.use(serverPlayer, user.getItemInHand(hand), true);
         }
-        return InteractionResultHolder.success(user.getItemInHand(hand));
+        return CobblemonInteractionResults.INSTANCE.success(user.getItemInHand(hand));
     }
 
     @Override
@@ -39,13 +40,13 @@ public abstract class MSDPokemonSelectingItem extends ToolTipItem implements Pok
 
     @NotNull
     @Override
-    public InteractionResultHolder<ItemStack> interactWithSpecificBattle(@NotNull ServerPlayer player, @NotNull ItemStack itemStack, @NotNull BattlePokemon battlePokemon) {
-        return InteractionResultHolder.fail(itemStack);
+    public InteractionResult interactWithSpecificBattle(@NotNull ServerPlayer player, @NotNull ItemStack itemStack, @NotNull BattlePokemon battlePokemon) {
+        return CobblemonInteractionResults.INSTANCE.fail(itemStack);
     }
 
     @NotNull
     @Override
-    public InteractionResultHolder<ItemStack> interactGeneralBattle(@NotNull ServerPlayer player, @NotNull ItemStack itemStack, @NotNull BattleActor battleActor) {
-        return InteractionResultHolder.fail(itemStack);
+    public InteractionResult interactGeneralBattle(@NotNull ServerPlayer player, @NotNull ItemStack itemStack, @NotNull BattleActor battleActor) {
+        return CobblemonInteractionResults.INSTANCE.fail(itemStack);
     }
 }

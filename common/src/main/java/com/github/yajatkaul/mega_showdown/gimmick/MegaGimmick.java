@@ -33,7 +33,7 @@ public record MegaGimmick(
     public static final String IS_MEGA_TAG = "is_mega";
 
     public static boolean isMega(Pokemon pokemon) {
-        return pokemon.getPersistentData().getBoolean(IS_MEGA_TAG);
+        return pokemon.getPersistentData().getBooleanOr(IS_MEGA_TAG, false);
     }
 
     public static boolean hasMega(ServerPlayer player) {
@@ -45,13 +45,13 @@ public record MegaGimmick(
         PCStore pcStore = Cobblemon.INSTANCE.getStorage().getPC(player);
 
         for (Pokemon pokemon : playerPartyStore) {
-            if (pokemon.getPersistentData().getBoolean(IS_MEGA_TAG)) {
+            if (pokemon.getPersistentData().getBooleanOr(IS_MEGA_TAG, false)) {
                 return true;
             }
         }
 
         for (Pokemon pokemon : pcStore) {
-            if (pokemon.getPersistentData().getBoolean(IS_MEGA_TAG)) {
+            if (pokemon.getPersistentData().getBooleanOr(IS_MEGA_TAG, false)) {
                 return true;
             }
         }
@@ -89,10 +89,10 @@ public record MegaGimmick(
     }
 
     public static void megaToggle(Pokemon pokemon) {
-        if (!MegaShowdownConfig.outSideMega || pokemon == null || pokemon.getPersistentData().getBoolean("form_changing")) {
+        if (!MegaShowdownConfig.outSideMega || pokemon == null || pokemon.getPersistentData().getBooleanOr("form_changing", false)) {
             return;
         }
-        if (pokemon.getPersistentData().getBoolean(IS_MEGA_TAG)) {
+        if (pokemon.getPersistentData().getBooleanOr(IS_MEGA_TAG, false)) {
             unmegaEvolve(pokemon);
         } else {
             AdvancementHelper.grantAdvancement(pokemon.getOwnerPlayer(), "mega/mega_evolve");
@@ -136,8 +136,8 @@ public record MegaGimmick(
         }
 
         if (pokemon.getSpecies().getName().equals("Rayquaza")) {
-            for (int i = 0; i < 4; i++) {
-                if (pokemon.getMoveSet().getMoves().get(i).getName().equals("dragonascent")) {
+            for (var move : pokemon.getMoveSet().getMoves()) {
+                if (move.getName().equals("dragonascent")) {
                     return true;
                 }
             }

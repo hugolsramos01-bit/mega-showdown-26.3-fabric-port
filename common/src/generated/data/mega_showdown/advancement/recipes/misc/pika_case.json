@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:pika_case"
+        "recipes": "mega_showdown:pika_case"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

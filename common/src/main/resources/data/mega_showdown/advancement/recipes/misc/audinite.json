@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:audinite"
+        "recipes": "mega_showdown:audinite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

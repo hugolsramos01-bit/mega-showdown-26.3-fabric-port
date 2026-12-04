@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:leaf_stone_smelting"
+        "recipes": "minecraft:leaf_stone_smelting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,18 +1,10 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "#": {
-      "item": "minecraft:diamond"
-    },
-    "b": {
-      "item": "cobblemon:ice_gem"
-    },
-    "l": {
-      "item": "cobblemon:punching_glove"
-    },
-    "e": {
-      "item": "mega_showdown:mega_stone"
-    }
+    "#": "minecraft:diamond",
+    "b": "cobblemon:ice_gem",
+    "l": "cobblemon:punching_glove",
+    "e": "mega_showdown:mega_stone"
   },
   "pattern": [" b ", "lel", " # "],
   "result": {

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:likos_pendant"
+        "recipes": "mega_showdown:likos_pendant"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

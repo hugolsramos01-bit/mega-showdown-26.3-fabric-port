@@ -16,7 +16,7 @@ import java.util.Optional;
 
 public class UltraGimmick {
     public static void ultraBurstToggle(Pokemon pokemon) {
-        if (!MegaShowdownConfig.outSideUltraBurst || pokemon.getPersistentData().getBoolean("form_changing")) return;
+        if (!MegaShowdownConfig.outSideUltraBurst || pokemon.getPersistentData().getBooleanOr("form_changing", false)) return;
 
         if (isUltra(pokemon)) {
             unUltraBurst(pokemon);
@@ -51,7 +51,7 @@ public class UltraGimmick {
     }
 
     private static void unUltraBurst(Pokemon pokemon) {
-        String org_form = pokemon.getPersistentData().getString("necrozma_form");
+        String org_form = pokemon.getPersistentData().getStringOr("necrozma_form", "");
         pokemon.getPersistentData().remove("necrozma_form");
 
         Effect.getEffect("mega_showdown:ultra_burst").revertEffects(pokemon, List.of(org_form), Optional.empty(), null);

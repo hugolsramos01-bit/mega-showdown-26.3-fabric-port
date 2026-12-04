@@ -20,14 +20,14 @@ import com.github.yajatkaul.mega_showdown.MegaShowdown;
 import com.github.yajatkaul.mega_showdown.api.lilycobble.networking.battle.BattlePokemonState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
 import net.minecraft.util.Mth;
-import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -38,8 +38,8 @@ public class BattlePokemonMemory {
     public static final int PANEL_WIDTH = 150;
     public static final int PANEL_HEIGHT = 104;
     private static final int FRAME_LENGTH = 28;
-    private static final ResourceLocation PANEL_TEXTURE = ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/battle/info_panel.png");
-    private static final ResourceLocation PANEL_FRAME_TEXTURE = ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/battle/info_panel_frame.png");
+    private static final Identifier PANEL_TEXTURE = Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/battle/info_panel.png");
+    private static final Identifier PANEL_FRAME_TEXTURE = Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, "textures/gui/battle/info_panel_frame.png");
     private static final Set<String> SKIP_MOVE_MEMORY = Set.of("metronome", "copycat");
 
     private final UUID uuid;
@@ -226,10 +226,6 @@ public class BattlePokemonMemory {
         this.item = new Illusory<>(this.illusionBroken, item.getDescriptionId());
     }
 
-    public void setItem(ItemNameBlockItem item) {
-        this.item = new Illusory<>(this.illusionBroken, item.getDescriptionId());
-    }
-
     public void setConsumedItem(boolean consumedItem) {
         this.consumedItem = consumedItem;
     }
@@ -292,18 +288,19 @@ public class BattlePokemonMemory {
         other.confirmNoIllusion();
     }
 
-    public void render(GuiGraphics context, int x, int y, float tickDelta, boolean isLeft) {
+    public void render(GuiGraphicsExtractor context, int x, int y, float tickDelta, boolean isLeft) {
+        context.blit(RenderPipelines.GUI_TEXTURED, PANEL_TEXTURE, x, y, 0f, 0f, PANEL_WIDTH, PANEL_HEIGHT, PANEL_WIDTH, PANEL_HEIGHT);
+
         // All Text
         {
-            context.pose().pushPose();
-            context.pose().translate(0, 0, 100);
+            context.nextStratum();
 
             Component species;
             if (this.renderablePokemon != null)
                 species = Component.translatable("cobblemon.species." + this.renderablePokemon.getSpecies().resourceIdentifier.getPath() + ".name");
             else species = Component.translatable("gui.battle.mega_showdown.field.unknown");
 
-            context.drawString(
+            context.text(
                     Minecraft.getInstance().font,
                     species,
                     x + 30,
@@ -315,19 +312,18 @@ public class BattlePokemonMemory {
             this.renderItem(context, x, y);
             this.renderAbility(context, x, y);
             this.renderMoves(context, x, y);
-            context.pose().popPose();
+            context.nextStratum();
         }
 
-        context.blit(PANEL_TEXTURE, x, y, 0, 0, PANEL_WIDTH, PANEL_HEIGHT, PANEL_WIDTH, PANEL_HEIGHT);
         // Frame
         {
-            context.pose().pushPose();
+            context.pose().pushMatrix();
             context.enableScissor(x + 4, y + 4, x + 23, y + 23);
-            context.pose().translate(x + 15, y - 5, 0);
+            context.pose().translate(x + 15, y - 5);
             if (this.renderablePokemon != null) {
                 PokemonGuiUtilsKt.drawProfilePokemon(
                         this.renderablePokemon,
-                        context.pose(),
+                        context,
                         QuaternionUtilsKt.fromEulerXYZDegrees(new Quaternionf(), new Vector3f(13f, isLeft ? -35f : 35f, 0f)),
                         PoseType.PROFILE,
                         new FloatingState(),
@@ -341,19 +337,22 @@ public class BattlePokemonMemory {
                         1f,
                         0f,
                         0f,
-                        13
+                        13,
+                        false
                 );
             }
             context.disableScissor();
-            context.pose().popPose();
-            context.blit(PANEL_FRAME_TEXTURE, x, y, 1000, 0, 0, FRAME_LENGTH, FRAME_LENGTH, FRAME_LENGTH, FRAME_LENGTH);
+            context.pose().popMatrix();
+            context.nextStratum();
+            context.blit(RenderPipelines.GUI_TEXTURED, PANEL_FRAME_TEXTURE, x, y, 0f, 0f, FRAME_LENGTH, FRAME_LENGTH, FRAME_LENGTH, FRAME_LENGTH);
         }
 
         // Types
         if (this.renderablePokemon != null) {
-            context.pose().pushPose();
+            context.nextStratum();
+            context.pose().pushMatrix();
             final float scale = 1.4f;
-            context.pose().scale(scale, scale, 1);
+            context.pose().scale(scale, scale);
             new TypeIcon(
                     (x + 16) / scale, (y + 30) / scale,
                     this.renderablePokemon.getForm().getPrimaryType(),
@@ -364,7 +363,7 @@ public class BattlePokemonMemory {
                     3.5f,
                     1f
             ).render(context);
-            context.pose().popPose();
+            context.pose().popMatrix();
         }
     }
 
@@ -383,7 +382,7 @@ public class BattlePokemonMemory {
         return Component.translatable("gui.battle.mega_showdown.move.pp", move.getCurrentPp(), move.getMaxPp());
     }
 
-    private void renderForm(GuiGraphics context, int x, int y) {
+    private void renderForm(GuiGraphicsExtractor context, int x, int y) {
         RenderHelperKt.drawScaledText(
                 context,
                 null,
@@ -422,7 +421,7 @@ public class BattlePokemonMemory {
         );
     }
 
-    private void renderItem(GuiGraphics context, int x, int y) {
+    private void renderItem(GuiGraphicsExtractor context, int x, int y) {
         RenderHelperKt.drawScaledText(
                 context,
                 null,
@@ -466,7 +465,7 @@ public class BattlePokemonMemory {
         );
     }
 
-    private void renderAbility(GuiGraphics context, int x, int y) {
+    private void renderAbility(GuiGraphicsExtractor context, int x, int y) {
         RenderHelperKt.drawScaledText(
                 context,
                 null,
@@ -532,7 +531,7 @@ public class BattlePokemonMemory {
         );
     }
 
-    private void renderMoves(GuiGraphics context, int x, int y) {
+    private void renderMoves(GuiGraphicsExtractor context, int x, int y) {
         RenderHelperKt.drawScaledText(
                 context,
                 null,
@@ -553,7 +552,7 @@ public class BattlePokemonMemory {
         this.renderMove(context, this.getMove(3), x + 110.5, y + 86.5);
     }
 
-    private void renderMove(GuiGraphics context, Move move, double x, double y) {
+    private void renderMove(GuiGraphicsExtractor context, Move move, double x, double y) {
         Font textRenderer = Minecraft.getInstance().font;
 
         MutableComponent moveName = this.getMoveName(move);

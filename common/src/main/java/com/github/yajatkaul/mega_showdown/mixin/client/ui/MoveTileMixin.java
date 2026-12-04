@@ -6,7 +6,7 @@ import com.cobblemon.mod.common.client.gui.battle.subscreen.BattleMoveSelection;
 import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.github.yajatkaul.mega_showdown.client.battle.hud.MovePreviewWidget;
 import com.github.yajatkaul.mega_showdown.config.MegaShowdownConfig;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -33,12 +33,12 @@ public abstract class MoveTileMixin {
     private MovePreviewWidget mega_showdown$previewWidget;
 
     @Inject(method = "render", at = @At("TAIL"))
-    private void addPreview(GuiGraphics context, int mouseX, int mouseY, float delta, CallbackInfo info) {
+    private void addPreview(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo info) {
         if (this.isHovered(mouseX, mouseY) && MegaShowdownConfig.showMoveInspector) {
             if (this.mega_showdown$previewWidget == null)
                 this.mega_showdown$previewWidget = new MovePreviewWidget(this.moveTemplate);
             this.mega_showdown$previewWidget.setSTAB(this.pokemon, this.elementalType);
-            this.mega_showdown$previewWidget.render(context, mouseX, mouseY, delta);
+            this.mega_showdown$previewWidget.extractRenderState(context, mouseX, mouseY, delta);
         }
     }
 }

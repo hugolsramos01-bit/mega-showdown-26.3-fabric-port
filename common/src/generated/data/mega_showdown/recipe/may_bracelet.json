@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "K": {
-      "item": "mega_showdown:keystone"
-    },
-    "P": {
-      "item": "cobblemon:pink_apricorn"
-    },
-    "S": {
-      "item": "minecraft:nautilus_shell"
-    },
-    "Y": {
-      "item": "cobblemon:yellow_apricorn"
-    }
+    "I": "minecraft:iron_ingot",
+    "K": "mega_showdown:keystone",
+    "P": "cobblemon:pink_apricorn",
+    "S": "minecraft:nautilus_shell",
+    "Y": "cobblemon:yellow_apricorn"
   },
   "pattern": [
     "YSY",

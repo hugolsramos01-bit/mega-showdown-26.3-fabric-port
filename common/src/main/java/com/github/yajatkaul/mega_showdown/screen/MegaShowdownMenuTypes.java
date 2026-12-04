@@ -3,31 +3,32 @@ package com.github.yajatkaul.mega_showdown.screen;
 import com.github.yajatkaul.mega_showdown.MegaShowdown;
 import com.github.yajatkaul.mega_showdown.screen.custom.handler.TeraPouchScreenHandler;
 import com.github.yajatkaul.mega_showdown.screen.custom.handler.ZygardeCubesScreenHandler;
-import dev.architectury.registry.registries.DeferredRegister;
-import dev.architectury.registry.registries.RegistrySupplier;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.entity.player.Inventory;
+
+import java.util.function.BiFunction;
+import java.util.function.Supplier;
 
 public class MegaShowdownMenuTypes {
-    public static final DeferredRegister<MenuType<?>> MENUS =
-            DeferredRegister.create(MegaShowdown.MOD_ID, Registries.MENU);
-
-    private static <T extends AbstractContainerMenu> RegistrySupplier<MenuType<T>> registerMenuType(
+    private static <T extends AbstractContainerMenu> Supplier<MenuType<T>> registerMenuType(
             String name,
-            MenuType.MenuSupplier<T> factory
+            BiFunction<Integer, Inventory, T> factory
     ) {
-        return MENUS.register(name, () -> new MenuType<T>(factory, FeatureFlags.DEFAULT_FLAGS));
+        MenuType<T> menuType = MenuType.register(
+                MegaShowdown.MOD_ID + ":" + name,
+                (syncId, inventory) -> factory.apply(syncId, inventory)
+        );
+        return () -> menuType;
     }
 
     public static void register() {
-        MENUS.register();
+        // Loading this class registers its menu types through MenuType.register.
     }
 
-    public static final RegistrySupplier<MenuType<ZygardeCubesScreenHandler>> ZYGARDE_CUBE_MENU =
+    public static final Supplier<MenuType<ZygardeCubesScreenHandler>> ZYGARDE_CUBE_MENU =
             registerMenuType("zygade_menu", ZygardeCubesScreenHandler::new);
 
-    public static final RegistrySupplier<MenuType<TeraPouchScreenHandler>> TERA_POUCH_MENU =
+    public static final Supplier<MenuType<TeraPouchScreenHandler>> TERA_POUCH_MENU =
             registerMenuType("tera_pouch", TeraPouchScreenHandler::new);
 }

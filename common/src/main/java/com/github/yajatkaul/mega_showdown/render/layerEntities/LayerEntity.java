@@ -1,13 +1,7 @@
 package com.github.yajatkaul.mega_showdown.render.layerEntities;
 
-import com.cobblemon.mod.common.client.entity.PokemonClientDelegate;
 import com.cobblemon.mod.common.client.render.models.blockbench.PosableState;
-import com.cobblemon.mod.common.client.render.models.blockbench.repository.RenderContext;
-import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
-import com.cobblemon.mod.common.pokemon.Pokemon;
-import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 
 public class LayerEntity {
     public final PosableState state;
@@ -17,14 +11,6 @@ public class LayerEntity {
 
     public LayerEntity(PosableState state) {
         this.state = state;
-    }
-
-    public void render(RenderContext context, PokemonClientDelegate clientDelegate, PokemonEntity entity, Pokemon pokemon, float entityYaw, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
-        updateAnimTime();
-    }
-
-    public void render(String aspect, RenderContext context, PokemonClientDelegate clientDelegate, PokemonEntity entity, Pokemon pokemon, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
-        updateAnimTime();
     }
 
     protected void updateAnimTime() {
@@ -41,10 +27,10 @@ public class LayerEntity {
             lastTimeNs = System.nanoTime();
         }
 
-        float ticks = (float) (animSeconds * 20f);
+        this.ticks = (float) (animSeconds * 20f);
 
-        int age = (int) ticks;
-        float pt = ticks - age;
+        int age = (int) this.ticks;
+        float pt = this.ticks - age;
 
         state.updateAge(age);
         state.updatePartialTicks(pt);

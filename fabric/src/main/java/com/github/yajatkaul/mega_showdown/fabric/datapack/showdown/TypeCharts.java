@@ -8,7 +8,7 @@ import com.cobblemon.mod.common.battles.runner.graal.GraalShowdownService;
 import com.github.yajatkaul.mega_showdown.MegaShowdown;
 import com.github.yajatkaul.mega_showdown.utils.TypeEffectivenessUtils;
 import kotlin.Unit;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -25,7 +25,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public class TypeCharts implements DataRegistry {
-    private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(MegaShowdown.MOD_ID, "mega_showdown/showdown/typecharts");
+    private static final Identifier ID = Identifier.fromNamespaceAndPath(MegaShowdown.MOD_ID, "mega_showdown/showdown/typecharts");
     private static final SimpleObservable<TypeCharts> OBSERVABLE = new SimpleObservable<>();
     private final Map<String, String> typeChartScripts = new HashMap<>();
     public static final TypeCharts INSTANCE = new TypeCharts();
@@ -80,7 +80,7 @@ public class TypeCharts implements DataRegistry {
 
     @NotNull
     @Override
-    public ResourceLocation getId() {
+    public Identifier getId() {
         return ID;
     }
 

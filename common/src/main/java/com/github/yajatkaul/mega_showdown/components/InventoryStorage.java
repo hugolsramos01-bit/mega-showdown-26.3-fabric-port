@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
@@ -40,7 +41,9 @@ public record InventoryStorage(
                 CompoundTag entry = new CompoundTag();
                 entry.putByte("Slot", (byte) i);
 
-                Tag encodedStack = stack.save(registryAccess);
+                Tag encodedStack = ItemStack.CODEC.encodeStart(
+                        registryAccess.createSerializationContext(NbtOps.INSTANCE), stack
+                ).result().orElseGet(CompoundTag::new);
                 entry.put("Item", encodedStack);
 
                 itemsList.add(entry);
@@ -57,15 +60,17 @@ public record InventoryStorage(
             return new SimpleContainer(1);
         }
         SimpleContainer inventory = new SimpleContainer(count);
-        ListTag itemsList = tag.getList("Items", Tag.TAG_COMPOUND);
+        ListTag itemsList = tag.getListOrEmpty("Items");
 
         for (int i = 0; i < itemsList.size(); i++) {
-            CompoundTag entry = itemsList.getCompound(i);
-            int slot = entry.getByte("Slot") & 255;
+            CompoundTag entry = itemsList.getCompoundOrEmpty(i);
+            int slot = entry.getByteOr("Slot", (byte) 0) & 255;
 
-            CompoundTag itemTag = entry.getCompound("Item");
+            CompoundTag itemTag = entry.getCompoundOrEmpty("Item");
 
-            Optional<ItemStack> optionalStack = ItemStack.parse(registryAccess, itemTag);
+            Optional<ItemStack> optionalStack = ItemStack.CODEC.parse(
+                    registryAccess.createSerializationContext(NbtOps.INSTANCE), itemTag
+            ).result();
 
             optionalStack.ifPresent(stack -> {
                 if (!stack.isEmpty() && slot < inventory.getContainerSize()) {

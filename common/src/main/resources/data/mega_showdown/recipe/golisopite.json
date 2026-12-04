@@ -1,18 +1,10 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "#": {
-      "item": "minecraft:diamond"
-    },
-    "q": {
-      "item": "cobblemon:bug_gem"
-    },
-    "l": {
-      "item": "cobblemon:metal_coat"
-    },
-    "e": {
-      "item": "mega_showdown:mega_stone"
-    }
+    "#": "minecraft:diamond",
+    "q": "cobblemon:bug_gem",
+    "l": "cobblemon:metal_coat",
+    "e": "mega_showdown:mega_stone"
   },
   "pattern": [
     " q ",

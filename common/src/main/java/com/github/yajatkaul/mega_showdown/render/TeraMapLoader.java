@@ -7,33 +7,33 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ShaderInstance;
-import net.minecraft.resources.ResourceLocation;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
-import net.minecraft.util.profiling.ProfilerFiller;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.InputStreamReader;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.Executor;
 
 public class TeraMapLoader implements ResourceManagerReloadListener {
     public static final HashMap<String, String> REGISTRY = new HashMap<>();
     private static final String DIRECTORY = "mega_showdown/tera_map";
 
     public static void load() {
-        ResourceManager rm = Minecraft.getInstance().getResourceManager();
+        load(Minecraft.getInstance().getResourceManager());
+    }
+
+    private static void load(ResourceManager rm) {
 
         REGISTRY.clear();
 
-        Collection<ResourceLocation> resources =
+        Collection<Identifier> resources =
                 rm.listResources(DIRECTORY, path -> path.getPath().endsWith(".json")).keySet();
 
-        for (ResourceLocation id : resources) {
+        for (Identifier id : resources) {
             try (var stream = rm.getResource(id).get().open()) {
                 TeraMap codec = TeraMap.CODEC.parse(
                         JsonOps.INSTANCE,
@@ -49,43 +49,13 @@ public class TeraMapLoader implements ResourceManagerReloadListener {
         MegaShowdown.LOGGER.info("Loaded {} custom tera map", REGISTRY.size());
     }
 
-    public static ShaderInstance getColorShaderMap(String color) {
-        return switch (color) {
-            case "red" -> MSDRenderTypes.teraFire;
-            case "blue" -> MSDRenderTypes.teraWater;
-            case "green" -> MSDRenderTypes.teraGrass;
-            case "yellow" -> MSDRenderTypes.teraElectric;
-            case "brown" -> MSDRenderTypes.teraGround;
-            case "light_blue" -> MSDRenderTypes.teraFlying;
-            case "purple" -> MSDRenderTypes.teraDragon;
-            case "pink" -> MSDRenderTypes.teraFairy;
-            case "black" -> MSDRenderTypes.teraDark;
-            case "gray" -> MSDRenderTypes.teraSteel;
-            case "light_grey" -> MSDRenderTypes.teraIce;
-            case "orange" -> MSDRenderTypes.teraFighting;
-            case "lime" -> MSDRenderTypes.teraBug;
-            case "teal" -> MSDRenderTypes.teraPoison;
-            case "indigo" -> MSDRenderTypes.teraGhost;
-            case "magenta" -> MSDRenderTypes.teraPsychic;
-            case "tan" -> MSDRenderTypes.teraRock;
-            case "navy" -> MSDRenderTypes.teraNormal;
-            case "white" -> MSDRenderTypes.teraStellar;
-            default -> {
-                MegaShowdown.LOGGER.error("Unknown tera shader color '{}'", color);
-                yield MSDRenderTypes.teraStellar;
-            }
-        };
-    }
-
-    @Override
-    public @NotNull CompletableFuture<Void> reload(PreparationBarrier preparationBarrier, ResourceManager resourceManager, ProfilerFiller profilerFiller, ProfilerFiller profilerFiller2, Executor executor, Executor executor2) {
-        load();
-        return ResourceManagerReloadListener.super.reload(preparationBarrier, resourceManager, profilerFiller, profilerFiller2, executor, executor2);
+    public static RenderPipeline getColorShaderMap(String color) {
+        return MSDRenderTypes.teraPipeline(color);
     }
 
     @Override
     public void onResourceManagerReload(ResourceManager resourceManager) {
-
+        load(resourceManager);
     }
 
     @Override

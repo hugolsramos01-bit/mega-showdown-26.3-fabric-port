@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "K": {
-      "item": "mega_showdown:keystone"
-    },
-    "L": {
-      "item": "minecraft:lapis_lazuli"
-    }
+    "I": "minecraft:iron_ingot",
+    "K": "mega_showdown:keystone",
+    "L": "minecraft:lapis_lazuli"
   },
   "pattern": [
     "L L",

@@ -2,21 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "item": "cobblemon:yellow_apricorn"
-    },
-    "G": {
-      "item": "minecraft:gold_ingot"
-    },
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "S": {
-      "item": "mega_showdown:sparkling_stone_dark"
-    }
+    "A": "cobblemon:yellow_apricorn",
+    "G": "minecraft:gold_ingot",
+    "I": "minecraft:iron_ingot",
+    "L": "minecraft:leather",
+    "S": "mega_showdown:sparkling_stone_dark"
   },
   "pattern": [
     "GSG",

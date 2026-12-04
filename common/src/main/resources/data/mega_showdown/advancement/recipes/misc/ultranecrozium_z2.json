@@ -16,7 +16,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:ultranecrozium_z"
+        "recipes": "mega_showdown:ultranecrozium_z"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

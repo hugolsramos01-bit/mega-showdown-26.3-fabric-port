@@ -75,7 +75,11 @@ public class MegaShowdownConfig {
                 if (value instanceof Boolean) {
                     json.addProperty(key, (Boolean) value);
                 } else if (value instanceof Number) {
-                    json.addProperty(key, (Number) value);
+                    if (field.getName().equals("likoPendentDuration")) {
+                        json.addProperty(key, durationSecondsFromTicks(((Number) value).intValue()));
+                    } else {
+                        json.addProperty(key, (Number) value);
+                    }
                 }
             } catch (IllegalAccessException e) {
                 MegaShowdown.LOGGER.error("Failed to read field {}", field.getName(), e);
@@ -118,7 +122,7 @@ public class MegaShowdownConfig {
                 try {
                     // Special case
                     if (field.getName().equals("likoPendentDuration")) {
-                        field.setInt(null, el.getAsInt() * 20);
+                        field.setInt(null, durationTicksFromSeconds(el.getAsInt()));
                         continue;
                     }
 
@@ -156,5 +160,13 @@ public class MegaShowdownConfig {
 
     private static String jsonKeyFor(Field field) {
         return JSON_KEY_OVERRIDES.getOrDefault(field.getName(), field.getName());
+    }
+
+    static int durationTicksFromSeconds(int seconds) {
+        return Math.max(0, Math.min(seconds, Integer.MAX_VALUE / 20)) * 20;
+    }
+
+    static int durationSecondsFromTicks(int ticks) {
+        return Math.max(0, ticks) / 20;
     }
 }

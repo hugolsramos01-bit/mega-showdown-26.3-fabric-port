@@ -3,20 +3,17 @@ package com.github.yajatkaul.mega_showdown.plugin;
 import com.github.yajatkaul.mega_showdown.block.block_entity.ReassemblyUnitBlockEntity;
 import com.github.yajatkaul.mega_showdown.block.custom.ReassemblyUnitBlock;
 import com.github.yajatkaul.mega_showdown.item.MegaShowdownItems;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.Vec2;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
-import snownee.jade.api.IServerDataProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
-import snownee.jade.api.ui.IElement;
-import snownee.jade.api.ui.IElementHelper;
+import snownee.jade.api.ui.Element;
+import snownee.jade.api.ui.JadeUI;
 
-public enum ReassemblyComponentProvider implements IBlockComponentProvider, IServerDataProvider<BlockAccessor> {
+public enum ReassemblyComponentProvider implements IBlockComponentProvider {
     INSTANCE;
 
     @Override
@@ -25,14 +22,15 @@ public enum ReassemblyComponentProvider implements IBlockComponentProvider, ISer
             ReassemblyUnitBlockEntity blockEntity = reassemblyUnitBlock.getMainPart(blockAccessor.getBlockState(), blockAccessor.getPosition(), blockAccessor.getLevel());
 
             if (blockEntity != null) {
-                int cookTime = blockAccessor.getServerData().getInt("cookTime");
-                int maxCookTime = blockAccessor.getServerData().getInt("maxCookTime");
-                int state = blockAccessor.getServerData().getInt("state");
+                int cookTime = blockAccessor.getServerData().getIntOr("cookTime", 0);
+                int maxCookTime = blockAccessor.getServerData().getIntOr("maxCookTime", 0);
+                int state = blockAccessor.getServerData().getIntOr("state", 0);
 
                 int remainingTicks = maxCookTime - cookTime;
 
-                IElementHelper elements = IElementHelper.get();
-                IElement icon = elements.item(new ItemStack(MegaShowdownItems.ZYGARDE_CUBE), 0.5f).size(new Vec2(10, 10)).translate(new Vec2(0, -1));
+                Element icon = JadeUI.item(new ItemStack(MegaShowdownItems.ZYGARDE_CUBE.get()), 0.5f)
+                        .size(10, 10)
+                        .offset(0, -1);
                 iTooltip.add(icon);
                 if (state == 0) {
                     iTooltip.append(Component.translatable("ui.mega_showdown.idle"));
@@ -68,20 +66,8 @@ public enum ReassemblyComponentProvider implements IBlockComponentProvider, ISer
     }
 
     @Override
-    public ResourceLocation getUid() {
+    public Identifier getUid() {
         return JadePlugin.JADE;
     }
 
-    @Override
-    public void appendServerData(CompoundTag compoundTag, BlockAccessor blockAccessor) {
-        if (blockAccessor.getBlock() instanceof ReassemblyUnitBlock reassemblyUnitBlock) {
-            ReassemblyUnitBlockEntity blockEntity = reassemblyUnitBlock.getMainPart(blockAccessor.getBlockState(), blockAccessor.getPosition(), blockAccessor.getLevel());
-
-            if (blockEntity != null) {
-                compoundTag.putInt("cookTime", blockEntity.getCookTime());
-                compoundTag.putInt("maxCookTime", blockEntity.getMaxCookTime());
-                compoundTag.putInt("state", blockEntity.getState());
-            }
-        }
-    }
 }

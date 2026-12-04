@@ -4,7 +4,8 @@ import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.github.yajatkaul.mega_showdown.api.codec.Effect;
 import com.github.yajatkaul.mega_showdown.item.custom.MSDPokemonSelectingItem;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
+import com.cobblemon.mod.common.util.CobblemonInteractionResults;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -35,9 +36,9 @@ public class FormChangeInteractToggleItemMSD extends MSDPokemonSelectingItem {
     }
 
     @Override
-    public @Nullable InteractionResultHolder<ItemStack> applyToPokemon(@NotNull ServerPlayer serverPlayer, @NotNull ItemStack itemStack, @NotNull Pokemon pokemon) {
+    public @Nullable InteractionResult applyToPokemon(@NotNull ServerPlayer serverPlayer, @NotNull ItemStack itemStack, @NotNull Pokemon pokemon) {
         if (!canUseOnPokemon(itemStack, pokemon)) {
-            return InteractionResultHolder.fail(itemStack);
+            return CobblemonInteractionResults.INSTANCE.fail(itemStack);
         }
 
         int currentIndex = -1;
@@ -51,7 +52,7 @@ public class FormChangeInteractToggleItemMSD extends MSDPokemonSelectingItem {
         }
 
         if (currentIndex == -1) {
-            return InteractionResultHolder.pass(itemStack);
+            return CobblemonInteractionResults.INSTANCE.pass(itemStack);
         }
 
         if (currentIndex + 1 > form_apply_order.size() - 1) {
@@ -61,7 +62,7 @@ public class FormChangeInteractToggleItemMSD extends MSDPokemonSelectingItem {
         }
         itemStack.consume(consume, serverPlayer);
 
-        return InteractionResultHolder.success(itemStack);
+        return CobblemonInteractionResults.INSTANCE.success(itemStack);
     }
 
     @Override

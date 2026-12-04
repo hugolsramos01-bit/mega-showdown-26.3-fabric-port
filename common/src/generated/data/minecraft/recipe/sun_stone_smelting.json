@@ -3,9 +3,7 @@
   "category": "misc",
   "cookingtime": 200,
   "experience": 0.7,
-  "ingredient": {
-    "item": "mega_showdown:mega_meteorid_sun_ore"
-  },
+  "ingredient": "mega_showdown:mega_meteorid_sun_ore",
   "result": {
     "count": 1,
     "id": "cobblemon:sun_stone"

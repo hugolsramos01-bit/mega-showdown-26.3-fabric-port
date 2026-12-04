@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:lysandre_ring"
+        "recipes": "mega_showdown:lysandre_ring"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

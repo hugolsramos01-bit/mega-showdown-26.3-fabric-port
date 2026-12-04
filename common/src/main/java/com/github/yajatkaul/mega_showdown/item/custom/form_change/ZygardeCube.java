@@ -19,7 +19,8 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
+import com.cobblemon.mod.common.util.CobblemonInteractionResults;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.Entity;
@@ -40,11 +41,11 @@ public class ZygardeCube extends ToolTipItem {
     }
 
     @Override
-    public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public @NotNull InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
 
-        if (level.isClientSide || player.isCrouching()) {
-            return InteractionResultHolder.pass(stack);
+        if (level.isClientSide() || player.isCrouching()) {
+            return CobblemonInteractionResults.INSTANCE.pass(stack);
         }
 
         EntityHitResult hitResult = PlayerUtils.getEntityLookingAt(player, 4.5f);
@@ -64,7 +65,7 @@ public class ZygardeCube extends ToolTipItem {
             Pokemon pokemon = pokemonEntity.getPokemon();
 
             if (pokemonEntity.isBattling() || pokemonEntity.getTethering() != null || pokemon.getPersistentData().contains("form_changing")) {
-                return InteractionResultHolder.pass(stack);
+                return CobblemonInteractionResults.INSTANCE.pass(stack);
             }
 
             if (pokemon.getAspects().contains("core-percent")) {
@@ -72,9 +73,9 @@ public class ZygardeCube extends ToolTipItem {
                 SimpleContainer inventory = inventoryStorage.getInventory(registryAccess);
 
                 if (inventory.getItem(1).getCount() >= 5) {
-                    player.displayClientMessage(Component.translatable("message.mega_showdown.cube_core_full")
-                            .withStyle(ChatFormatting.RED), true);
-                    return InteractionResultHolder.pass(stack);
+                    player.sendOverlayMessage(Component.translatable("message.mega_showdown.cube_core_full")
+                            .withStyle(ChatFormatting.RED));
+                    return CobblemonInteractionResults.INSTANCE.pass(stack);
                 }
                 int count = inventory.getItem(1).getCount() + 1;
                 ItemStack newStack = new ItemStack(MegaShowdownItems.ZYGARDE_CORE.get(), count);
@@ -88,31 +89,31 @@ public class ZygardeCube extends ToolTipItem {
                     entity.discard();
                 }
 
-                return InteractionResultHolder.success(stack);
+                return CobblemonInteractionResults.INSTANCE.success(stack);
             }
 
             if (pokemon.getOwnerPlayer() != player) {
-                return InteractionResultHolder.pass(stack);
+                return CobblemonInteractionResults.INSTANCE.pass(stack);
             }
 
             if (pokemon.getSpecies().getName().equals("Zygarde")) {
                 if (!pokemon.getAspects().contains("power-construct")) {
                     if (storedPokemon != null) {
-                        player.displayClientMessage(Component.translatable("message.mega_showdown.cube_full")
-                                .withStyle(ChatFormatting.RED), true);
-                        return InteractionResultHolder.pass(stack);
+                        player.sendOverlayMessage(Component.translatable("message.mega_showdown.cube_full")
+                                .withStyle(ChatFormatting.RED));
+                        return CobblemonInteractionResults.INSTANCE.pass(stack);
                     }
                     stack.set(DataComponents.CUSTOM_NAME, Component.translatable("item.mega_showdown.zygarde_cube.full"));
                     stack.set(MegaShowdownDataComponents.POKEMON_STORAGE.get(), pokemonStorge.save(registryAccess, pokemon));
                     playerPartyStore.remove(pokemon);
-                    return InteractionResultHolder.success(stack);
+                    return CobblemonInteractionResults.INSTANCE.success(stack);
                 } else {
                     if (pokemon.getAspects().contains("10-percent")) {
                         Effect.getEffect("mega_showdown:end_rod").applyEffects(pokemon, List.of("percent_cells=50"), Optional.empty(), null);
-                        return InteractionResultHolder.success(stack);
+                        return CobblemonInteractionResults.INSTANCE.success(stack);
                     } else if (pokemon.getAspects().contains("50-percent")) {
                         Effect.getEffect("mega_showdown:end_rod").applyEffects(pokemon, List.of("percent_cells=10"), Optional.empty(), null);
-                        return InteractionResultHolder.success(stack);
+                        return CobblemonInteractionResults.INSTANCE.success(stack);
                     }
                 }
             }
@@ -124,10 +125,10 @@ public class ZygardeCube extends ToolTipItem {
                 stack.remove(MegaShowdownDataComponents.POKEMON_STORAGE.get());
                 stack.set(DataComponents.CUSTOM_NAME, Component.translatable("item.mega_showdown.zygarde_cube.empty"));
 
-                return InteractionResultHolder.success(stack);
+                return CobblemonInteractionResults.INSTANCE.success(stack);
             } else if (blockHitResult.getType() == HitResult.Type.BLOCK &&
                     level.getBlockState(blockHitResult.getBlockPos()).is(MegaShowdownBlocks.REASSEMBLY_UNIT.get())) {
-                return InteractionResultHolder.pass(stack);
+                return CobblemonInteractionResults.INSTANCE.pass(stack);
             } else {
                 player.openMenu(
                         new SimpleMenuProvider(
@@ -136,10 +137,10 @@ public class ZygardeCube extends ToolTipItem {
                                 Component.translatable("menu.zygade_cube")
                         )
                 );
-                return InteractionResultHolder.success(stack);
+                return CobblemonInteractionResults.INSTANCE.success(stack);
             }
         }
 
-        return InteractionResultHolder.pass(stack);
+        return CobblemonInteractionResults.INSTANCE.pass(stack);
     }
 }

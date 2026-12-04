@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:rotom_mow"
+        "recipes": "mega_showdown:rotom_mow"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

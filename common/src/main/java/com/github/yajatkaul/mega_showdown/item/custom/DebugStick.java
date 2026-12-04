@@ -18,8 +18,8 @@ public class DebugStick extends Item {
     @Override
     public InteractionResult interactLivingEntity(ItemStack itemStack, Player player, LivingEntity livingEntity, InteractionHand interactionHand) {
         if (livingEntity instanceof PokemonEntity pk) {
-            player.displayClientMessage(Component.literal(String.valueOf(pk.getAspects()))
-                    .withStyle(ChatFormatting.GREEN), true);
+            player.sendOverlayMessage(Component.literal(String.valueOf(pk.getAspects()))
+                    .withStyle(ChatFormatting.GREEN));
         }
 
         return InteractionResult.SUCCESS;

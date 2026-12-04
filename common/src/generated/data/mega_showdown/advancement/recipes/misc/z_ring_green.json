@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:z_ring_green"
+        "recipes": "mega_showdown:z_ring_green"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

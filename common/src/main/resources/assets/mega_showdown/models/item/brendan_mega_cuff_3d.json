@@ -1,6 +1,7 @@
 {
   "credit": "Made with Blockbench",
   "textures": {
+    "particle": "#2",
     "1": "mega_showdown:item/keystone_base",
     "2": "mega_showdown:item/brendan_mega_cuff_3d"
   },

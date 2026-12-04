@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mega_showdown:mewtwonite_y"
+        "recipes": "mega_showdown:mewtwonite_y"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
