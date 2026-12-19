@@ -30,7 +30,7 @@ public final class MegaShowdownDataGameTest implements CustomTestMethodInvoker {
     public void wishingWealdCrystalUsesValidProperties(GameTestHelper context) throws IOException {
         var mod = net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("mega_showdown").orElseThrow();
         var path = mod.findPath("data/mega_showdown/structure/wishing_weald/wishing_weald.nbt").orElseThrow();
-        var structure = net.minecraft.nbt.NbtIo.readCompressed(path, net.minecraft.nbt.NbtAccounter.defaultQuota());
+        var structure = net.minecraft.nbt.NbtIo.readCompressed(path, net.minecraft.nbt.NbtAccounter.create(32L * 1024 * 1024));
         int matches = 0;
         for (var tag : structure.getListOrEmpty("palette")) {
             if (!(tag instanceof net.minecraft.nbt.CompoundTag state)) continue;

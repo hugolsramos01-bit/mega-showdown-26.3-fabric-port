@@ -13,3 +13,7 @@ the expected palette entry exists once and uses these valid properties. The
 upstream source uses the same horizontal block property; no claim is made that
 the invalid structure data originated in this port. Existing worlds and the
 previous release JAR are not modified.
+
+The Fabric build completed and all 22 required server GameTests passed,
+including this palette check. Visual inspection of the generated structure
+remains separate from that automated validation.
