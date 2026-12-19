@@ -25,7 +25,12 @@ of the 32 retained identifiers overlaps that baseline.
 
 This is a source candidate, not a release. The dedicated server GameTest
 completed with all 21 required tests passing, including the check that the
-candidate has no shared Cobblemon event identifiers. A real client still
-needs to validate resource-pack order, the 32 retained cries, and coexistence
-with separately supplied ambient sounds before an integrated distribution is
-updated. Keep the previous released artifacts and test worlds intact.
+candidate has no shared Cobblemon event identifiers. The Fabric JAR build and
+its mixin checks passed too.
+
+In separate isolated client/server runs using the r32 pack, the actual client
+sound manager reported weight 7 for `block.item_block.bottle_liquid.break`
+with Mega dev.2 and weight 4 with this candidate. The Gengar Mega cry remained
+registered at weight 1; a separately supplied Bulbasaur ambient event remained
+registered at weight 2. These are registration checks, not listening tests of
+all 32 cries. Keep the previous released artifacts and test worlds intact.
