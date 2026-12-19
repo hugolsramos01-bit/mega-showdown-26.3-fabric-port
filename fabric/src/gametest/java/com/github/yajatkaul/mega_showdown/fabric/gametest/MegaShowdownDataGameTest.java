@@ -32,8 +32,17 @@ public final class MegaShowdownDataGameTest implements CustomTestMethodInvoker {
         var path = mod.findPath("assets/cobblemon/sounds.json").orElseThrow();
         String data = java.nio.file.Files.readString(path, StandardCharsets.UTF_8);
         if (data.contains("private_voices/")) throw new AssertionError("Public sound mappings contain private voice references");
-        if (!JsonParser.parseString(data).getAsJsonObject().has("pokemon.gengar_mega.cry"))
+        var megaSounds = JsonParser.parseString(data).getAsJsonObject();
+        if (!megaSounds.has("pokemon.gengar_mega.cry"))
             throw new AssertionError("Mega-specific cry was removed");
+        var cobblemon = net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("cobblemon").orElseThrow();
+        var basePath = cobblemon.findPath("assets/cobblemon/sounds.json").orElseThrow();
+        var baseSounds = JsonParser.parseString(java.nio.file.Files.readString(basePath, StandardCharsets.UTF_8)).getAsJsonObject();
+        var duplicate = new java.util.ArrayList<String>();
+        for (var entry : megaSounds.entrySet()) {
+            if (baseSounds.has(entry.getKey())) duplicate.add(entry.getKey());
+        }
+        if (!duplicate.isEmpty()) throw new AssertionError("Mega redundantly redefines Cobblemon sound events: " + duplicate);
         context.succeed();
     }
 
