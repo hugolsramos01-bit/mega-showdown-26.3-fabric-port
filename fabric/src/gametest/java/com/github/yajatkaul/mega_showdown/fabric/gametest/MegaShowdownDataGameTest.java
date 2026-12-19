@@ -27,6 +27,24 @@ public final class MegaShowdownDataGameTest implements CustomTestMethodInvoker {
     private static final String ASSET_ROOT = "assets/cobblemon/bedrock/pokemon/";
 
     @GameTest
+    public void wishingWealdCrystalUsesValidProperties(GameTestHelper context) throws IOException {
+        var mod = net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("mega_showdown").orElseThrow();
+        var path = mod.findPath("data/mega_showdown/structure/wishing_weald/wishing_weald.nbt").orElseThrow();
+        var structure = net.minecraft.nbt.NbtIo.readCompressed(path, net.minecraft.nbt.NbtAccounter.defaultQuota());
+        int matches = 0;
+        for (var tag : structure.getListOrEmpty("palette")) {
+            if (!(tag instanceof net.minecraft.nbt.CompoundTag state)) continue;
+            if (!state.getStringOr("Name", "").equals("mega_showdown:wishing_star_crystal")) continue;
+            matches++;
+            var properties = state.getCompoundOrEmpty("Properties");
+            if (!properties.getStringOr("facing", "").equals("north") || properties.contains("waterlogged"))
+                throw new AssertionError("Wishing Weald crystal must use valid horizontal facing and no waterlogged property");
+        }
+        if (matches != 1) throw new AssertionError("Expected exactly one Wishing Star palette entry, found " + matches);
+        context.succeed();
+    }
+
+    @GameTest
     public void publicSoundMappingsDoNotReferencePrivateVoices(GameTestHelper context) throws IOException {
         var mod = net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("mega_showdown").orElseThrow();
         var path = mod.findPath("assets/cobblemon/sounds.json").orElseThrow();
